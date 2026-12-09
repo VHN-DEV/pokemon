@@ -1,0 +1,6 @@
+[
+  { "key": "Dex",     "dir": "pokemon-showdown-dex",    "url": "https://github.com/Zarel/Pokemon-Showdown-Dex.git",      "role": "required: the website source (dex.pokemonshowdown.com)" },
+  { "key": "Client",  "dir": "pokemon-showdown-client", "url": "https://github.com/smogon/pokemon-showdown-client.git", "role": "dependency: battledata.js, search, CSS, fonts, data build tools" },
+  { "key": "Server",  "dir": "pokemon-showdown",        "url": "https://github.com/smogon/pokemon-showdown.git",        "role": "data dependency: pokedex, moves, items, abilities, learnsets (read by client build-indexes)" },
+  { "key": "Sprites", "dir": "smogon-sprites",          "url": "https://github.com/smogon/sprites.git",                 "role": "asset source library (kept whole; its build targets smogon.com)" }
+]

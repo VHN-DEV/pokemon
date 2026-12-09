@@ -1,0 +1,18 @@
+{
+    "recordedAt":  "2026-12-09T10:12:50.8986203+07:00",
+    "repositories":  [
+                         {
+                             "key":  "Server",
+                             "role":  "data dependency: pokedex, moves, items, abilities, learnsets (read by client build-indexes)",
+                             "path":  "vendor/pokemon-showdown",
+                             "remote":  "https://github.com/smogon/pokemon-showdown.git",
+                             "branch":  "master",
+                             "commit":  "59d1ddf8aa3d01bb54ad3a5a0721b8543f5ceeb4",
+                             "commitDate":  "2026-12-08T14:14:27-05:00",
+                             "subject":  "Descriptions: Clarify Embody Aspect (#12542)",
+                             "shallow":  true,
+                             "clonedAt":  "2026-12-09 08:43:59 +0700",
+                             "trackedChanges":  0
+                         }
+                     ]
+}

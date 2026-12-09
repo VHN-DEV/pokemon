@@ -1,0 +1,62 @@
+# SOURCE DEPENDENCIES
+
+Cách website Dex chính thức vận hành, và cách bản local tái tạo nó.
+
+## 1. Website gốc vận hành thế nào (đọc từ source)
+
+```
+dex.pokemonshowdown.com   = repo Pokemon-Showdown-Dex (Apache + PHP)
+  .htaccess               /pokemon/*, /moves/*, /items/*, /abilities/*, /types/*, /tiers/*,
+                          /egggroups/*, /categories/*, /tags/*, /articles/<id>  -> index.php
+  index.php               sinh bởi `build` từ index.template.php (thay route + hash cache-busting)
+  js/ theme/ images/      Backbone app: panels.js, pokedex*.js, router.js
+  .articles-cached/       sinh bởi cms/build từ articles/*.md (cần package npm `showdown`)
+
+play.pokemonshowdown.com  = repo pokemon-showdown-client (đã build)
+  config/config.js        Config.routes -> Dex.resourcePrefix (gốc của mọi URL sprite/audio)
+  js/battledata.js        biên dịch từ src/battle-dex*.ts, battle-log.ts, data/text/en.js …
+  js/battle-dex-search.js, js/oldclient/search.js
+  data/*.js               search-index, pokedex, moves, abilities, items, typechart, learnsets,
+                          aliases, formats-data, teambuilder-tables  (sinh bởi build-tools/build-indexes)
+  style/                  font-awesome.css (+fonts/), utilichart.css
+  sprites/, audio/cries/  KHÔNG có trong repo nào (gitignored) – là cây tài nguyên được deploy riêng
+
+pokemon-showdown (server) -> nguồn dữ liệu: build-indexes của Client đọc caches/pokemon-showdown/dist/
+```
+
+Chuỗi phụ thuộc: **Dex → Client (đã build) → Server (dist) ; Dex → cây sprites/audio của Showdown**.
+
+## 2. Đồng bộ phiên bản
+
+| Câu hỏi | Kết luận |
+|---|---|
+| Dex dùng Client nào? | Không ghim phiên bản; luôn trỏ tới Client đang deploy. Website gốc đang chạy Client `0.11.2 (ce010f8d)` = đúng commit đã clone → dùng HEAD là chính xác nhất. |
+| Client cần Server nào? | `build-indexes` mặc định `git pull` Server mới nhất. Ở đây chạy `--no-update` trên Server HEAD `59d1ddf` (1 ngày mới hơn Client). |
+| Kiểm chứng | Nội dung chữ của 31 kịch bản kiểm thử (tìm kiếm, chi tiết Pokémon/Move/Ability/Item/Type…) **trùng 100%** giữa local và website gốc; ảnh chụp 24 màn hình trùng 0,000% pixel. Không phát hiện lệch dữ liệu. |
+| Sprites dùng cấu trúc nào? | Cây `play.pokemonshowdown.com/sprites/` (`gen5/`, `ani/`, `gen5ani/`, `*-shiny`, `*-back`, `pokemonicons-sheet.png`…). |
+| smogon/sprites có tạo ra cây đó? | **Không.** Repo hiện chỉ có `smogon.build.ts`, tạo cây cho smogon.com (`xy/`, `bw/`, `dp/`… tên băm nội dung, file nguồn mã hoá kiểu `swhiscash-s.png`). Không có rule nào sinh `gen5ani/`, `ani-back/`, `pokemonicons-sheet.png`. |
+| → Nguồn sprite cho Dex | Gói chính thức `pokemonshowdown.com/files/resources/sprites.zip` (được trang `play.pokemonshowdown.com/sprites/` liên kết), sau đó bổ sung file còn thiếu từ directory listing chính thức. Không ghi đè file đã có. |
+
+## 3. Yêu cầu công cụ
+
+| Repo | Yêu cầu | Dùng |
+|---|---|---|
+| Client | `engines.node >=24.12.0`; `build` cần Node có type-stripping TS (`lib/news.ts`) | Node **24.23.0 portable** tại `vendor/node` (SHA256 đã kiểm), chỉ thêm vào PATH của tiến trình script |
+| Server | `engines.node >=22.18.0` | như trên |
+| Dex | Node (build) + package `showdown` (không khai báo trong repo) + PHP có `ctype` | `package.json` ở gốc (showdown 2.1.0); PHP 8.4.15 của XAMPP chạy với `-n` |
+| smogon/sprites | Node ≥24, pnpm, ImageMagick 7, gifsicle, cwebp | **Không build** – Dex không dùng sản phẩm của nó. Máy chưa có ImageMagick/gifsicle/cwebp. |
+
+Node hệ thống (22.12.0) giữ nguyên, PATH hệ thống không đổi. `npm ci` dùng đúng lockfile; không lockfile upstream nào bị sửa.
+
+## 4. Thay đổi so với website gốc (đều nằm ngoài repo upstream)
+
+| # | Ở đâu | Thay đổi | Lý do |
+|---|---|---|---|
+| 1 | `.cache/staging/dex.pokemonshowdown.com/config/config.js` (sinh ra) | `routes.client = <host>:<port>/client` | Cơ chế chính thức của Dex để đổi host Client |
+| 2 | `public/index.php` (hậu xử lý trong `build-site.ps1`) | URL `//<host>:<port>/client/…` → `/client/…` | Cùng origin; chạy được trên mọi host/port mà không build lại |
+| 3 | như trên | Nút **Play** giữ `http://play.pokemonshowdown.com/` | `build` của Dex đổi mọi URL play.* thành route client; client battle không nằm trong phạm vi |
+| 4 | `public/client/config/config.js` | Nối thêm `src/client-config.local.js`: `Config.routes.client = location.host + '/client'` | `Dex.resourcePrefix` (sprites, icons, audio) lấy từ đây |
+| 5 | `src/router.php` | Tái tạo RewriteRule của `.htaccess` cho PHP built-in server; gộp `//`; 404 cho file không tồn tại; phục vụ `types/???.png` | Production dùng Apache; Windows không cho ký tự `?` trong tên file |
+| 6 | `config.js` của Client | Lấy file đích thật của symlink Git `play.pokemonshowdown.com/config/config.js → ../../config/config.js` | Windows checkout symlink thành file text |
+
+Không có patch nào cho code upstream.

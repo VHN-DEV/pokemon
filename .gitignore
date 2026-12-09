@@ -1,0 +1,14 @@
+# Upstream repos, downloaded assets and portable Node: re-created by `npm run setup`
+/vendor/
+# Generated web root and build cache
+/public/
+/.cache/
+node_modules/
+# Machine-specific settings
+/config/local.json
+# Large screenshots: regenerate with `npm run test:visual`
+/docs/reports/screenshots/
+.DS_Store
+Thumbs.db
+# Upstream sources, sprites/audio, portable Node: re-created by scripts\clone.ps1, install.ps1, build-assets.ps1
+/vendor/

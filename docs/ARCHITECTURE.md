@@ -1,0 +1,60 @@
+# Kiến trúc
+
+Bố cục web thông thường: `vendor/` (mã bên thứ ba) → `src/` + `config/` (tích hợp) → `public/` (web root sinh ra).
+
+```
+D:\Projects\pokemon\
+├── public\                            WEB ROOT – sinh bởi scripts\build-site.ps1, xoá & tạo lại được
+│   ├── index.php  favicon.ico         index.php sinh từ index.template.php của Dex
+│   ├── js\ theme\ images\ .articles-cached\
+│   └── client\                        tương ứng play.pokemonshowdown.com
+│       ├── config\ js\ style\ data\   copy các file Dex cần (config\asset-mapping.json)
+│       └── sprites\ audio\            junction -> vendor\showdown-assets\ (không sao chép 1 GB)
+├── src\
+│   ├── router.php                     thay .htaccess của Dex cho PHP built-in server
+│   ├── client-config.local.js         nối vào config.js: tài nguyên lấy từ máy local
+│   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê)
+├── vendor\                            KHÔNG sửa (git status của 4 repo luôn sạch)
+│   ├── pokemon-showdown-dex\          source website
+│   ├── pokemon-showdown-client\       + node_modules, output build (gitignored), caches\pokemon-showdown (junction)
+│   ├── pokemon-showdown\              + node_modules, dist\ (gitignored)
+│   ├── smogon-sprites\                thư viện sprite nguồn (giữ nguyên, không build)
+│   ├── dex.pokemonshowdown.com        junction -> pokemon-showdown-dex (Client đọc articles ở đây)
+│   ├── showdown-assets\               sprites.zip, sprites\, audio\cries\, case-collisions\
+│   └── node\                          Node 24.23.0 portable
+├── config\
+│   ├── local.json                     cấu hình máy này (port, php); local.example.json, production.example.json
+│   ├── asset-mapping.json             file Client Dex cần, thư mục sprite cần đồng bộ, junction
+│   ├── upstreams.json  toolchain.json
+│   └── manifests\                     upstream-versions.json, assets-manifest.json (sinh tự động)
+├── scripts\                           _common.ps1 + 1 file / 1 việc (xem package.json)
+├── tests\                             functional\ visual\ smoke\ (playwright-core + Chrome đã cài)
+├── docs\                              README-LOCAL.md, ARCHITECTURE.md, THIRD-PARTY-NOTICES.md, reports\
+├── .cache\                            server.pid, php-server.log, staging\ (copy Dex để build)
+├── node_modules\                      showdown (build Dex), playwright-core (test)
+└── package.json  README.md  .gitignore  .gitattributes  .editorconfig
+```
+
+## Luồng build
+
+```
+npm run install:tools   Node portable ; npm ci (Server, Client) ; npm install (gốc)
+npm run build:data      Server: node build -> dist\
+                        Client: node build full --no-update -> data\*.js, js\battledata.js ...
+                        kiểm tra 11 file dữ liệu nạp được + đếm bản ghi
+npm run build:assets    sprites.zip -> sprites\ (1 lần) ; tải file thiếu từ listing chính thức ; kiểm kê
+npm run build:site      copy Dex -> .cache\staging ; config.js (routes) ; node build (index.php, articles)
+                        -> public\ ; copy file Client + data ; nối config local ; junction sprites/audio
+npm start               php -n -S host:port -t public src\router.php
+```
+
+## Vì sao như vậy
+
+- **Không sửa vendor**: mọi khác biệt với website gốc là cấu hình (`config.js` của Dex), file nối thêm
+  (`src\client-config.local.js`) hoặc hậu xử lý output – liệt kê đủ trong `docs\reports\SOURCE-DEPENDENCIES.md`.
+- **Không nhân bản sprites**: `public\client\sprites` là junction (liên kết thư mục, không cần quyền Admin).
+- **Dọn an toàn**: `Remove-GeneratedDir` chỉ xoá trong `public\`/`.cache\` và gỡ junction mà không đi
+  xuyên qua (PS 5.1 `Remove-Item -Recurse` có thể xoá vào thư mục đích).
+- **PHP built-in server**: Dex chỉ cần PHP cho `index.php`; không cần Apache, `router.php` tái tạo RewriteRule.
+- **URL `/client/…` tương đối + `location.host`**: đổi port không cần build lại.
+- **Junction dùng đường dẫn tuyệt đối**: sau khi đổi tên/chuyển thư mục dự án, chạy `npm run build` để tạo lại.

@@ -1,0 +1,74 @@
+# Build public\ (the web root) from the upstream Dex with its own build script.
+#   .cache\staging\dex.pokemonshowdown.com   fresh copy of the Dex repo (vendor\ stays untouched)
+#   .cache\staging\client, play.pokemonshowdown.com   junctions: the sibling layout the Dex build expects
+#   node build (in staging)  -> index.php (routes + cache-busting hashes) and .articles-cached\
+#   public\ = Dex files + client\ (files and data from config\asset-mapping.json + junctions to sprites/audio)
+# Needs: scripts\build-data.ps1 (client built) and scripts\build-assets.ps1 (sprites).
+. (Join-Path $PSScriptRoot '_common.ps1')
+Use-ProjectNode
+$envCfg = Get-LocalEnv
+$map = Get-AssetMapping
+$clientRoute = '{0}:{1}/{2}' -f $envCfg.host, $envCfg.port, $envCfg.clientMount
+
+# cms/build requires 'showdown', resolved from the project's node_modules (staging is inside the project).
+if (-not (Test-Path -LiteralPath (Join-Path $Root 'node_modules\showdown'))) { throw "Missing node module 'showdown'. Run scripts\install.ps1" }
+if (-not (Test-Path -LiteralPath (Join-Path $P.ClientPlay 'js\battledata.js'))) { throw "Client is not built. Run scripts\build-data.ps1" }
+
+# --- staging ---
+$stDex = Join-Path $P.Staging 'dex.pokemonshowdown.com'
+Remove-GeneratedDir $stDex
+New-Item -ItemType Directory -Force -Path $stDex | Out-Null
+Get-ChildItem -LiteralPath $P.Dex -Force | Where-Object { $_.Name -ne '.git' } | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $stDex -Recurse -Force
+}
+Set-Junction (Join-Path $P.Staging 'client') $P.Client
+Set-Junction (Join-Path $P.Staging 'play.pokemonshowdown.com') $P.ClientPlay
+New-Item -ItemType Directory -Force -Path (Join-Path $stDex '.articles-cached') | Out-Null
+$cfg = "exports.routes = {`n    root: '$($envCfg.routes.root)',`n    client: '$clientRoute',`n    replays: '$($envCfg.routes.replays)',`n};`n"
+Set-Content -LiteralPath (Join-Path $stDex 'config\config.js') -Value $cfg -Encoding ASCII
+Invoke-Step 'Dex build (index.php + articles)' $stDex { node build }
+
+# --- public ---
+Remove-GeneratedDir $P.Public
+New-Item -ItemType Directory -Force -Path $P.Public | Out-Null
+foreach ($f in $map.dexFiles) {
+    Copy-Item -LiteralPath (Join-Path $stDex $f) -Destination $P.Public -Recurse -Force
+}
+$pubClient = Join-Path $P.Public $envCfg.clientMount
+$copies = @($map.client.files) + @($map.client.data | ForEach-Object { "data/$_" })
+foreach ($c in $copies) {
+    $src = Join-Path $P.ClientPlay $c
+    if (-not (Test-Path -LiteralPath $src)) { throw "Missing client file: $src (run scripts\build-data.ps1)" }
+    # Git symlinks are checked out on Windows as a text file holding the target path
+    # (play.pokemonshowdown.com/config/config.js -> ../../config/config.js): copy the target.
+    if ((Get-Item -LiteralPath $src).Length -lt 200) {
+        $t = (Get-Content -LiteralPath $src -Raw).Trim()
+        if ($t -match '^[\w./-]+$') {
+            $resolved = Join-Path (Split-Path -Parent $src) $t
+            if (Test-Path -LiteralPath $resolved -PathType Leaf) { $src = $resolved }
+        }
+    }
+    $dst = Join-Path $pubClient $c
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+}
+# Local route override appended to the copied client config (src\client-config.local.js).
+$override = (Get-Content -LiteralPath (Join-Path $P.Src 'client-config.local.js') -Raw).Replace('__CLIENT_MOUNT__', $envCfg.clientMount)
+Add-Content -LiteralPath (Join-Path $pubClient 'config\config.js') -Value $override -Encoding ASCII
+
+# The Dex build rewrites every play.pokemonshowdown.com URL to routes.client, including the
+# header's "Play" link. The battle client is not hosted locally, so that link keeps its official target.
+$idx = Join-Path $P.Public 'index.php'
+$html = [IO.File]::ReadAllText($idx)
+$html = $html.Replace("href=`"http://$clientRoute/`"", 'href="http://play.pokemonshowdown.com/"')
+# Same-origin client URLs become root-relative so the site works on any host/port without a rebuild.
+$html = $html.Replace("`"//$clientRoute/", "`"/$($envCfg.clientMount)/")
+[IO.File]::WriteAllText($idx, $html, (New-Object Text.UTF8Encoding $false))
+
+foreach ($m in $map.mounts.PSObject.Properties) {
+    if ($m.Name -eq '_comment') { continue }
+    $target = Join-Path $Root $m.Value
+    if (-not (Test-Path -LiteralPath $target)) { Write-Warning "Missing $target (run scripts\build-assets.ps1)"; continue }
+    Set-Junction (Join-Path $pubClient $m.Name) $target
+}
+Write-Host "Site built at $($P.Public)" -ForegroundColor Green

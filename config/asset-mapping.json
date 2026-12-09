@@ -1,0 +1,59 @@
+{
+  "_comment": "What public/ serves and where it comes from. Paths are relative to the project root unless noted.",
+  "dexFiles": ["index.php", "favicon.ico", "js", "theme", "images", ".articles-cached"],
+  "client": {
+    "_comment": "Files of the built client (vendor/pokemon-showdown-client/play.pokemonshowdown.com) that index.template.php and the Dex JS/CSS load. Copied to public/<clientMount>/.",
+    "files": [
+      "config/config.js",
+      "js/battledata.js",
+      "js/battle-dex-search.js",
+      "js/oldclient/search.js",
+      "style/font-awesome.css",
+      "style/utilichart.css",
+      "style/fonts/FontAwesome.otf",
+      "style/fonts/fontawesome-webfont.eot",
+      "style/fonts/fontawesome-webfont.svg",
+      "style/fonts/fontawesome-webfont.ttf",
+      "style/fonts/fontawesome-webfont.woff",
+      "style/fonts/fontawesome-webfont.woff2"
+    ],
+    "data": [
+      "search-index.js",
+      "pokedex.js",
+      "teambuilder-tables.js",
+      "learnsets.js",
+      "moves.js",
+      "abilities.js",
+      "items.js",
+      "formats-data.js",
+      "typechart.js",
+      "aliases.js",
+      "text/en.js"
+    ]
+  },
+  "mounts": {
+    "_comment": "Junctions inside public/<clientMount>/ (no copies of the ~1 GB sprite tree).",
+    "sprites": "vendor/showdown-assets/sprites",
+    "audio": "vendor/showdown-assets/audio"
+  },
+  "sources": {
+    "spritesZip": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
+    "spritesBase": "https://play.pokemonshowdown.com/sprites/",
+    "audioBase": "https://play.pokemonshowdown.com/audio/"
+  },
+  "sync": {
+    "_comment": "Directories the Dex/battledata reference (see js/pokedex-pokemon.js, battle-dex.ts). Missing files are fetched from the official listing after the zip is extracted.",
+    "spriteDirs": [
+      "gen1", "gen1-back",
+      "gen2", "gen2-shiny", "gen2-back", "gen2-back-shiny",
+      "gen3", "gen3-shiny", "gen3-back", "gen3-back-shiny",
+      "gen4", "gen4-shiny", "gen4-back", "gen4-back-shiny",
+      "gen5", "gen5-shiny", "gen5-back", "gen5-back-shiny",
+      "gen5ani", "gen5ani-shiny", "gen5ani-back", "gen5ani-back-shiny",
+      "ani", "ani-shiny", "ani-back", "ani-back-shiny",
+      "types", "categories", "itemicons"
+    ],
+    "spriteRootFiles": ["pokemonicons-sheet.png", "pokemonicons-pokeball-sheet.png", "itemicons-sheet.png", "tutor.png"],
+    "audioDirs": ["cries"]
+  }
+}

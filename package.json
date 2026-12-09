@@ -1,0 +1,31 @@
+{
+  "name": "pokemon-showdown-dex-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local build of https://dex.pokemonshowdown.com/ from the official sources (see README.md)",
+  "scripts": {
+    "setup": "npm run clone && npm run install:tools && npm run build:data && npm run build:assets && npm run build:site",
+    "clone": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/clone.ps1",
+    "install:tools": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "build": "npm run build:data && npm run build:site",
+    "build:data": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-data.ps1",
+    "build:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-assets.ps1",
+    "build:site": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-site.ps1",
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop.ps1",
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1",
+    "test:visual": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1 -Visual",
+    "test:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-assets.ps1",
+    "inventory": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/inventory.ps1",
+    "update": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/update.ps1",
+    "versions": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/versions.ps1",
+    "check": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-env.ps1",
+    "clean": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/clean.ps1"
+  },
+  "dependencies": {
+    "showdown": "2.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

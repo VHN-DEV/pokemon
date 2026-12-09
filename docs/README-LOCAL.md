@@ -1,0 +1,170 @@
+# README-LOCAL – Vận hành Pokémon Showdown Dex trên máy
+
+Mọi lệnh chạy trong **Windows PowerShell 5.1** (hoặc Terminal của VS Code), từ thư mục dự án:
+
+```powershell
+Set-Location D:\Projects\pokemon
+```
+
+Các lệnh `npm run …` gọi script trong `scripts\` bằng `powershell -ExecutionPolicy Bypass`, nên không cần
+đổi Execution Policy. Muốn gọi script trực tiếp: `powershell -ExecutionPolicy Bypass -File scripts\<tên>.ps1`.
+
+## 1. Tổng quan
+
+Bản local của https://dex.pokemonshowdown.com/ dựng từ source chính thức, không thiết kế lại.
+Website do PHP built-in server phục vụ tại `http://127.0.0.1:<port>/` (mặc định 8000; hiện đặt **8001**
+trong `config\local.json` vì lúc cài đặt port 8000 đang được ứng dụng khác dùng).
+
+## 2. Cấu trúc thư mục
+
+Xem [ARCHITECTURE.md](ARCHITECTURE.md). Tóm tắt: `vendor\` (source gốc, không sửa) → `src\` + `config\`
+(tích hợp) → `public\` (web root sinh ra) ; `.cache\` (pid, log, staging).
+
+## 3. Vai trò các repository (`vendor\`)
+
+| Repo | Vai trò |
+|---|---|
+| `pokemon-showdown-dex` | Source website (bắt buộc) |
+| `pokemon-showdown-client` | JS (`battledata.js`, search), CSS, font, công cụ build dữ liệu |
+| `pokemon-showdown` | Dữ liệu Pokémon/moves/items/abilities/learnsets cho build của Client |
+| `smogon-sprites` | Thư viện sprite nguồn (giữ để dùng về sau; Dex không dùng trực tiếp) |
+
+Sprite và âm thanh Dex hiển thị lấy từ cây chính thức của Pokémon Showdown (`vendor\showdown-assets`),
+vì smogon/sprites không tạo ra cây thư mục mà Dex gọi – chi tiết trong `reports\SOURCE-DEPENDENCIES.md`.
+
+## 4. Dependencies
+
+| Công cụ | Phiên bản | Ghi chú |
+|---|---|---|
+| Git | 2.54 | đã có |
+| Node.js | 24.23.0 portable | `vendor\node`, chỉ script của dự án dùng; Node hệ thống (22.12) không đổi |
+| npm (hệ thống) | 10.9 | chỉ để gõ `npm start`, `npm run …` |
+| PHP | 8.4.15 (XAMPP) | chạy với `-n`; đường dẫn ở `php` trong `config\local.json` |
+| curl.exe | có sẵn trong Windows | tải sprites.zip |
+| Google Chrome | đã cài | chỉ để kiểm thử |
+| ImageMagick, gifsicle, cwebp | không cần | chỉ khi muốn tự build smogon/sprites |
+
+## 5. Kiểm tra môi trường
+
+```powershell
+npm run check
+```
+
+## 6. Cài đặt lại từ đầu (máy mới)
+
+Cần ~6 GB trống, máy có Git, Node/npm bất kỳ, PHP 8 và Chrome.
+
+```powershell
+Copy-Item config\local.example.json config\local.json   # rồi sửa port/php nếu cần
+npm run setup      # clone -> install:tools -> build:data -> build:assets (~850 MB) -> build:site
+npm start
+```
+
+## 7. Build dữ liệu Pokémon
+
+```powershell
+npm run build:data     # build Server + Client bằng công cụ chính thức, kiểm tra dữ liệu
+npm run build:site     # đưa dữ liệu mới vào public\
+npm run build          # = hai lệnh trên
+```
+
+Kết quả kiểm tra in dạng `Data OK: {"pokedex":1518,"moves":954,"items":587,"abilities":322,...}`.
+
+## 8. Build sprites / assets
+
+```powershell
+npm run build:assets                 # giải nén (nếu chưa) + tải file còn thiếu + kiểm kê
+npm run build:assets -- -NoSync      # không dùng mạng
+npm run build:assets -- -Download    # tải lại sprites.zip (tiếp tục nếu dở dang)
+```
+
+Không ghi đè file đã có; GIF giữ nguyên byte gốc (không chuyển đổi/nén lại).
+
+## 9. Vị trí các nhóm assets
+
+| Nhóm | Thư mục |
+|---|---|
+| Sprite Showdown (gen1–gen5, ani, gen5ani, dex, home, afd, shiny, back…) | `vendor\showdown-assets\sprites\<thư mục>` |
+| Icon sheet Pokémon / item | `…\sprites\pokemonicons-sheet.png`, `itemicons-sheet.png` |
+| Icon item rời / icon hệ / loại chiêu | `…\sprites\itemicons`, `types`, `typeicons`, `categories` |
+| Trainer | `…\sprites\trainers` |
+| `types\???.png` | lưu thành `…\sprites\types\%3F%3F%3F.png` (Windows cấm `?`) |
+| 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `vendor\showdown-assets\case-collisions` |
+| Tiếng kêu | `vendor\showdown-assets\audio\cries` |
+| Gói gốc | `vendor\showdown-assets\sprites.zip` |
+| Thư viện smogon/sprites | `vendor\smogon-sprites\src` |
+
+Số liệu: `reports\ASSET-INVENTORY.md`, `config\manifests\assets-manifest.json`.
+
+## 10. Chạy website
+
+```powershell
+npm start
+```
+
+In ra `Dex running (PID …): http://127.0.0.1:8001/`. Gọi lại khi đang chạy chỉ báo "Already running".
+
+## 11. Dừng server
+
+```powershell
+npm stop
+```
+
+Chỉ dừng tiến trình có PID trong `.cache\server.pid` và dòng lệnh chứa `router.php` + `public`.
+
+## 12. Cập nhật source
+
+```powershell
+npm run update -- -Repo Dex      # hoặc Client, Server, Sprites
+npm run versions                 # branch/commit/thay đổi local của 4 repo
+```
+
+`git pull --ff-only`; từ chối nếu repo có thay đổi local; không reset/clean. In commit trước/sau và
+gợi ý lệnh build tiếp theo.
+
+## 13. Build lại website từ đầu
+
+```powershell
+npm stop
+npm run clean       # xoá public\ và .cache\staging (không đụng vendor\)
+npm run build
+npm start
+```
+
+## 14. Kiểm tra lỗi
+
+```powershell
+npm test                 # routing + 31 kịch bản UI (thường + chặn mạng ngoài) + đối chứng website gốc
+npm run test:visual      # thêm chụp & so sánh ảnh với website gốc -> reports\screenshots
+npm run test:assets      # sprite Dex cần có đủ không, GIF có động không
+npm run inventory        # đếm lại assets
+Get-Content .cache\php-server.log -Tail 30
+```
+
+| Lỗi | Cách xử lý |
+|---|---|
+| `Port 8000 is used by PID …` | Dừng ứng dụng đó, hoặc đổi `port` trong `config\local.json` (không cần build lại) |
+| `Missing portable Node` / `Missing node module` | `npm run install:tools` |
+| Junction hỏng sau khi đổi tên/chuyển thư mục dự án | `npm run build` (tạo lại mọi junction) |
+| `UI translation template needs manual changes` khi build Client | File bị checkout CRLF: `git -C vendor\pokemon-showdown-client config core.autocrlf false`, rồi checkout lại file sạch |
+| Sprite không hiện | `npm run build:assets` rồi `npm run build:site` |
+| `PHP not found` | Sửa `php` trong `config\local.json` |
+| `scripts\x.ps1 cannot be loaded…` khi gọi trực tiếp | Dùng `npm run …` hoặc `powershell -ExecutionPolicy Bypass -File scripts\x.ps1` |
+
+## 15. Backup và rollback
+
+- **Source**: mỗi repo trong `vendor\` là Git. Quay về commit cũ (ghi ở `config\manifests\upstream-versions.json`):
+  `git -C vendor\pokemon-showdown-dex fetch --depth 1 origin <commit>` rồi
+  `git -C vendor\pokemon-showdown-dex checkout <commit>`, sau đó `npm run build`.
+  Trở lại nhánh: `git -C vendor\pokemon-showdown-dex checkout master`.
+- **public\, .cache\**: luôn tái tạo được; không cần backup.
+- **Assets**: `sprites.zip` được giữ; xoá `vendor\showdown-assets\sprites` rồi `npm run build:assets` để giải nén lại.
+- **Cần backup**: `config\local.json` và `src\`.
+
+## 16. Hạn chế đã biết
+
+- Website gốc hiện không hiển thị mô tả chiêu/đặc tính/vật phẩm (hiện `undefined`); bản local giống hệt.
+- Đồng bộ sprite chỉ thêm file mới, không phát hiện file upstream đổi nội dung cùng tên.
+- Kiểm thử offline thực hiện bằng cách chặn mạng ngoài trong trình duyệt; chưa ngắt mạng vật lý.
+- smogon/sprites không được build (cần ImageMagick 7, gifsicle, cwebp; sản phẩm dành cho smogon.com).
+- PHP built-in server đơn luồng: đủ cho một người dùng, không dành cho phục vụ công khai.

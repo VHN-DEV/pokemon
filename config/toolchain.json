@@ -1,0 +1,5 @@
+{
+  "_comment": "Client package.json requires node >=24.12, server >=22.18. Portable build, used only by project scripts.",
+  "node": "v24.23.0",
+  "php": "8.x with ctype (XAMPP php.exe run with -n)"
+}

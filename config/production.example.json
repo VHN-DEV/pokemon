@@ -1,0 +1,11 @@
+{
+  "_comment": "Gia tri cua ban chinh thuc (dex.pokemonshowdown.com) - chi de tham chieu, khong dung khi chay local.",
+  "host": "dex.pokemonshowdown.com",
+  "port": 443,
+  "clientMount": null,
+  "routes": {
+    "root": "pokemonshowdown.com",
+    "client": "play.pokemonshowdown.com",
+    "replays": "replay.pokemonshowdown.com"
+  }
+}

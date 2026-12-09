@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy thanh local.json de ghi de. Cac script doc local.json neu co, neu khong doc file nay.",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "clientMount": "client",
+  "routes": {
+    "root": "pokemonshowdown.com",
+    "replays": "replay.pokemonshowdown.com"
+  },
+  "php": "C:\\xampp\\php\\php.exe"
+}
