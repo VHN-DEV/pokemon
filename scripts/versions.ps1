@@ -26,6 +26,8 @@ foreach ($r in $repos) {
 }
 $out | Format-Table key, branch, @{n = 'commit'; e = { $_.commit.Substring(0, 10) } }, commitDate, trackedChanges, shallow -AutoSize | Out-String -Width 200 | Write-Host
 if ($WriteManifest) {
+    # Never replace a complete manifest with a partial one.
+    if ($out.Count -ne @($repos).Count) { throw "Not all upstream repos have a .git folder; upstream-versions.json was not written." }
     New-Item -ItemType Directory -Force -Path $P.Manifests | Out-Null
     $json = [ordered]@{ recordedAt = (Get-Date).ToString('o'); repositories = $out } | ConvertTo-Json -Depth 5
     [IO.File]::WriteAllText((Join-Path $P.Manifests 'upstream-versions.json'), $json, (New-Object Text.UTF8Encoding $false))
