@@ -1,20 +1,20 @@
 {
   "base": "http://127.0.0.1:8001/",
   "blockExternal": true,
-  "when": "2026-12-10T01:56:03.026Z",
-  "passed": 32,
+  "when": "2026-12-10T02:21:16.501Z",
+  "passed": 33,
   "failed": 0,
-  "requests": 731,
+  "requests": 911,
   "externalRequests": 0,
   "externalHosts": [],
   "requestsByHost": {
     "127.0.0.1:8001": {
-      "document": 15,
-      "stylesheet": 75,
-      "script": 360,
-      "xhr": 16,
-      "font": 15,
-      "image": 248,
+      "document": 19,
+      "stylesheet": 95,
+      "script": 475,
+      "xhr": 20,
+      "font": 19,
+      "image": 281,
       "media": 1,
       "fetch": 1
     }
@@ -160,7 +160,7 @@
       "name": "Move detail: Thunderbolt",
       "pass": true,
       "detail": "Thunderbolt, Electric, Special, Base power:, 90, Accuracy:, 100%, PP:, 15",
-      "snapshot": " Pokédex Thunderbolt Type: ELECTRIC SPECIAL Base power: 90 Accuracy: 100% PP: 15 (max: 24) undefined Past gens Gen 5 6: Base power: 95 90 Level-up – Vikavolt Levitate HP 77 Atk 70 Def 90 SpA 145 SpD 75 Spe 43 BST 500 L5 Raichu Static Lightning Rod HP 60 Atk 90 Def 55 SpA 90 SpD 80 Spe 110 BST 485 L5 Raichu-Alola Surge Surfer HP 60 Atk 85 Def 50 SpA 95 SpD 85 Spe 110 BST 485 L36 Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Hoenn Static Lightning Rod HP 35 Atk 55 D"
+      "snapshot": " Pokédex Thunderbolt Type: ELECTRIC SPECIAL Base power: 90 Accuracy: 100% PP: 15 (max: 24) Has a 10% chance to paralyze the target. Past gens Gen 5 6: Base power: 95 90 Level-up – Vikavolt Levitate HP 77 Atk 70 Def 90 SpA 145 SpD 75 Spe 43 BST 500 L5 Raichu Static Lightning Rod HP 60 Atk 90 Def 55 SpA 90 SpD 80 Spe 110 BST 485 L5 Raichu-Alola Surge Surfer HP 60 Atk 85 Def 50 SpA 95 SpD 85 Spe 110 BST 485 L36 Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Hoenn Stat"
     },
     {
       "name": "Move detail: type/category icons",
@@ -169,16 +169,22 @@
       "snapshot": ""
     },
     {
+      "name": "Descriptions: move, Z-move, item, ability (no \"undefined\")",
+      "pass": true,
+      "detail": "4 pages",
+      "snapshot": " Pokédex Levitate This Pokemon is immune to Ground-type attacks and the effects of Spikes, Toxic Spikes, Sticky Web, and the Arena Trap Ability. The effects of Gravity, Ingrain, Smack Down, Thousand Arrows, and Iron Ball nullify the immunity. Thousand Arrows can hit this Pokemon as if it did not have this Ability. Pokémon with this ability 92 Gastly Levitate HP 30 Atk 35 Def 30 SpA 100 SpD 35 Spe 80 BST 310 93 Haunter Levitate HP 45 Atk 50 Def 45 SpA 115 SpD 55 Spe 95 BST 405 109 Koffing Levitate Neutralizing Gas Stench HP 40 Atk 65 Def 95 SpA 60 SpD 45 Spe 35 BST 340 110 Weezing Levitate Neut"
+    },
+    {
       "name": "Ability detail: Levitate",
       "pass": true,
       "detail": "Levitate, Pokémon with this ability, Gastly",
-      "snapshot": " Pokédex Levitate Pokémon with this ability 92 Gastly Levitate HP 30 Atk 35 Def 30 SpA 100 SpD 35 Spe 80 BST 310 93 Haunter Levitate HP 45 Atk 50 Def 45 SpA 115 SpD 55 Spe 95 BST 405 109 Koffing Levitate Neutralizing Gas Stench HP 40 Atk 65 Def 95 SpA 60 SpD 45 Spe 35 BST 340 110 Weezing Levitate Neutralizing Gas Stench HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 110 Weezing-Galar Levitate Neutralizing Gas Misty Surge HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 200 Misdreavus Levitate HP 60 Atk 60 Def 60 SpA 85 SpD 85 Spe 85 BST 435 329 Vibrava Levitate HP 50 Atk 70 Def 50 SpA 50 S"
+      "snapshot": " Pokédex Levitate This Pokemon is immune to Ground-type attacks and the effects of Spikes, Toxic Spikes, Sticky Web, and the Arena Trap Ability. The effects of Gravity, Ingrain, Smack Down, Thousand Arrows, and Iron Ball nullify the immunity. Thousand Arrows can hit this Pokemon as if it did not have this Ability. Pokémon with this ability 92 Gastly Levitate HP 30 Atk 35 Def 30 SpA 100 SpD 35 Spe 80 BST 310 93 Haunter Levitate HP 45 Atk 50 Def 45 SpA 115 SpD 55 Spe 95 BST 405 109 Koffing Levitate Neutralizing Gas Stench HP 40 Atk 65 Def 95 SpA 60 SpD 45 Spe 35 BST 340 110 Weezing Levitate Neut"
     },
     {
       "name": "Item detail: Leftovers (+ item icon sheet)",
       "pass": true,
       "detail": "/client/sprites/itemicons-sheet.png?v1",
-      "snapshot": " Pokédex Leftovers"
+      "snapshot": " Pokédex Leftovers At the end of every turn, holder restores 1/16 of its max HP."
     },
     {
       "name": "Type page: Fire (type chart)",
@@ -214,7 +220,7 @@
       "name": "Deep link refresh (no 404)",
       "pass": true,
       "detail": "Earthquake, 100",
-      "snapshot": " Pokédex Earthquake Type: GROUND PHYSICAL Base power: 100 Accuracy: 100% PP: 10 (max: 16) undefined In Doubles, hits all adjacent Pokémon (including allies) Level-up – Torterra Overgrow Shell Armor HP 95 Atk 109 Def 105 SpA 75 SpD 85 Spe 56 BST 525 – Gogoat Sap Sipper Grass Pelt HP 123 Atk 100 Def 62 SpA 97 SpD 81 Spe 68 BST 531 – Swampert Torrent Damp HP 100 Atk 110 Def 90 SpA 85 SpD 90 Spe 60 BST 535 L27 Groudon Drought HP 100 Atk 150 Def 140 SpA 100 SpD 90 Spe 90 BST 670 L31 Larvitar Guts Sand Veil HP 50 Atk 64 Def 50 SpA 45 SpD 50 Spe 41 BST 300 L33 Pupitar Shed Skin HP 70 Atk 84 Def 70 Sp"
+      "snapshot": " Pokédex Earthquake Type: GROUND PHYSICAL Base power: 100 Accuracy: 100% PP: 10 (max: 16) Damage doubles if the target is using Dig. In Doubles, hits all adjacent Pokémon (including allies) Level-up – Torterra Overgrow Shell Armor HP 95 Atk 109 Def 105 SpA 75 SpD 85 Spe 56 BST 525 – Gogoat Sap Sipper Grass Pelt HP 123 Atk 100 Def 62 SpA 97 SpD 81 Spe 68 BST 531 – Swampert Torrent Damp HP 100 Atk 110 Def 90 SpA 85 SpD 90 Spe 60 BST 535 L27 Groudon Drought HP 100 Atk 150 Def 140 SpA 100 SpD 90 Spe 90 BST 670 L31 Larvitar Guts Sand Veil HP 50 Atk 64 Def 50 SpA 45 SpD 50 Spe 41 BST 300 L33 Pupitar"
     }
   ]
 }

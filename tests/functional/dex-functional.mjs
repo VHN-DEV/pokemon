@@ -165,6 +165,21 @@ await check('Move detail: Thunderbolt', async () => {
 	return expectAll(await text('body'), ['Thunderbolt', 'Electric', 'Special', 'Base power:', '90', 'Accuracy:', '100%', 'PP:', '15']);
 });
 await check('Move detail: type/category icons', async () => imagesLoaded('img[src*="/sprites/"]'));
+await check('Descriptions: move, Z-move, item, ability (no "undefined")', async () => {
+	const pages = [
+		['moves/thunderbolt', 'Has a 10% chance to paralyze the target.'],
+		['moves/10000000voltthunderbolt', 'Has a very high chance for a critical hit.'],
+		['items/leftovers', 'At the end of every turn, holder restores 1/16 of its max HP.'],
+		['abilities/levitate', 'This Pokemon is immune to Ground-type attacks'],
+	];
+	for (const [path, desc] of pages) {
+		await open(path);
+		const body = await text('body');
+		expectAll(body, [desc]);
+		if (/\bundefined\b/.test(body)) throw new Error('"undefined" on ' + path);
+	}
+	return pages.length + ' pages';
+});
 await check('Ability detail: Levitate', async () => {
 	await open('abilities/levitate');
 	return expectAll(await text('body'), ['Levitate', 'Pokémon with this ability', 'Gastly']);

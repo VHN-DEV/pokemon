@@ -28,6 +28,13 @@ $cfg = "exports.routes = {`n    root: '$($envCfg.routes.root)',`n    client: '$c
 Set-Content -LiteralPath (Join-Path $stDex 'config\config.js') -Value $cfg -Encoding ASCII
 # Local CSS overrides go in before the build so index.php's cache-busting hash covers them.
 [IO.File]::AppendAllText((Join-Path $stDex 'theme\pokedex.css'), [IO.File]::ReadAllText((Join-Path $P.Src 'pokedex.local.css')), (New-Object Text.UTF8Encoding $false))
+# Move/item/ability descriptions from Dex.text (src\dex-text.local.js), loaded right after battledata.js; hashed like the rest.
+Copy-Item -LiteralPath (Join-Path $P.Src 'dex-text.local.js') -Destination (Join-Path $stDex 'js')
+$tpl = Join-Path $stDex 'index.template.php'
+$tplHtml = [IO.File]::ReadAllText($tpl)
+$withText = [regex]::Replace($tplHtml, '(<script src="//play\.pokemonshowdown\.com/js/battledata\.js\?"></script>)', "`$1`n`t<script src=`"/js/dex-text.local.js?`"></script>")
+if ($withText -eq $tplHtml) { throw 'index.template.php has no battledata.js script tag; cannot add dex-text.local.js' }
+[IO.File]::WriteAllText($tpl, $withText, (New-Object Text.UTF8Encoding $false))
 Invoke-Step 'Dex build (index.php + articles)' $stDex { node build }
 
 # --- public ---
