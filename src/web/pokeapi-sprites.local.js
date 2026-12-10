@@ -6,17 +6,31 @@
 //   Icons: PokeSprite's shiny box icons (npm run fill:sprites); without one, the normal icon marked with a star.
 // Sprite additions to the Flavor tab:
 // - Flavor tab: every sprite section in two rows, normal (front, back) then shiny (front, back);
-// - Flavor tab: the animated sets downloaded from PokeAPI/sprites (npm run fill:sprites), one section per set.
+// - Flavor tab: the sets downloaded from PokeAPI/sprites (npm run fill:sprites), one section per set.
 //   <client>/pokeapi/index.json lists the sprite ids each directory has, so a section never shows a missing image.
+// Koraidon's builds and Miraidon's modes (RIDE): a "Ride formes" header line and a Flavor section each.
 (function () {
+	var four = function (d) { return [[d, d + '-back'], [d + '-shiny', d + '-back-shiny']]; };
 	var GROUPS = [
-		// [title, existing section it goes after, directory]
-		['Animated Gen 7 sprites (Ultra Sun/Ultra Moon)', 'Animated Gen 6-9 sprites', 'gen7ani'],
-		['Animated Gen 5-style sprites', 'Gen 5 Sprites', 'gen5ani'],
-		['Animated Gen 4 sprites (Platinum)', 'Gen 4 Sprites', 'gen4ani'],
-		['Animated Gen 3 sprites (Emerald)', 'Gen 3 Sprites', 'gen3ani'],
-		['Animated Gen 2 sprites (Crystal)', 'Gen 2 Sprites', 'gen2ani']
+		// [title, existing section it goes after (none: at the end), rows of directories, image class]
+		// Groups after the same section come out in reverse order: the last one listed is first.
+		['Pok&eacute;mon HOME renders', 'Flavor', four('home'), 'pokeapi-large'],
+		['Official artwork', 'Flavor', four('artwork'), 'pokeapi-large'],
+		['Gen 6 sprites (Omega Ruby/Alpha Sapphire)', 'Animated Gen 6-9 sprites', four('gen6oras')],
+		['Animated Gen 7 sprites (Ultra Sun/Ultra Moon)', 'Animated Gen 6-9 sprites', four('gen7ani')],
+		['Animated Legends: Z-A sprites', 'Animated Gen 6-9 sprites', four('gen9za'), 'pokeapi-large'],
+		['Animated Gen 5-style sprites', 'Gen 5 Sprites', four('gen5ani')],
+		['Animated Gen 4 sprites (Platinum)', 'Gen 4 Sprites', four('gen4ani')],
+		['Animated Gen 3 sprites (Emerald)', 'Gen 3 Sprites', four('gen3ani')],
+		['Animated Gen 2 sprites (Crystal)', 'Gen 2 Sprites', four('gen2ani')],
+		['Box icons (Gen 5, Gen 6, Gen 7)', '', [['icons-gen5', 'icons-gen6', 'icons-gen7']], 'pokeapi-icon']
 	];
+	// Scarlet/Violet ride forms, not Dex species (no battle data): a "Ride formes" line in the header,
+	// and a Flavor section each from gen9sv, plus official artwork where PokeAPI has it (sprite id <species>-<forme id>).
+	var RIDE = {
+		koraidon: ['Limited Build', 'Sprinting Build', 'Swimming Build', 'Gliding Build'],
+		miraidon: ['Low-Power Mode', 'Drive Mode', 'Aquatic Mode', 'Glide Mode']
+	};
 	var index = null, waiting = [];
 
 	// One row of sprites: [table, clearing div] (an array keeps the order; jQuery .add may not for detached nodes).
@@ -42,13 +56,17 @@
 		return !!(index && index[dir] && index[dir].lookup[id]);
 	}
 	function addSections(panel) {
-		var id = Dex.species.get(panel.id).spriteid;
+		var species = Dex.species.get(panel.id), groups = GROUPS.slice();
+		// [..., sprite id] as the 5th item; reversed so they come out in order
+		$.each((RIDE[species.id] || []).slice().reverse(), function (i, name) {
+			groups.push([species.name + ' ' + name + ' (Scarlet/Violet)', 'Animated Gen 6-9 sprites', four('gen9sv').concat([['artwork', 'artwork-shiny']]), 'pokeapi-large', species.id + '-' + toID(name)]);
+		});
 		var $chart = panel.$('.utilichart');
-		$.each(GROUPS, function (i, g) {
-			var dir = g[2], rows = [];
-			$.each([[dir, dir + '-back'], [dir + '-shiny', dir + '-back-shiny']], function (j, row) {
+		$.each(groups, function (i, g) {
+			var rows = [], id = g[4] || species.spriteid;
+			$.each(g[2], function (j, row) {
 				var imgs = $.map($.grep(row, function (d) { return has(d, id); }), function (d) {
-					return $('<img />').attr('src', Dex.resourcePrefix + 'pokeapi/' + d + '/' + id + index[d].ext)[0];
+					return $('<img loading="lazy" />').addClass(g[3] || '').attr('src', Dex.resourcePrefix + 'pokeapi/' + d + '/' + id + index[d].ext)[0];
 				});
 				if (imgs.length) rows = rows.concat(spritesTable(imgs));
 			});
@@ -56,7 +74,7 @@
 			var section = [$('<li class="resultheader"><h3>' + g[0] + ' <small>(PokeAPI)</small></h3></li>')[0],
 				$('<li class="content"></li>').append(rows)[0]];
 			var $after = $chart.find('li.resultheader h3').filter(function () { return $(this).text() === g[1]; })
-				.closest('li').next('li.content');
+				.closest('li').next();
 			if ($after.length) $after.after(section);
 			else $chart.append(section);
 		});
@@ -128,6 +146,15 @@
 		probe.src = shiny;
 	}
 
+	// Like upstream's "Cosmetic formes": names with the species icon, no links (they have no page).
+	function addRideFormes(panel) {
+		var species = Dex.species.get(panel.id), names = RIDE[species.id];
+		if (!names) return;
+		var icon = '<span class="picon" style="' + Dex.getPokemonIcon(species) + '"></span>';
+		panel.$('.dexentry dt').filter(function () { return $(this).text() === 'Evolution:'; }).parent()
+			.append('<dt>Ride formes:</dt> ', $('<dd></dd>').html($.map(names, function (n) { return icon + n; }).join(', ')));
+	}
+
 	// Missing index (fill:sprites not run yet): no PokeAPI sections.
 	var ready = $.getJSON(Dex.resourcePrefix + 'pokeapi/index.json').done(function (data) {
 		$.each(data, function (dir, d) {
@@ -148,6 +175,7 @@
 		var shinyBase = shinyOf(id);
 		initialize.call(this, shinyBase ? shinyBase.id : id);
 		addShinyHeader(this, !!shinyBase);
+		addRideFormes(this);
 	};
 	proto.renderDetails = function () {
 		renderDetails.apply(this, arguments);

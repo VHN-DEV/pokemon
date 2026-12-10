@@ -93,16 +93,29 @@ PokeAPI không có ảnh đúng kiểu của ô đó (vd. ô Gen 4 của Venusau
 dạng/hướng/shiny kiểu khác; ảnh tĩnh PNG khi đó được lưu dưới tên `.gif` (trình duyệt tự nhận dạng).
 `notInPokeAPI` liệt kê ô PokeAPI không có (CAP, MissingNo, Pokéstar) – vẫn để trống như website gốc.
 
-Cùng lệnh đó tải thêm các bộ ảnh động website gốc không có vào `assets\pokeapi\` (junction
+Cùng lệnh đó tải thêm các bộ ảnh website gốc không có vào `assets\pokeapi\` (junction
 `public\client\pokeapi`); `src\web\pokeapi-sprites.local.js` hiện chúng thành các mục mới, ghi `(PokeAPI)`, trong tab Flavor:
 
-| Mục | Thư mục | Nguồn PokeAPI | Áp dụng |
+| Mục | Thư mục | Nguồn PokeAPI (dưới `sprites/pokemon/`) | Áp dụng |
 |---|---|---|---|
+| Official artwork (đầu tab, hiện 192px) | `artwork`, `-shiny` | `other/official-artwork` (PNG 475px) | mọi Pokémon/dạng có ảnh |
+| Pokémon HOME renders (đầu tab, hiện 192px) | `home`, `-shiny` | `other/home` (PNG 512px) | mọi Pokémon/dạng có ảnh |
+| Animated Legends: Z-A sprites (hiện 192px) | `gen9za`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-ix/legends-za` (WebP động 512px, ~2–4 MB/ảnh) | 559 Pokémon có trong Z-A |
+| Gen 6 sprites (Omega Ruby/Alpha Sapphire) | `gen6oras`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-vi/omega-ruby-alpha-sapphire` (PNG) | Gen 1–6 + dạng |
+| Box icons (Gen 5, Gen 6, Gen 7) (cuối tab, phóng 2×) | `icons-gen5`, `icons-gen6`, `icons-gen7` | `versions/generation-v/icons`, `-vi/icons`, `-vii/icons` (PNG) | theo từng thế hệ |
 | Animated Gen 2 sprites (Crystal) | `gen2ani`, `-shiny` | `versions/generation-ii/crystal/animated` (GIF) | Gen 1–2 |
 | Animated Gen 3 sprites (Emerald) | `gen3ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-iii/emerald/animated` (APNG) | Gen 1–3 + dạng |
 | Animated Gen 4 sprites (Platinum) | `gen4ani`, `-shiny` | `versions/generation-iv/platinum/animated` (APNG) | Gen 1–4 + dạng |
 | Animated Gen 5-style sprites | `gen5ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-v/black-white/animated` (GIF) | chỉ Pokémon/dạng Gen ≥ 6 (Gen 1–5 đã có mục của Showdown) |
 | Animated Gen 7 sprites (Ultra Sun/Ultra Moon) | `gen7ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-vii/ultra-sun-ultra-moon` (GIF) | Gen 1–7 + dạng |
+| Koraidon Limited Build… (Scarlet/Violet) (hiện 192px, kèm artwork nếu có) | `gen9sv`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-ix/scarlet-violet` (WebP động, ~0,5–3 MB/ảnh) | chỉ 4 dạng cưỡi của Koraidon và 4 của Miraidon |
+
+Các dạng cưỡi (Koraidon Limited/Sprinting/Swimming/Gliding Build, Miraidon Low-Power/Drive/Aquatic/Glide Mode) không
+có dữ liệu chiến đấu nên không phải dạng riêng trong Dex: trang Koraidon/Miraidon có thêm dòng `Ride formes:` (giống
+`Cosmetic formes:`, không link) và mỗi dạng một mục ảnh trong tab Flavor.
+
+Ảnh trong các mục này chỉ tải khi cuộn tới (`loading="lazy"`). Showdown Battle GIFs của PokeAPI (`other/showdown`) chính là
+mục "Animated Gen 6-9 sprites" sẵn có nên không tải lại.
 
 Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng (không lấy ảnh dạng gốc thay cho dạng khác).
 `pokeapi\index.json` liệt kê ảnh có sẵn nên trang không hiện ô vỡ; chưa chạy `fill:sprites` thì tab Flavor giữ nguyên như gốc.
@@ -125,7 +138,7 @@ icon thường kèm dấu ★.
 | Trainer | `…\sprites\trainers` |
 | `types\???.png` | lưu thành `…\sprites\types\%3F%3F%3F.png` (Windows cấm `?`) |
 | 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `assets\case-collisions` |
-| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM), icon shiny từ PokeSprite | `assets\pokeapi\<thư mục>` + `index.json` |
+| Ảnh bổ sung từ PokeAPI (artwork, HOME, Z-A, ORAS, USUM, Platinum, Emerald, Crystal, BW cho Gen ≥ 6, box icons), icon shiny từ PokeSprite | `assets\pokeapi\<thư mục>` + `index.json` |
 | Tiếng kêu | `assets\audio\cries` |
 
 Số liệu: `reports\ASSET-INVENTORY.md`, `config\manifests\assets-manifest.json`.

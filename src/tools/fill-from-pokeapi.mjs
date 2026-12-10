@@ -1,10 +1,11 @@
 // Sprites from PokeAPI/sprites and shiny icons from PokeSprite, in three parts. Sprite ids come from the running Dex
 // (as in tests/smoke/assets-coverage.mjs). Never overwrites a file.
 //   node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir> <pokespriteBase/> <pokespriteTrees>
+// <pokeapiSpritesBase/> and <pokeapiTreesBase/> both point at sprites/pokemon/ of PokeAPI/sprites.
 // 1. Fill: sprites the Dex asks for but neither sprites.zip nor play.pokemonshowdown.com has, into <spritesDir>.
 //    Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
 //    else the same form + view + shininess in another style ("substitute": true in <manifestJson>).
-// 2. Extras: animated sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
+// 2. Extras: sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
 //    plus <extrasDir>/index.json, read by src/web/pokeapi-sprites.local.js to add those sections.
 // 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny*/<spriteid>.png.
 import fs from 'node:fs';
@@ -27,7 +28,8 @@ const species = await page.evaluate(() => Object.keys(BattlePokedex).map(id => {
 await browser.close();
 
 const PNG = [0x89, 0x50, 0x4e, 0x47], GIF = [0x47, 0x49, 0x46, 0x38];
-const isImage = b => [PNG, GIF].some(sig => sig.every((x, i) => b[i] === x));
+const isWebp = b => b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP';
+const isImage = b => [PNG, GIF].some(sig => sig.every((x, i) => b[i] === x)) || isWebp(b);
 // Body of url, or null on 404. Waits and retries when rate-limited.
 async function get(url, json = false) {
 	for (let attempt = 0; ; attempt++) {
@@ -40,7 +42,7 @@ async function get(url, json = false) {
 		if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
 		if (json) return r.json();
 		const buf = Buffer.from(await r.arrayBuffer());
-		if (!isImage(buf)) throw new Error(`${url}: not a PNG/GIF`);
+		if (!isImage(buf)) throw new Error(`${url}: not a PNG/GIF/WebP`);
 		return buf;
 	}
 }
@@ -131,16 +133,33 @@ fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, '\t') + '\n');
 console.log(JSON.stringify({fill: {wanted: want.size, missing: missing.length, added, substitutes, notInPokeAPI: notFound.length, failed}}));
 
 // --- 2. extras ---
-// [local dir, PokeAPI dir under versions/, species it applies to]
+// [local dir, PokeAPI dir under sprites/pokemon/, species it applies to]
 const all = () => true;
+// <local>, <local>-shiny, <local>-back, <local>-back-shiny from <remote>, <remote>/shiny, <remote>/back, <remote>/back/shiny
+const views = (local, remote, applies = all, vs = ['', '/shiny', '/back', '/back/shiny']) =>
+	vs.map(v => [local + v.replaceAll('/', '-'), remote + v, applies]);
 const EXTRAS = [
-	...['', '/shiny'].map(v => ['gen2ani' + v.replace('/', '-'), 'generation-ii/crystal/animated' + v, all]),
-	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen3ani' + v.replaceAll('/', '-'), 'generation-iii/emerald/animated' + v, all]),
-	...['', '/shiny'].map(v => ['gen4ani' + v.replace('/', '-'), 'generation-iv/platinum/animated' + v, all]),
+	...views('gen2ani', 'versions/generation-ii/crystal/animated', all, ['', '/shiny']),
+	...views('gen3ani', 'versions/generation-iii/emerald/animated'),
+	...views('gen4ani', 'versions/generation-iv/platinum/animated', all, ['', '/shiny']),
 	// the Dex already shows Showdown's gen5ani for gen < 6
-	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen5ani' + v.replaceAll('/', '-'), 'generation-v/black-white/animated' + v, s => s.gen >= 6]),
-	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen7ani' + v.replaceAll('/', '-'), 'generation-vii/ultra-sun-ultra-moon' + v, all]),
+	...views('gen5ani', 'versions/generation-v/black-white/animated', s => s.gen >= 6),
+	...views('gen6oras', 'versions/generation-vi/omega-ruby-alpha-sapphire'),
+	...views('gen7ani', 'versions/generation-vii/ultra-sun-ultra-moon'),
+	...views('gen9za', 'versions/generation-ix/legends-za'),
+	...views('home', 'other/home', all, ['', '/shiny']),
+	...views('artwork', 'other/official-artwork', all, ['', '/shiny']),
+	['icons-gen5', 'versions/generation-v/icons', all],
+	['icons-gen6', 'versions/generation-vi/icons', all],
+	['icons-gen7', 'versions/generation-vii/icons', all],
+	// only for the ride forms below: Showdown has its own sprites for the rest of Gen 9
+	...views('gen9sv', 'versions/generation-ix/scarlet-violet', s => RIDE.includes(s.spriteid)),
 ];
+// Koraidon's builds and Miraidon's modes: Scarlet/Violet ride forms, not Dex species (no battle data);
+// src/web/pokeapi-sprites.local.js shows them on the Koraidon and Miraidon pages.
+const RIDE = ['koraidon-limitedbuild', 'koraidon-sprintingbuild', 'koraidon-swimmingbuild', 'koraidon-glidingbuild',
+	'miraidon-lowpowermode', 'miraidon-drivemode', 'miraidon-aquaticmode', 'miraidon-glidemode'];
+const rideSpecies = RIDE.map(spriteid => ({id: norm(spriteid), spriteid, num: spriteid.startsWith('koraidon') ? 1007 : 1008, gen: 9}));
 // PokeAPI names files <pokemon id> (10001+ for formes) or <dex number>-<form name> (unown-b -> 201-b).
 const fileKey = stem => stem.replace(/^(\d+)-(.+)$/, (_, n, f) => n + '-' + norm(f));
 function stems(s) {
@@ -152,20 +171,21 @@ function stems(s) {
 const trees = {};
 const extraJobs = [];
 for (const [dir, remote, applies] of EXTRAS) {
-	const gen = remote.split('/')[0];
-	trees[gen] ??= await get(treesBase + gen + '?recursive=1', true);
-	if (!trees[gen] || trees[gen].truncated) throw new Error(`${treesBase + gen}: missing or truncated tree`);
-	const prefix = remote.slice(gen.length + 1) + '/';
-	const files = new Map(trees[gen].tree.filter(t => t.type === 'blob' && t.path.startsWith(prefix) && !t.path.slice(prefix.length).includes('/'))
+	// one tree per generation (versions/generation-ii) or for other/ (the whole repo is too big for one tree)
+	const root = remote.split('/').slice(0, remote.startsWith('versions/') ? 2 : 1).join('/');
+	trees[root] ??= await get(treesBase + root + '?recursive=1', true);
+	if (!trees[root] || trees[root].truncated) throw new Error(`${treesBase + root}: missing or truncated tree`);
+	const prefix = remote.slice(root.length + 1) + '/';
+	const files = new Map(trees[root].tree.filter(t => t.type === 'blob' && t.path.startsWith(prefix) && !t.path.slice(prefix.length).includes('/'))
 		.map(t => t.path.slice(prefix.length)).map(f => [fileKey(f.replace(/\.\w+$/, '')), f]));
 	const seen = new Set();
-	for (const s of species) {
+	for (const s of species.concat(rideSpecies)) {
 		if (seen.has(s.spriteid) || s.spriteid in STAND_IN || !applies(s) || !/^[a-z0-9-]+$/.test(s.spriteid)) continue;
 		const f = stems(s).map(k => files.get(k)).find(Boolean);
 		if (!f) continue;
 		seen.add(s.spriteid);
 		const dst = path.join(extrasDir, dir, s.spriteid + path.extname(f));
-		if (!fs.existsSync(dst)) extraJobs.push({url: apiBase + 'versions/' + remote + '/' + f, dst});
+		if (!fs.existsSync(dst)) extraJobs.push({url: apiBase + remote + '/' + f, dst});
 	}
 }
 

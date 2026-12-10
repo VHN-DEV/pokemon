@@ -16,14 +16,14 @@ D:\Projects\pokemon\
 │   │   ├── client-config.local.js     nối vào config.js: tài nguyên lấy từ máy local
 │   │   ├── dex-text.local.js          nạp sau battledata.js: mô tả move/item/ability
 │   │   ├── pokedex.local.css          nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
-│   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang)
+│   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang), dạng cưỡi Koraidon/Miraidon
 │   │   └── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
 │   ├── server\router.php              thay .htaccess của Dex cho PHP built-in server
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
-│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh động từ PokeAPI + icon shiny PokeSprite)
+│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh bổ sung từ PokeAPI + icon shiny PokeSprite)
 ├── assets\                            ảnh, âm thanh tải về (gitignored; sao lưu lên GitHub Release)
 │   ├── sprites\                       cây sprite của Showdown (giải nén từ sprites.zip + bổ sung)
-│   ├── pokeapi\                       bộ ảnh bổ sung từ PokeAPI, icon shiny PokeSprite, index.json
+│   ├── pokeapi\                       bộ ảnh bổ sung từ PokeAPI (artwork, HOME, ảnh động, icons), icon shiny PokeSprite, index.json
 │   ├── audio\cries\                   tiếng kêu
 │   └── case-collisions\               2 file trùng tên khác hoa/thường
 ├── vendor\                            KHÔNG sửa (git status của 3 repo luôn sạch)

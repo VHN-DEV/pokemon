@@ -137,6 +137,9 @@ await check('Pokémon detail: learnset list', async () => expectAll(await text('
 await check('Pokémon Flavor tab: animated GIF + static sprites', async () => {
 	await page.locator('.tabbar button[value=details]').last().click();
 	await page.waitForTimeout(1500);
+	// The PokeAPI sections load lazily (on scroll): load them all, so every image is checked.
+	await page.locator('table.sprites img[loading=lazy]').evaluateAll(els => els.forEach(e => { e.loading = 'eager'; }));
+	await page.waitForFunction(() => [...document.querySelectorAll('table.sprites img')].every(e => e.complete), null, {timeout: 20000});
 	const r = await imagesLoaded('table.sprites img');
 	const gifs = await page.locator('table.sprites img[src$=".gif"]').count();
 	return `${r}, ${gifs} GIF`;
