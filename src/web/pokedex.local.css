@@ -42,6 +42,9 @@
 	stroke: #ccc;
 }
 .stats-chart .value {
+	fill: var(--dex-accent);
+	fill-opacity: .18;
+	stroke: var(--dex-accent);
 	stroke-width: 1.5;
 	stroke-linejoin: round;
 }
