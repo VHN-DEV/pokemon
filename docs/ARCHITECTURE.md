@@ -14,9 +14,10 @@ D:\Projects\pokemon\
 │   ├── router.php                     thay .htaccess của Dex cho PHP built-in server
 │   ├── client-config.local.js         nối vào config.js: tài nguyên lấy từ máy local
 │   ├── pokedex.local.css              nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
-│   ├── pokeapi-sprites.local.js       nạp sau js\pokedex-pokemon.js: thêm mục ảnh động PokeAPI vào tab Flavor
+│   ├── pokeapi-sprites.local.js       nạp sau js\pokedex-pokemon.js: thêm mục ảnh động PokeAPI vào tab Flavor, dạng Shiny (tìm kiếm + trang)
+│   ├── stats-chart.local.js           nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
-│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh động từ PokeAPI)
+│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh động từ PokeAPI + icon shiny PokeSprite)
 ├── vendor\                            KHÔNG sửa (git status của 4 repo luôn sạch)
 │   ├── pokemon-showdown-dex\          source website
 │   ├── pokemon-showdown-client\       + node_modules, output build (gitignored), caches\pokemon-showdown (junction)

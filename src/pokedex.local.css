@@ -17,31 +17,37 @@
 	text-overflow: ellipsis;
 }
 
-/* Header: shiny sprite on its own line under the main one; "Shiny" entry in Formes (src/pokeapi-sprites.local.js). */
-.dexentry .sprite-stack {
-	float: left;
-	padding-bottom: 6px;
-	text-align: center;
+/* Shiny icon box with no shiny icon downloaded: the normal icon with a star. */
+.shiny-noicon {
+	position: relative;
 }
-.dexentry .sprite-stack .sprite {
-	float: none;
-	display: block;
-	padding-bottom: 0;
+.shiny-noicon::after {
+	content: "\2605";
+	position: absolute;
+	top: 0;
+	right: 2px;
+	color: #e8a800;
+	font-size: 10px;
+	line-height: 10px;
 }
-.dexentry .sprite-stack img + img {
-	display: block;
-	padding: 0 10px;
+
+/* Base stats: hexagon chart beside the table (src/stats-chart.local.js), below it on narrow pages. */
+.dexentry dd.stats-with-chart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 }
-.dexentry .sprite-caption {
-	color: #777;
+.stats-chart .grid {
+	fill: none;
+	stroke: #ccc;
 }
-.shiny-toggle {
-	color: LinkText;
-	text-decoration: underline;
-	cursor: pointer;
+.stats-chart .value {
+	stroke-width: 1.5;
+	stroke-linejoin: round;
 }
-.shiny-toggle[aria-pressed="true"] {
-	color: inherit;
-	text-decoration: none;
-	font-weight: bold;
+.stats-chart text {
+	font-size: 9px;
+	fill: #777;
+	text-anchor: middle;
+	dominant-baseline: central;
 }

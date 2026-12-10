@@ -44,6 +44,8 @@
     "pokeapiSprites": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/",
     "pokeapiPokemonCsv": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
     "pokeapiTrees": "https://api.github.com/repos/PokeAPI/sprites/git/trees/master:sprites/pokemon/versions/",
+    "pokespriteBase": "https://raw.githubusercontent.com/msikma/pokesprite/master/",
+    "pokespriteTrees": "https://api.github.com/repos/msikma/pokesprite/git/trees/master:",
     "assetsRelease": "https://api.github.com/repos/VHN-DEV/pokemon/releases/tags/assets"
   },
   "sync": {

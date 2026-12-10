@@ -72,10 +72,11 @@ $html = [IO.File]::ReadAllText($idx)
 $html = [regex]::Replace($html, '(?s)<div class="pfx-topbar">.*?(?=<div class="pfx-panel">)', '')
 # Same-origin client URLs become root-relative so the site works on any host/port without a rebuild.
 $html = $html.Replace("`"//$clientRoute/", "`"/$($envCfg.clientMount)/")
-# PokeAPI sprite sections on the Flavor tab (src\pokeapi-sprites.local.js), loaded right after the panel it extends.
-Copy-Item -LiteralPath (Join-Path $P.Src 'pokeapi-sprites.local.js') -Destination (Join-Path $P.Public 'js')
-$withExtras = [regex]::Replace($html, '(<script src="/js/pokedex-pokemon\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/pokeapi-sprites.local.js`"></script>")
-if ($withExtras -eq $html) { throw 'index.php has no js/pokedex-pokemon.js script tag; cannot add pokeapi-sprites.local.js' }
+# Pokemon page additions, loaded right after the panel they extend: PokeAPI sprite sections and Shiny formes
+# (src\pokeapi-sprites.local.js), base stats hexagon chart (src\stats-chart.local.js).
+Copy-Item -LiteralPath (Join-Path $P.Src 'pokeapi-sprites.local.js'), (Join-Path $P.Src 'stats-chart.local.js') -Destination (Join-Path $P.Public 'js')
+$withExtras = [regex]::Replace($html, '(<script src="/js/pokedex-pokemon\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/pokeapi-sprites.local.js`"></script>`n`t<script src=`"/js/stats-chart.local.js`"></script>")
+if ($withExtras -eq $html) { throw 'index.php has no js/pokedex-pokemon.js script tag; cannot add the Pokemon page scripts' }
 $html = $withExtras
 [IO.File]::WriteAllText($idx, $html, (New-Object Text.UTF8Encoding $false))
 

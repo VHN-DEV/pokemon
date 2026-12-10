@@ -109,6 +109,14 @@ Cùng lệnh đó tải thêm các bộ ảnh động website gốc không có v
 Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng (không lấy ảnh dạng gốc thay cho dạng khác).
 `pokeapi\index.json` liệt kê ảnh có sẵn nên trang không hiện ô vỡ; chưa chạy `fill:sprites` thì tab Flavor giữ nguyên như gốc.
 
+Shiny được coi như một dạng (giống Mega): ô tìm kiếm có thêm dòng `<tên>-Shiny` ngay dưới mỗi Pokémon, dẫn tới
+`/pokemon/<id>shiny` (trang của chính Pokémon đó, hiện ảnh shiny); mục Formes có thêm dòng thứ hai gồm bản shiny
+của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\stats-chart.local.js`).
+Icon shiny là icon hộp pixel của [PokeSprite](https://github.com/msikma/pokesprite), cũng do `fill:sprites` tải về
+`pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown) và `pokeapi\picon-shiny-gen8\` (Pokémon Gen 8
+và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A, CAP: những con này dùng
+icon thường kèm dấu ★.
+
 ## 9. Vị trí các nhóm assets
 
 | Nhóm | Thư mục |
@@ -119,7 +127,7 @@ Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng 
 | Trainer | `…\sprites\trainers` |
 | `types\???.png` | lưu thành `…\sprites\types\%3F%3F%3F.png` (Windows cấm `?`) |
 | 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `vendor\showdown-assets\case-collisions` |
-| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM) | `vendor\showdown-assets\pokeapi\<thư mục>` + `index.json` |
+| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM), icon shiny từ PokeSprite | `vendor\showdown-assets\pokeapi\<thư mục>` + `index.json` |
 | Tiếng kêu | `vendor\showdown-assets\audio\cries` |
 | Gói gốc | `vendor\showdown-assets\sprites.zip` |
 | Thư viện smogon/sprites | `vendor\smogon-sprites\src` |

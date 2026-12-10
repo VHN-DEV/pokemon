@@ -6,7 +6,7 @@
 ```
 pokemon/
 ├── public/        web root (sinh bởi build) – index.php, js/, theme/, client/
-├── src/           code tích hợp tự viết: router.php, client-config.local.js, pokedex.local.css, pokeapi-sprites.local.js, tools/
+├── src/           code tích hợp tự viết: router.php, client-config.local.js, pokedex.local.css, pokeapi-sprites.local.js, stats-chart.local.js, tools/
 ├── vendor/        source gốc (không sửa) + sprites/audio + Node portable
 ├── config/        cấu hình: local.json, asset-mapping.json, manifests/
 ├── scripts/       script PowerShell (gọi qua npm)

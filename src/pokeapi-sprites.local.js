@@ -1,6 +1,9 @@
 /*** Local integration (loaded after js/pokedex-pokemon.js by scripts/build-site.ps1; upstream files are untouched) ***/
-// Sprite additions to the Pokemon page (styles in src/pokedex.local.css):
-// - header: the shiny Gen 5 sprite on its own line under the main one, and a "Shiny" entry in Formes that swaps them;
+// Shiny as a forme of its own, like Mega (styles in src/pokedex.local.css):
+// - search: a "-Shiny" row under each Pokemon row, linking to /pokemon/<id>shiny, a page for <id> showing the shiny sprite;
+// - header: a second Formes line with the shiny version of every forme (Shiny, Mega-Shiny...).
+//   Icons: PokeSprite's shiny box icons (npm run fill:sprites); without one, the normal icon marked with a star.
+// Sprite additions to the Flavor tab:
 // - Flavor tab: every sprite section in two rows, normal (front, back) then shiny (front, back);
 // - Flavor tab: the animated sets downloaded from PokeAPI/sprites (npm run fill:sprites), one section per set.
 //   <client>/pokeapi/index.json lists the sprite ids each directory has, so a section never shows a missing image.
@@ -35,7 +38,7 @@
 	}
 
 	function has(dir, id) {
-		return !!(index[dir] && index[dir].lookup[id]);
+		return !!(index && index[dir] && index[dir].lookup[id]);
 	}
 	function addSections(panel) {
 		var id = Dex.species.get(panel.id).spriteid;
@@ -58,47 +61,66 @@
 		});
 	}
 
-	function addShinyHeader(panel) {
+	// "<species id>shiny" (not itself a species) -> that species, else null.
+	function shinyOf(id) {
+		id = toID(id);
+		if (id.slice(-5) !== 'shiny' || Dex.species.get(id).exists) return null;
+		var species = Dex.species.get(id.slice(0, -5));
+		return species.exists ? species : null;
+	}
+	// Style for a 40x30 icon box showing the species' shiny icon; $el gets "shiny-noicon" when there is none.
+	function setShinyIcon($el, species) {
+		var id = species.spriteid, dir = Dex.resourcePrefix + 'pokeapi/', style;
+		// Gen 7 icons: the sheet's own icons recolored, aligned at this offset on PokeSprite's 68x56 canvas
+		if (has('picon-shiny', id)) style = 'background:transparent url(' + dir + 'picon-shiny/' + id + '.png) no-repeat -14px -25px';
+		// shortcut: Gen 8 icons are drawn bigger than the 40x30 box, so they are shown whole at half size; crop per icon if that looks too small.
+		else if (has('picon-shiny-gen8', id)) style = 'background:transparent url(' + dir + 'picon-shiny-gen8/' + id + '.png) no-repeat center / 34px 28px;image-rendering:pixelated';
+		$el.attr('style', style || Dex.getPokemonIcon(species)).toggleClass('shiny-noicon', !style);
+	}
+
+	function addShinyHeader(panel, isShiny) {
 		var $sprite = panel.$('img.sprite').first();
 		var normal = $sprite.attr('src') || '', shiny = normal.replace('/sprites/gen5/', '/sprites/gen5-shiny/');
 		if (shiny === normal) return;
+		var species = Dex.species.get(panel.id), url = '/pokemon/' + panel.id;
+		var link = function (href) { return $('<a data-target="replace"></a>').attr('href', href); };
 		var probe = new Image();
 		probe.onload = function () {
-			var $other = $('<img alt="" width="96" height="96" />').attr('src', shiny);
-			var $caption = $('<small class="sprite-caption">Shiny</small>');
-			$sprite.wrap('<div class="sprite-stack"></div>').after($other, $caption);
+			if (isShiny) {
+				$sprite.attr('src', shiny);
+				panel.$('h1 a').first().attr('href', url + 'shiny').append('<small>-Shiny</small>');
+			}
 
-			var $toggle = $('<span class="shiny-toggle" role="button" tabindex="0" aria-pressed="false"></span>')
-				.append($('<span class="picon"></span>').css('background', 'url("' + shiny + '") no-repeat center / 48px 48px'), 'Shiny');
-			var toggle = function () {
-				var on = $toggle.attr('aria-pressed') !== 'true';
-				$toggle.attr('aria-pressed', String(on));
-				$sprite.attr('src', on ? shiny : normal);
-				$other.attr('src', on ? normal : shiny);
-				$caption.text(on ? 'Normal' : 'Shiny');
-			};
-			$toggle.on('click', toggle).on('keydown', function (e) {
-				if (e.which === 13 || e.which === 32) { e.preventDefault(); toggle(); }
+			// Formes, second line: the shiny version of each forme upstream lists (base + otherFormes), linked
+			// like them; on a shiny page that one is the current one.
+			var base = species.forme ? Dex.species.get(species.baseSpecies) : species;
+			var $shinyLine = $('<div></div>');
+			$.each([base.id].concat(base.otherFormes || []), function (i, formeId) {
+				var forme = Dex.species.get(formeId), name = forme.id === base.id ? base.baseForme : forme.forme;
+				var $icon = $('<span class="picon"></span>');
+				ready.always(function () { setShinyIcon($icon, forme); });
+				$shinyLine.append(i ? ', ' : '', (isShiny && forme.id === species.id ? $('<strong></strong>') : link('/pokemon/' + forme.id + 'shiny'))
+					.append($icon, (name ? name + '-' : '') + 'Shiny'));
 			});
-
 			var $dd = panel.$('.dexentry dt').filter(function () { return $(this).text() === 'Formes:'; }).next('dd');
 			if ($dd.length) {
+				if (isShiny) $dd.children('strong').replaceWith(function () { return link(url).append($(this).contents()); });
 				var $req = $dd.children('div').first(); // "Must hold ..." stays last
-				if ($req.length) $req.before(', ', $toggle);
-				else $dd.append(', ', $toggle);
+				if ($req.length) $req.before($shinyLine);
+				else $dd.append($shinyLine);
 			} else {
-				// No other formes: Formes becomes "Base, Shiny", where upstream puts it (after Evolution).
-				var species = Dex.species.get(panel.id);
-				var $base = $('<strong></strong>').append($('<span class="picon"></span>').attr('style', Dex.getPokemonIcon(species)), species.baseForme || 'Base');
+				// No other formes: Formes becomes "Base" over "Shiny", where upstream puts it (after Evolution).
+				var $base = (isShiny ? link(url) : $('<strong></strong>'))
+					.append($('<span class="picon"></span>').attr('style', Dex.getPokemonIcon(species)), species.baseForme || 'Base');
 				panel.$('.dexentry dt').filter(function () { return $(this).text() === 'Evolution:'; }).next('dd')
-					.after($('<dt>Formes:</dt>'), ' ', $('<dd></dd>').append($base, ', ', $toggle));
+					.after($('<dt>Formes:</dt>'), ' ', $('<dd></dd>').append($base, $shinyLine));
 			}
 		};
 		probe.src = shiny;
 	}
 
 	// Missing index (fill:sprites not run yet): no PokeAPI sections.
-	$.getJSON(Dex.resourcePrefix + 'pokeapi/index.json').done(function (data) {
+	var ready = $.getJSON(Dex.resourcePrefix + 'pokeapi/index.json').done(function (data) {
 		$.each(data, function (dir, d) {
 			d.lookup = {};
 			$.each(d.ids, function (i, id) { d.lookup[id] = true; });
@@ -113,14 +135,41 @@
 
 	var proto = PokedexPokemonPanel.prototype;
 	var initialize = proto.initialize, renderDetails = proto.renderDetails;
-	proto.initialize = function () {
-		initialize.apply(this, arguments);
-		addShinyHeader(this);
+	proto.initialize = function (id) {
+		var shinyBase = shinyOf(id);
+		initialize.call(this, shinyBase ? shinyBase.id : id);
+		addShinyHeader(this, !!shinyBase);
 	};
 	proto.renderDetails = function () {
 		renderDetails.apply(this, arguments);
 		splitShinyRows(this);
 		if (index) addSections(this);
 		else waiting.push(this);
+	};
+
+	// Search: with a query typed, a "-Shiny" row (id "<id>shiny") under each Pokemon row; not where Pokemon rows are filters.
+	var search = BattleSearch.prototype, find = search.find, renderRow = search.renderRow;
+	search.find = function () {
+		var changed = find.apply(this, arguments);
+		if (changed && this.q && !this.engine.filterLabel('pokemon')) {
+			this.resultSet = $.map(this.resultSet, function (row) {
+				return row[0] === 'pokemon' && Dex.species.get(row[1]).num > 0 ? [row, ['pokemon', row[1] + 'shiny'].concat(row.slice(2))] : [row];
+			});
+			this.renderedIndex = 0;
+			this.renderingDone = false;
+			this.updateScroll();
+		}
+		return changed;
+	};
+	search.renderRow = function (id, type) {
+		var species = type === 'pokemon' && shinyOf(id);
+		if (!species) return renderRow.apply(this, arguments);
+		var args = [].slice.call(arguments);
+		args[0] = species.id;
+		var $row = $(renderRow.apply(this, args)), $a = $row.find('a');
+		if ($a.attr('href')) $a.attr('href', $a.attr('href') + 'shiny');
+		setShinyIcon($row.find('.iconcol span'), species);
+		$row.find('.pokemonnamecol').append('<small>-Shiny</small>');
+		return $row[0].outerHTML;
 	};
 })();

@@ -1,18 +1,19 @@
-// Sprites from PokeAPI/sprites, in two parts. Sprite ids come from the running Dex
+// Sprites from PokeAPI/sprites and shiny icons from PokeSprite, in three parts. Sprite ids come from the running Dex
 // (as in tests/smoke/assets-coverage.mjs). Never overwrites a file.
-//   node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir>
+//   node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir> <pokespriteBase/> <pokespriteTrees>
 // 1. Fill: sprites the Dex asks for but neither sprites.zip nor play.pokemonshowdown.com has, into <spritesDir>.
 //    Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
 //    else the same form + view + shininess in another style ("substitute": true in <manifestJson>).
 // 2. Extras: animated sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
 //    plus <extrasDir>/index.json, read by src/pokeapi-sprites.local.js to add those sections.
+// 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny*/<spriteid>.png.
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium} from 'playwright-core';
 
-const [base, spritesDir, apiBase, csvUrl, manifestFile, treesBase, extrasDir] = process.argv.slice(2);
-if (!extrasDir || !apiBase.endsWith('/') || !treesBase.endsWith('/')) {
-	console.error('usage: node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir>');
+const [base, spritesDir, apiBase, csvUrl, manifestFile, treesBase, extrasDir, iconBase, iconTrees] = process.argv.slice(2);
+if (!iconTrees || !apiBase.endsWith('/') || !treesBase.endsWith('/') || !iconBase.endsWith('/')) {
+	console.error('usage: node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir> <pokespriteBase/> <pokespriteTrees>');
 	process.exit(2);
 }
 
@@ -167,6 +168,30 @@ for (const [dir, remote, applies] of EXTRAS) {
 		if (!fs.existsSync(dst)) extraJobs.push({url: apiBase + 'versions/' + remote + '/' + f, dst});
 	}
 }
+
+// --- 3. shiny icons ---
+// [local dir, PokeSprite dir]. Gen 7 style first: Showdown's icon sheet has the same icons, so they line up with it.
+const ICONS = [['picon-shiny', 'pokemon-gen7x'], ['picon-shiny-gen8', 'pokemon-gen8']];
+const ICON_RENAMED = {'necrozma-duskmane': 'necrozma-dusk', 'necrozma-dawnwings': 'necrozma-dawn'};
+// PokeSprite spells some forms out (pikachu-original-cap, calyrex-ice-rider, alcremie-ruby-cream-strawberry, female/meowstic).
+const iconKeys = id => [ICON_RENAMED[id], id, id + 'cap', id + 'rider', id + 'strawberry', id.endsWith('-f') && 'female/' + id.slice(0, -2)]
+	.filter(Boolean).map(norm);
+const iconFound = new Set();
+for (const [dir, remote] of ICONS) {
+	const tree = await get(iconTrees + remote + '?recursive=1', true);
+	if (!tree || tree.truncated) throw new Error(`${iconTrees + remote}: missing or truncated tree`);
+	const files = new Map(tree.tree.filter(t => t.type === 'blob' && /^shiny\/.+\.png$/.test(t.path))
+		.map(t => [norm(t.path.slice('shiny/'.length, -'.png'.length)), t.path]));
+	for (const s of species) {
+		if (iconFound.has(s.spriteid) || !/^[a-z0-9-]+$/.test(s.spriteid)) continue;
+		const f = iconKeys(s.spriteid).map(k => files.get(k)).find(Boolean);
+		if (!f) continue;
+		iconFound.add(s.spriteid);
+		const dst = path.join(extrasDir, dir, s.spriteid + '.png');
+		if (!fs.existsSync(dst)) extraJobs.push({url: iconBase + remote + '/' + f, dst});
+	}
+}
+
 const queued = extraJobs.length;
 const extraFailed = await pool(extraJobs, async ({url, dst}) => {
 	const buf = await get(url);
@@ -175,7 +200,7 @@ const extraFailed = await pool(extraJobs, async ({url, dst}) => {
 });
 // Index of what is on disk (not only this run), so the page never shows a missing image.
 const index = {};
-for (const [dir] of EXTRAS) {
+for (const [dir] of [...EXTRAS, ...ICONS]) {
 	const names = fs.existsSync(path.join(extrasDir, dir)) ? fs.readdirSync(path.join(extrasDir, dir)).filter(n => !n.endsWith('.part')) : [];
 	if (names.length) index[dir] = {ext: path.extname(names[0]), ids: names.map(n => n.replace(/\.\w+$/, '')).sort()};
 }
