@@ -8,7 +8,7 @@
 // 2. Extras: sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
 //    plus <extrasDir>/index.json, read by src/web/pokeapi-sprites.local.js to add those sections,
 //    and pokeapi-extras.json next to <manifestJson>: the same entries with their source URL (GitHub Pages build).
-// 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny/<spriteid>.png.
+// 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny*/<spriteid>.png.
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium} from 'playwright-core';
@@ -195,9 +195,9 @@ for (const [dir, remote, applies] of EXTRAS) {
 }
 
 // --- 3. shiny icons ---
-// [local dir, PokeSprite dir]. Only the Gen 7 style: Showdown's icon sheet has the same icons, so they line up with it
-// (PokeSprite's Gen 8 icons are other drawings: src/web/pokeapi-sprites.local.js recolors Showdown's icon instead).
-const ICONS = [['picon-shiny', 'pokemon-gen7x']];
+// [local dir, PokeSprite dir]. Gen 7 style first: Showdown's icon sheet has the same icons, so they line up with it.
+// The Gen 8 icons are other drawings: shown only in the Flavor tab (src/web/pokeapi-sprites.local.js recolors Showdown's icon instead).
+const ICONS = [['picon-shiny', 'pokemon-gen7x'], ['picon-shiny-gen8', 'pokemon-gen8']];
 const ICON_RENAMED = {'necrozma-duskmane': 'necrozma-dusk', 'necrozma-dawnwings': 'necrozma-dawn'};
 // PokeSprite spells some forms out (pikachu-original-cap, calyrex-ice-rider, alcremie-ruby-cream-strawberry, female/meowstic).
 const iconKeys = id => [ICON_RENAMED[id], id, id + 'cap', id + 'rider', id + 'strawberry', id.endsWith('-f') && 'female/' + id.slice(0, -2)]

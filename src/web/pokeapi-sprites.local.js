@@ -13,7 +13,7 @@
 (function () {
 	var four = function (d) { return [[d, d + '-back'], [d + '-shiny', d + '-back-shiny']]; };
 	var GROUPS = [
-		// [title, existing section it goes after (none: at the end), rows of directories, image class]
+		// [title, existing section it goes after (none: at the end), rows of directories, image class, source (PokeAPI)]
 		// Groups after the same section come out in reverse order: the last one listed is first.
 		['Pok&eacute;mon HOME renders', 'Flavor', four('home'), 'pokeapi-large'],
 		['Official artwork', 'Flavor', four('artwork'), 'pokeapi-large'],
@@ -24,7 +24,9 @@
 		['Animated Gen 4 sprites (Platinum)', 'Gen 4 Sprites', four('gen4ani')],
 		['Animated Gen 3 sprites (Emerald)', 'Gen 3 Sprites', four('gen3ani')],
 		['Animated Gen 2 sprites (Crystal)', 'Gen 2 Sprites', four('gen2ani')],
-		['Box icons (Gen 5, Gen 6, Gen 7)', '', [['icons-gen5', 'icons-gen6', 'icons-gen7']], 'pokeapi-icon']
+		['Box icons (Gen 5, Gen 6, Gen 7)', '', [['icons-gen5', 'icons-gen6', 'icons-gen7']], 'pokeapi-icon'],
+		// Gen 8: other drawings than Showdown's, which the shiny Formes line and search rows recolor instead
+		['Shiny box icons (Gen 7, Gen 8)', '', [['picon-shiny', 'picon-shiny-gen8']], 'pokeapi-icon', 'PokeSprite']
 	];
 	// Scarlet/Violet ride forms, not Dex species (no battle data): formes like Mega all the same, with a page each
 	// (/pokemon/koraidonlimitedbuild, and its shiny one) showing the species' data, its gen9sv sprite in the header
@@ -79,7 +81,7 @@
 				if (imgs.length) rows = rows.concat(spritesTable(imgs));
 			});
 			if (!rows.length) return;
-			var section = [$('<li class="resultheader"><h3>' + g[0] + ' <small>(PokeAPI)</small></h3></li>')[0],
+			var section = [$('<li class="resultheader"><h3>' + g[0] + ' <small>(' + (g[4] || 'PokeAPI') + ')</small></h3></li>')[0],
 				$('<li class="content"></li>').append(rows)[0]];
 			var $after = $chart.find('li.resultheader h3').filter(function () { return $(this).text() === g[1]; })
 				.closest('li').next();
