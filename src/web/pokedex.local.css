@@ -63,3 +63,872 @@
 	zoom: 2;
 	image-rendering: pixelated;
 }
+
+/* ==== Theme: one system font, quiet palette, white content column on a soft background, flat controls. ====
+   Only colors, fonts, radii and spacing change: row heights (search results are virtualized at 33px per row)
+   and column widths stay as upstream sets them. */
+:root {
+	--dex-bg: #eef1f6;
+	--dex-surface: #fff;
+	--dex-soft: #f4f6fa;
+	--dex-line: #e0e5ec;
+	--dex-text: #1e2633;
+	--dex-muted: #677286;
+	--dex-accent: #2563eb;
+	--dex-accent-hover: #1d4ed8;
+	--dex-accent-soft: #edf3fe;
+	--dex-accent-text: #1e3a8a;
+	--dex-accent-strong: #2563eb;
+	--dex-accent-strong-hover: #1d4ed8;
+	--dex-border: #cfd6e0;
+	--dex-border-strong: #b4bdca;
+	--dex-hover: #e6ebf3;
+	--dex-track: #e5e9f0;
+	--dex-track-hover: rgba(255, 255, 255, .6);
+	--dex-head-bg: #e9eef6;
+	--dex-head-text: #33415a;
+	--dex-row-border: #d3e0fb;
+	--dex-row-cur: #dfe9fd;
+	--dex-row-cur-border: #b3c9f5;
+	--dex-col: #4a5568;
+	--dex-mark: #ffec99;
+	--dex-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color-scheme: light;
+}
+/* Dark mode: data-theme is set in <head> (scripts/build-site.ps1) from the stored choice or the system's,
+   and switched by the Solrock / Lunatone toggle (src/web/dex-ux.local.js). */
+:root[data-theme=dark] {
+	--dex-bg: #0d1117;
+	--dex-surface: #161b22;
+	--dex-soft: #1d242e;
+	--dex-line: #2a323d;
+	--dex-text: #e6edf3;
+	--dex-muted: #8d99aa;
+	--dex-accent: #6aa5ff;
+	--dex-accent-hover: #93bdff;
+	--dex-accent-soft: #172a45;
+	--dex-accent-text: #b9d3ff;
+	--dex-accent-strong: #2f6fe4;
+	--dex-accent-strong-hover: #4180f0;
+	--dex-border: #36404d;
+	--dex-border-strong: #4a5666;
+	--dex-hover: #252d38;
+	--dex-track: #232b36;
+	--dex-track-hover: rgba(255, 255, 255, .06);
+	--dex-head-bg: #1f2833;
+	--dex-head-text: #c9d3e0;
+	--dex-row-border: #24406b;
+	--dex-row-cur: #1d3557;
+	--dex-row-cur-border: #2f5a99;
+	--dex-col: #b3bdcb;
+	--dex-mark: #6b5200;
+	color-scheme: dark;
+}
+html, body {
+	background: var(--dex-bg);
+}
+body, textarea, .textbox, button,
+.utilichart h3, .dexentry h3, .resultheader h3,
+.utilichart .filter, .searchboxwrapper .filter,
+.utilichart .sortcol, .dexentry h1 code {
+	font-family: var(--dex-font);
+}
+body {
+	color: var(--dex-text);
+	-webkit-text-size-adjust: 100%;
+}
+a {
+	color: var(--dex-accent);
+	text-decoration: none;
+}
+a:hover {
+	color: var(--dex-accent-hover);
+	text-decoration: underline;
+}
+a.button:hover, a.type:hover, a.tier:hover, .pfx-backbutton:hover, .pokedex h1 a:hover {
+	text-decoration: none;
+}
+a.subtle {
+	color: inherit;
+}
+
+/* Panels: each panel's content is a white column; the panel itself and the go-left/right strips are the background. */
+.pfx-panel {
+	background: var(--dex-bg);
+	border-left: 1px solid var(--dex-line);
+	box-shadow: none;
+	scrollbar-width: thin;
+	scrollbar-color: var(--dex-border-strong) transparent;
+}
+.pfx-body {
+	min-height: 100%;
+	padding-bottom: 64px; /* the end of a list clears the theme toggle */
+	background: var(--dex-surface);
+	box-shadow: 0 0 0 1px var(--dex-line);
+}
+.pfx-go-left, .pfx-go-right {
+	background-color: var(--dex-soft);
+}
+.pfx-go-right {
+	border-left: 1px solid var(--dex-line);
+}
+.pfx-go-left:hover, .pfx-go-right:hover {
+	background-color: var(--dex-hover);
+}
+.pfx-loading {
+	border: 1px solid var(--dex-line);
+	border-radius: 10px;
+	background: var(--dex-surface);
+	color: var(--dex-muted);
+	box-shadow: 0 4px 16px rgba(16, 24, 40, .12);
+	font-size: 14px;
+	padding: 8px 0;
+}
+
+/* Buttons and text boxes */
+.button {
+	border: 1px solid var(--dex-border);
+	border-radius: 8px;
+	background: var(--dex-surface);
+	color: var(--dex-text);
+	text-shadow: none;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, .06);
+}
+.button:hover {
+	border-color: var(--dex-border-strong);
+	background: var(--dex-soft);
+	color: var(--dex-text);
+}
+.button:active {
+	background: var(--dex-hover);
+}
+.button.cur, .button.cur:hover, .button:disabled, .button:disabled:hover {
+	border-color: var(--dex-line);
+	background: var(--dex-soft);
+	color: var(--dex-muted);
+	box-shadow: none;
+}
+.textbox {
+	color: var(--dex-text);
+	border: 1px solid var(--dex-border);
+	border-radius: 8px;
+	background: var(--dex-surface);
+	box-shadow: none;
+}
+.textbox:hover {
+	border-color: var(--dex-border-strong);
+	background: var(--dex-surface);
+	box-shadow: none;
+}
+.textbox:focus {
+	border-color: var(--dex-accent);
+	background: var(--dex-surface);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, .18);
+}
+
+/* Tab bars (Search/Pokémon/Moves, Moves/Flavor/Events): a segmented control instead of folder tabs. */
+.tabbar, .tabbar.centered {
+	display: inline-flex;
+	gap: 2px;
+	margin: 0 0 14px;
+	padding: 3px;
+	border-radius: 10px;
+	background: var(--dex-track);
+}
+.tabbar:after {
+	display: none;
+}
+.tabbar .button, .tabbar .button.nav-first, .tabbar .button.nav-last,
+.tabbar .button.cur, .tabbar .button.cur:hover {
+	top: 0;
+	margin: 0;
+	padding: 6px 16px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--dex-muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+.tabbar .button:hover {
+	background: var(--dex-track-hover);
+	color: var(--dex-text);
+}
+.tabbar .button.cur, .tabbar .button.cur:hover {
+	background: var(--dex-surface);
+	color: var(--dex-text);
+	box-shadow: 0 1px 3px rgba(16, 24, 40, .14);
+}
+
+/* Home / search header. The search box padding is set inline by pokedex-search.js (room for filter chips), so the
+   extra room comes from min-height and text-indent. */
+.pokedex h1 {
+	padding: 56px 0 24px;
+	font-size: 40px;
+	font-weight: 800;
+	letter-spacing: -.02em;
+}
+.pokedex:is(.aboveresults, :has(~ .results li)) h1 {
+	padding: 14px 0 10px;
+	font-size: 20px;
+}
+.pokedex h1 a {
+	color: var(--dex-text);
+}
+.pokedex h1 a:before {
+	/* a small poke ball drawn with gradients */
+	content: "";
+	display: inline-block;
+	width: .72em;
+	height: .72em;
+	margin-right: .3em;
+	vertical-align: -.04em;
+	border: .07em solid #2b2f36;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle, #fff 0 17%, #2b2f36 18% 27%, transparent 28%),
+		linear-gradient(#e3350d 0 45%, #2b2f36 45% 55%, #fff 55%);
+}
+.pokedex:is(.aboveresults, :has(~ .results li)) {
+	/* with results listed, the tabs and search box stay pinned at the top while scrolling */
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	margin: 0;
+	padding: 0 10px 2px;
+	background: var(--dex-surface);
+	box-shadow: 0 1px 0 var(--dex-line);
+}
+.searchboxwrapper {
+	margin: 0 0 12px;
+}
+.searchbox {
+	box-sizing: border-box;
+	min-height: 44px;
+	border-radius: 12px;
+	font-size: 16px;
+	text-indent: 10px;
+}
+.searchbox-filters {
+	top: 9px;
+	left: 8px;
+}
+.utilichart .filter, .searchboxwrapper .filter {
+	padding: 2px 8px;
+	border: 1px solid var(--dex-row-cur-border);
+	border-radius: 999px;
+	background: var(--dex-accent-soft);
+	color: var(--dex-accent-text);
+	font-weight: 600;
+}
+.pokedex .buttonbar .button {
+	padding: 9px 18px;
+	font-size: 14px;
+}
+.pokedex .buttonbar .button:first-child {
+	border-color: var(--dex-accent-strong);
+	background: var(--dex-accent-strong);
+	color: #fff;
+}
+.pokedex .buttonbar .button:first-child:hover {
+	border-color: var(--dex-accent-strong-hover);
+	background: var(--dex-accent-strong-hover);
+}
+
+/* Result lists */
+.utilichart h3, .dexentry h3, .resultheader h3 {
+	margin: 5px 5px 0;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dex-head-bg);
+	color: var(--dex-head-text);
+	box-shadow: none;
+	text-shadow: none;
+	font-size: 13px;
+	font-weight: 700;
+}
+.dexentry > h3 {
+	margin: 10px 5px 8px;
+}
+.utilichart li > a {
+	border-radius: 8px;
+}
+.utilichart a.active, .utilichart a.active:hover, .utilichart.nokbd a:hover {
+	border-color: var(--dex-row-border);
+	background: var(--dex-accent-soft);
+}
+.utilichart a.sel, .utilichart a.sel:hover, .utilichart a.cur, .utilichart a.cur:hover {
+	border-color: var(--dex-row-cur-border);
+	background: var(--dex-row-cur);
+}
+.utilichart .col {
+	color: var(--dex-col);
+}
+.utilichart .namecol, .utilichart .pokemonnamecol, .utilichart .shortpokemonnamecol,
+.utilichart .movenamecol, .utilichart .shortmovenamecol, .utilichart .tagcol {
+	color: var(--dex-text);
+}
+.utilichart .tagcol {
+	border-right-color: var(--dex-line);
+}
+.utilichart .numcol {
+	color: #8a94a6;
+	font-size: 10px;
+}
+.utilichart .labelcol em, .utilichart .widelabelcol em, .utilichart .pplabelcol em,
+.utilichart .statcol em, .utilichart .bstcol em, .utilichart .stattitlecol {
+	color: #98a2b3;
+}
+/* Why a row is listed: the typed text in names (<b>, upstream) and what a filter matched (src/web/dex-ux.local.js). */
+.utilichart b, .utilichart mark.dex-hit {
+	border-radius: 3px;
+	background: var(--dex-mark);
+	box-shadow: 0 0 0 1px var(--dex-mark);
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+}
+.utilichart .typecol img.dex-hit {
+	opacity: 1;
+	outline: 2px solid #f2b705;
+	outline-offset: 1px;
+	border-radius: 2px;
+}
+/* Type symbols (src/web/dex-ux.local.js) where upstream draws 32x14 badges. */
+img.dex-typeicon {
+	margin-right: 3px;
+	vertical-align: middle;
+}
+.utilichart .typecol img {
+	vertical-align: middle;
+}
+.utilichart .typecol img.dex-typeicon {
+	opacity: 1;
+}
+.utilichart .typecol img.dex-typeicon.dex-hit {
+	border-radius: 50%;
+}
+.utilichart .result p .button.big {
+	padding: 6px 24px;
+}
+/* Sort row: one line that clips on narrow screens, like the rows under it (it used to wrap and hide half). */
+.utilichart .sortrow {
+	display: flex;
+	overflow: hidden;
+	height: 28px;
+	margin: 2px 5px 0;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dex-soft);
+}
+.utilichart .sortcol {
+	flex: none;
+	height: 28px;
+	color: var(--dex-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+.utilichart .sortcol:hover {
+	background: var(--dex-hover);
+	color: var(--dex-text);
+}
+.utilichart .sortcol.cur {
+	background: var(--dex-row-cur);
+	color: var(--dex-accent-text);
+}
+.utilichart .sortcol.numsortcol.cur, .utilichart .sortcol.numsortcol.cur:hover {
+	background: transparent;
+	color: var(--dex-muted);
+}
+
+/* Entry pages (Pokémon, move, item, ability, type, article) */
+.dexentry h1 {
+	padding: 18px 12px 8px;
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+.dexentry h1 a.subtle:hover {
+	color: inherit;
+	text-decoration: none;
+}
+.dexentry h1 code {
+	color: #98a2b3;
+	font-size: 15px;
+}
+.pfx-backbutton {
+	margin: 21px 4px 0 10px;
+	padding: 4px 10px;
+	border: 1px solid var(--dex-line);
+	border-radius: 999px;
+	background: var(--dex-soft);
+	box-shadow: none;
+	color: var(--dex-muted);
+	font-size: 13px;
+}
+.pfx-backbutton:hover {
+	border-color: var(--dex-border-strong);
+	background: var(--dex-hover);
+	color: var(--dex-text);
+}
+.pfx-backbutton:active {
+	padding: 4px 10px;
+	border-color: var(--dex-border-strong);
+	background: var(--dex-hover);
+	box-shadow: none;
+}
+.dexentry .tier {
+	margin: 22px 12px 0 0;
+	padding: 3px 10px;
+	border: 1px solid var(--dex-line);
+	border-radius: 999px;
+	background: var(--dex-soft);
+	color: var(--dex-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+.dexentry .tier:hover {
+	border-color: var(--dex-border-strong);
+	color: var(--dex-text);
+}
+.dexentry dt {
+	color: var(--dex-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+.dexentry .minor, table.stats .bst {
+	color: var(--dex-muted);
+}
+.type {
+	border-radius: 4px;
+}
+.statbar span {
+	height: 10px;
+	margin: 2px 0 0;
+	border-radius: 5px;
+	box-shadow: none;
+}
+.stats-chart .grid {
+	stroke: var(--dex-line);
+}
+.utilichart table.sprites img.pokeapi-large {
+	border-radius: 12px;
+}
+
+/* Pokémon page: the sprite on a tile, Types / Size / Abilities beside it as label-value rows in one column. */
+.dexentry .sprite {
+	margin: 4px 0 12px 10px;
+	padding: 10px;
+	border-radius: 16px;
+	background: var(--dex-soft);
+}
+.dexentry dl.typeentry, .dexentry dl.sizeentry, .dexentry dl.abilityentry {
+	display: grid;
+	grid-template-columns: 76px 1fr;
+	align-items: center;
+	float: none;
+	clear: none;
+	box-sizing: border-box;
+	width: auto;
+	min-height: 39px;
+	margin: 0 10px 0 142px;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--dex-line);
+	font-size: inherit;
+}
+.dexentry dl.abilityentry {
+	border-bottom: 0;
+}
+.dexentry dl.typeentry dt, .dexentry dl.sizeentry dt, .dexentry dl.abilityentry dt {
+	margin: 0;
+}
+.dexentry dl.typeentry dd, .dexentry dl.sizeentry dd, .dexentry dl.abilityentry dd {
+	padding: 0;
+}
+.dexentry dl.sizeentry br {
+	display: none;
+}
+.dexentry dl.sizeentry small {
+	margin-left: 8px;
+	color: var(--dex-muted);
+	font-size: 12px;
+}
+.dexentry dl.colentry dd {
+	min-height: 24px;
+}
+
+/* Move page: power / accuracy / PP as equal tiles. */
+.dexentry dl.powerentry, .dexentry dl.accuracyentry, .dexentry dl.ppentry {
+	width: auto;
+	min-width: 84px;
+	margin: 8px 0 12px 10px;
+	padding: 8px 14px 10px;
+	border-radius: 12px;
+	background: var(--dex-soft);
+}
+.dexentry dl.powerentry dt, .dexentry dl.accuracyentry dt, .dexentry dl.ppentry dt {
+	margin: 0;
+}
+.dexentry dl.powerentry dd, .dexentry dl.accuracyentry dd, .dexentry dl.ppentry dd {
+	padding: 2px 0 0;
+	color: var(--dex-text);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.15;
+}
+.dexentry dl.ppentry .minor {
+	display: inline;
+	margin-left: 4px;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/* Moves / Flavor / Events: underlined section tabs that stay pinned while scrolling the long move lists. */
+.dexentry .tabbar {
+	display: flex;
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	gap: 4px;
+	margin: 16px 0 6px;
+	padding: 0 10px;
+	border-radius: 0;
+	background: var(--dex-surface);
+	box-shadow: inset 0 -1px 0 var(--dex-line);
+}
+.dexentry .tabbar .button, .dexentry .tabbar .button.nav-first, .dexentry .tabbar .button.nav-last,
+.dexentry .tabbar .button.cur, .dexentry .tabbar .button.cur:hover, .dexentry .tabbar .button:hover {
+	padding: 11px 14px 9px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+.dexentry .tabbar .button:hover {
+	color: var(--dex-text);
+}
+.dexentry .tabbar .button.cur, .dexentry .tabbar .button.cur:hover {
+	border-bottom-color: var(--dex-accent);
+	color: var(--dex-accent);
+	font-weight: 600;
+}
+.dexentry .dex-tabs {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	margin: 16px 0 6px;
+	background: var(--dex-surface);
+	box-shadow: 0 1px 0 var(--dex-line);
+}
+.dexentry .dex-tabs .tabbar {
+	position: static;
+	margin: 0;
+}
+.dexentry .dex-sections {
+	padding: 8px 10px;
+}
+
+/* Chips: quick filters above the Pokémon / Moves lists, learnset sections (src/web/dex-ux.local.js) */
+.dex-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	text-align: left;
+}
+.dex-filters {
+	gap: 6px 6px;
+	margin: 12px 10px;
+	padding: 2px 0;
+}
+.dex-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 11px;
+	border: 1px solid var(--dex-line);
+	border-radius: 999px;
+	background: var(--dex-surface);
+	color: var(--dex-text);
+	font-size: 12.5px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.dex-chip:hover {
+	border-color: var(--dex-border-strong);
+	background: var(--dex-soft);
+}
+.dex-chip[aria-pressed=true] {
+	border-color: var(--dex-accent);
+	background: var(--dex-accent-soft);
+	color: var(--dex-accent-text);
+	font-weight: 600;
+}
+.dex-chip small {
+	color: var(--dex-muted);
+	font-size: 11px;
+	font-weight: 400;
+}
+.dex-filters .dex-chip:before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--c);
+}
+.dex-physical { --c: #d65d51; } .dex-special { --c: #7d828d; } .dex-status { --c: #c5c2c5; }
+/* Type chips: the round type symbol alone (18 fit one line of the 639px column); picked ones get a ring,
+   and while any is picked the others fade back. */
+.dex-filters .dex-chip.dex-type {
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+}
+.dex-filters .dex-chip.dex-type:before {
+	display: none;
+}
+.dex-chip.dex-type img {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+.dex-chip.dex-type[aria-pressed=true] {
+	box-shadow: 0 0 0 2px var(--dex-surface), 0 0 0 4px var(--dex-accent);
+}
+.dex-filters:has(.dex-type[aria-pressed=true]) .dex-type[aria-pressed=false] img {
+	opacity: .35;
+}
+
+/* Pager under paged result lists */
+.dex-pager {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	margin: 16px 5px 4px;
+}
+.dex-pager .button {
+	min-width: 36px;
+	height: 36px;
+	padding: 0 10px;
+	font-size: 14px;
+}
+.dex-pager .button[aria-current], .dex-pager .button[aria-current]:hover {
+	border-color: var(--dex-accent-strong);
+	background: var(--dex-accent-strong);
+	color: #fff;
+	font-weight: 600;
+}
+.dex-pager .button:disabled:not([aria-current]) {
+	opacity: .45;
+}
+.dex-gap {
+	padding: 0 2px;
+	color: var(--dex-muted);
+}
+.dex-pager-info {
+	flex-basis: 100%;
+	margin-top: 4px;
+	color: var(--dex-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+/* Sort direction: a small arrow under the sorted column's name */
+.utilichart .sortcol {
+	position: relative;
+}
+.utilichart .sortrow:is(.dex-asc, .dex-desc) .sortcol.cur {
+	padding-bottom: 7px;
+}
+.utilichart .sortrow:is(.dex-asc, .dex-desc) .sortcol.cur:after {
+	position: absolute;
+	right: 0;
+	bottom: 2px;
+	left: 0;
+	font-size: 7px;
+	line-height: 7px;
+}
+.utilichart .sortrow.dex-asc .sortcol.cur:after {
+	content: "\25B2";
+}
+.utilichart .sortrow.dex-desc .sortcol.cur:after {
+	content: "\25BC";
+}
+
+@media (max-width: 520px) {
+	.pokedex h1 {
+		padding: 24px 0 14px;
+		font-size: 32px;
+	}
+	.pokedex:is(.aboveresults, :has(~ .results li)) {
+		padding-top: 10px;
+	}
+	.pokedex:is(.aboveresults, :has(~ .results li)) h1 {
+		/* on phones the pinned header is only tabs + search box; the Search tab leads home */
+		display: none;
+	}
+	.tabbar.centered {
+		display: flex;
+	}
+	.tabbar.centered li {
+		flex: 1;
+	}
+	.tabbar.centered .button {
+		width: 100%;
+		padding: 8px 0;
+	}
+	.pfx-body {
+		box-shadow: none;
+	}
+	.dex-chips {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.dex-filters {
+		/* the row runs to the screen edge so a cut-off chip shows there is more to swipe */
+		margin-right: 0;
+		padding-right: 10px;
+	}
+	.dexentry h1 {
+		font-size: 22px;
+	}
+	.dexentry dl.typeentry, .dexentry dl.sizeentry, .dexentry dl.abilityentry {
+		grid-template-columns: 66px 1fr;
+	}
+	.stats-chart {
+		margin: 6px auto 0;
+	}
+	/* evolution stages as centered columns: icon over name */
+	table.evos td {
+		text-align: center;
+	}
+	table.evos .pokemonicon, table.evos .picon {
+		display: block;
+		margin: 0 auto 2px;
+	}
+}
+
+/* Small motion: smooth hover/press feedback, stat bars grow in, new pages fade in. Off when reduced motion is asked. */
+@media (prefers-reduced-motion: no-preference) {
+	.button, .textbox, .pfx-backbutton, .dexentry .tier, .utilichart li > a, .utilichart .sortcol,
+	.utilichart .filter, .searchboxwrapper .filter, .pfx-go-left, .pfx-go-right {
+		transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+	}
+	a.type {
+		transition: opacity .15s ease;
+	}
+	.button:active {
+		transform: translateY(1px);
+	}
+	.statbar span {
+		transform-origin: left;
+		animation: dex-grow .5s ease-out both;
+	}
+	.pfx-body {
+		animation: dex-fade .2s ease-out;
+	}
+}
+@keyframes dex-grow {
+	from { transform: scaleX(0); }
+}
+@keyframes dex-fade {
+	from { opacity: 0; }
+}
+.button:focus-visible, a:focus-visible, .utilichart .sortcol:focus-visible {
+	outline: 2px solid var(--dex-accent);
+	outline-offset: 2px;
+}
+
+/* Dark mode: upstream colors that are not tokens */
+:root[data-theme=dark] table.stats .ministat, :root[data-theme=dark] .movetag,
+:root[data-theme=dark] .utilichart .itemdesccol, :root[data-theme=dark] .utilichart .abilitydesccol,
+:root[data-theme=dark] .utilichart .movedesccol, :root[data-theme=dark] .utilichart .notfound em {
+	color: var(--dex-muted);
+}
+:root[data-theme=dark] .stats-chart text {
+	fill: var(--dex-muted);
+}
+:root[data-theme=dark] .dexentry .fa-mars {
+	color: #8fb4ff;
+}
+:root[data-theme=dark] .dexentry .fa-venus {
+	color: #ff9ec7;
+}
+:root[data-theme=dark] .warning {
+	border-color: #a5521c;
+	background: #3a2516;
+}
+:root[data-theme=dark] .utilichart .illegalcol em {
+	border-color: #e06666;
+	color: #ff8a8a;
+}
+
+/* Light/dark toggle, bottom right: Solrock by day, Lunatone by night, sliding along a track. */
+.dex-theme-toggle {
+	position: fixed;
+	right: 14px;
+	bottom: 14px;
+	z-index: 30;
+	width: 64px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid var(--dex-line);
+	border-radius: 999px;
+	background: var(--dex-surface);
+	box-shadow: 0 2px 10px rgba(16, 24, 40, .18);
+	cursor: pointer;
+}
+.dex-theme-toggle:before {
+	content: "";
+	position: absolute;
+	top: 14px;
+	right: 12px;
+	left: 12px;
+	height: 6px;
+	border-radius: 3px;
+	background: var(--dex-track);
+}
+.dex-theme-toggle .dex-knob {
+	position: absolute;
+	top: 1px;
+	left: -2px;
+	width: 40px;
+	height: 30px;
+}
+.dex-theme-toggle .dex-knob span {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 40px;
+	height: 30px;
+}
+.dex-theme-toggle .dex-moon, :root[data-theme=dark] .dex-theme-toggle .dex-sun {
+	opacity: 0;
+}
+:root[data-theme=dark] .dex-theme-toggle .dex-moon {
+	opacity: 1;
+}
+:root[data-theme=dark] .dex-theme-toggle .dex-knob {
+	transform: translateX(26px);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.dex-theme-toggle .dex-knob {
+		transition: transform .25s ease;
+	}
+	.dex-theme-toggle .dex-knob span {
+		transition: opacity .2s ease;
+	}
+	html, body, .pfx-panel, .pfx-body {
+		transition: background-color .2s ease;
+	}
+}

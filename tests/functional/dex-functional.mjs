@@ -124,6 +124,71 @@ await check('Move filter (Moves tab) "electric" + Enter', async () => {
 	return expectAll(await search('electric', true), ['Electric', 'Thunderbolt']);
 });
 
+// Local additions (src/web/dex-ux.local.js): result pages, sort direction, filter chips, marks on matches, learnset sections.
+const currentPage = () => page.locator('.dex-pager [aria-current]').innerText();
+await check('Result pages (Pokémon tab): 50 rows a page, page 2', async () => {
+	await open('pokemon/');
+	const rows = await page.locator('.results a[href^="/pokemon/"]').count();
+	if (rows > 50) throw new Error(`${rows} rows on page 1`);
+	const firstRow = await page.locator('.results a[href^="/pokemon/"]').first().getAttribute('href');
+	await page.locator('.dex-pager button', {hasText: /^2$/}).click();
+	await page.waitForTimeout(300);
+	const firstRow2 = await page.locator('.results a[href^="/pokemon/"]').first().getAttribute('href');
+	if (await currentPage() !== '2' || firstRow2 === firstRow) throw new Error(`page ${await currentPage()}, first row ${firstRow2}`);
+	return `${rows} rows, page 2 starts at ${firstRow2}`;
+});
+await check('A new search starts at page 1 and marks the matched type', async () => {
+	await search('ghost');
+	const marked = await page.locator('.results img.dex-hit[src$="/type-icons/ghost.svg"]').count();
+	if (await currentPage() !== '1' || marked < 10) throw new Error(`page ${await currentPage()}, ${marked} marked`);
+	return `page 1, ${marked} Ghost icons marked`;
+});
+await check('Sort row shows the direction (BST: high first, then low first)', async () => {
+	await open('pokemon/');
+	await page.locator('.sortcol[data-sort=bst]').click();
+	const desc = await page.locator('.sortrow.dex-desc').count();
+	await page.locator('.sortcol[data-sort=bst]').click();
+	const asc = await page.locator('.sortrow.dex-asc').count();
+	if (!desc || !asc) throw new Error(`desc ${desc}, asc ${asc}`);
+	return 'high first, low first';
+});
+await check('Type chip filters the list and marks the type; a second click clears it', async () => {
+	await open('pokemon/');
+	const chip = page.locator('.dex-filters .dex-chip[data-entry="type|Fire"]');
+	await chip.click();
+	await page.waitForTimeout(300);
+	const rows = await page.locator('.results a[href^="/pokemon/"]').count();
+	const marked = await page.locator('.results img.dex-hit[src$="/type-icons/fire.svg"]').count();
+	if (await chip.getAttribute('aria-pressed') !== 'true' || !rows || marked !== rows) throw new Error(`${marked}/${rows} marked`);
+	const filtered = expectAll(await text('.results'), ['Filters:', 'Fire']);
+	await chip.click();
+	await page.waitForTimeout(300);
+	if (await chip.getAttribute('aria-pressed') !== 'false' || (await text('.results')).includes('Filters:')) throw new Error('filter not cleared');
+	return `${filtered} (${rows} rows, all marked), cleared`;
+});
+await check('Learnset sections (Pokémon page): one section at a time', async () => {
+	await open('pokemon/charizard');
+	const tm = page.locator('.dex-sections button', {hasText: 'TM/HM'});
+	await tm.click();
+	const shown = await page.locator('.dexentry .utilichart > li').evaluateAll(lis => lis.filter(li => li.offsetParent).map(li => li.dataset.section));
+	if (!shown.length || new Set(shown).size !== 1) throw new Error('sections shown: ' + [...new Set(shown)].join(','));
+	await page.locator('.dex-sections button').first().click();
+	const all = await page.locator('.dexentry .utilichart > li').evaluateAll(lis => lis.filter(li => li.offsetParent).length);
+	return `TM/HM ${shown.length - 1} moves, All ${all} rows`;
+});
+await check('Light/dark toggle switches the theme and keeps it after a reload', async () => {
+	await open('');
+	const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+	const before = await theme();
+	await page.locator('.dex-theme-toggle').click();
+	const after = await theme();
+	await open('');
+	const kept = await theme();
+	await page.locator('.dex-theme-toggle').click(); // back as it was
+	if (!before || before === after || kept !== after) throw new Error(`${before} -> ${after}, after reload ${kept}`);
+	return `${before} -> ${after}, kept after reload`;
+});
+
 await check('Pokémon detail: Charizard', async () => {
 	await open('pokemon/charizard');
 	return expectAll(await text('body'), ['Charizard', '#6', 'Types:', 'Abilities:', 'Blaze', 'Solar Power', 'Base stats', 'Evolution', 'Charmander', 'Mega-X', 'Mega-Y']);
@@ -195,7 +260,7 @@ await check('Item detail: Leftovers (+ item icon sheet)', async () => {
 await check('Type page: Fire (type chart)', async () => {
 	await open('types/fire');
 	expectAll(await text('body'), ['Fire', 'Weaknesses', 'Resistances', 'Immunities']);
-	return imagesLoaded('img[src*="/sprites/types/"]');
+	return imagesLoaded('img[src*="/images/type-icons/"]');
 });
 await check('Tier page: OU', async () => { await open('tiers/ou'); return expectAll(await text('body'), ['OU']); });
 await check('Egg group page: Monster', async () => { await open('egggroups/monster'); return expectAll(await text('body'), ['Monster', 'Bulbasaur']); });

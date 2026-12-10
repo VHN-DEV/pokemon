@@ -15,9 +15,11 @@ D:\Projects\pokemon\
 │   ├── web\                           chèn vào site khi build (scripts\build-site.ps1)
 │   │   ├── client-config.local.js     nối vào config.js: tài nguyên lấy từ máy local
 │   │   ├── dex-text.local.js          nạp sau battledata.js: mô tả move/item/ability
-│   │   ├── pokedex.local.css          nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
+│   │   ├── dex-ux.local.js            nạp sau js\pokedex-search.js: phân trang kết quả, chiều sắp xếp, chip lọc hệ, icon hệ SVG trong danh sách, đánh dấu lý do khớp, tab mục learnset, nút sáng/tối
+│   │   ├── pokedex.local.css          nối vào theme\pokedex.css: giao diện (màu, chữ, bố cục, chế độ tối), header bỏ, tên dài "…"
 │   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang), dạng cưỡi Koraidon/Miraidon
-│   │   └── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
+│   │   ├── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
+│   │   └── type-icons\                icon SVG 18 hệ (partywhale/pokemon-type-icons, MIT) -> public\images\type-icons
 │   ├── server\router.php              thay .htaccess của Dex cho PHP built-in server
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
 │                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh bổ sung từ PokeAPI + icon shiny PokeSprite)

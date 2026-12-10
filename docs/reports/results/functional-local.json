@@ -1,25 +1,26 @@
 {
   "base": "http://127.0.0.1:8001/",
   "blockExternal": false,
-  "when": "2026-12-10T03:12:28.636Z",
-  "passed": 33,
+  "when": "2026-12-10T04:48:10.998Z",
+  "passed": 39,
   "failed": 0,
-  "requests": 1087,
+  "requests": 1510,
   "externalRequests": 0,
   "externalHosts": [],
   "requestsByHost": {
     "127.0.0.1:8001": {
-      "document": 19,
-      "stylesheet": 95,
-      "script": 494,
-      "xhr": 20,
-      "font": 19,
-      "image": 438,
+      "document": 25,
+      "stylesheet": 125,
+      "script": 675,
+      "xhr": 26,
+      "font": 25,
+      "image": 632,
       "media": 1,
       "fetch": 1
     }
   },
   "failedRequests": [
+    "net::ERR_ABORTED http://127.0.0.1:8001/client/sprites/types/Bird.png",
     "net::ERR_ABORTED http://127.0.0.1:8001/client/audio/cries/charizard.mp3"
   ],
   "consoleErrors": [],
@@ -28,7 +29,7 @@
       "name": "Home: no site header, tabs, search box",
       "pass": true,
       "detail": "Pokédex, Search, Pokémon, Moves",
-      "snapshot": "Pokédex SearchPokémonMoves Pokédex Search I'm Feeling Lucky"
+      "snapshot": "Pokédex Search Pokémon Moves Pokédex Search I'm Feeling Lucky"
     },
     {
       "name": "Search Pokémon \"pikachu\"",
@@ -94,7 +95,7 @@
       "name": "Result click opens a panel (URL changes)",
       "pass": true,
       "detail": "Pikachu, Base stats",
-      "snapshot": "Pokédex SearchPokémonMoves Pokémon Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Shiny Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola-Shiny Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle-Shiny Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Cosplay Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 9"
+      "snapshot": "Pokédex Search Pokémon Moves Pokémon Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Shiny Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola-Shiny Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle-Shiny Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Cosplay Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe"
     },
     {
       "name": "Panel back button returns to search",
@@ -115,10 +116,46 @@
       "snapshot": "Moves Electric Terrain Accuracy — PP 16 5 turns. Grounded: +Electric power, can't sleep. Hidden Power Electric Power 60 Accuracy 100% PP 24 Types Electric Filter Electric-type moves 10,000,000 Volt Thunderbolt Power 195 Accuracy — PP 1 Very high critical hit ratio. Aura Wheel Power 110 Accuracy 100% PP 16 Morpeko: Electric; Hangry: Dark; 100% +1 Spe. Bolt Beak Power 85 Accuracy 100% PP 16 Power doubles if user moves before the target. Bolt Strike Power 130 Accuracy 85% PP 8 20% chance to paralyze the target. Buzzy Buzz Power 60 Accuracy 100% PP 32 100% chance to paralyze the foe. Catastropika "
     },
     {
+      "name": "Result pages (Pokémon tab): 50 rows a page, page 2",
+      "pass": true,
+      "detail": "49 rows, page 2 starts at /pokemon/pikachupartner",
+      "snapshot": ""
+    },
+    {
+      "name": "A new search starts at page 1 and marks the matched type",
+      "pass": true,
+      "detail": "page 1, 44 Ghost icons marked",
+      "snapshot": ""
+    },
+    {
+      "name": "Sort row shows the direction (BST: high first, then low first)",
+      "pass": true,
+      "detail": "high first, low first",
+      "snapshot": ""
+    },
+    {
+      "name": "Type chip filters the list and marks the type; a second click clears it",
+      "pass": true,
+      "detail": "Filters:, Fire (46 rows, all marked), cleared",
+      "snapshot": "Filters: Fire (backspace = delete filter) Sort: Name Types Abilities HP Atk Def SpA SpD Spe BST Generation 1 LC Charmander Blaze Solar Power HP 39 Atk 52 Def 43 SpA 60 SpD 50 Spe 65 BST 309 NFE Charmeleon Blaze Solar Power HP 58 Atk 64 Def 58 SpA 80 SpD 65 Spe 80 BST 405 ZU Charizard Blaze Solar Power HP 78 Atk 84 Def 78 SpA 109 SpD 85 Spe 100 BST 534 Illegal Charizard-Mega-X Tough Claws HP 78 Atk 130 Def 111 SpA 130 SpD 85 Spe 100 BST 634 Illegal Charizard-Mega-Y Drought HP 78 Atk 104 Def 78 SpA 159 SpD 115 Spe 100 BST 634 Illegal Charizard-Gmax Blaze Solar Power HP 78 Atk 84 Def 78 SpA 109 S"
+    },
+    {
+      "name": "Learnset sections (Pokémon page): one section at a time",
+      "pass": true,
+      "detail": "TM/HM 61 moves, All 175 rows",
+      "snapshot": ""
+    },
+    {
+      "name": "Light/dark toggle switches the theme and keeps it after a reload",
+      "pass": true,
+      "detail": "light -> dark, kept after reload",
+      "snapshot": ""
+    },
+    {
       "name": "Pokémon detail: Charizard",
       "pass": true,
       "detail": "Charizard, #6, Types:, Abilities:, Blaze, Solar Power, Base stats, Evolution, Charmander, Mega-X, Mega-Y",
-      "snapshot": " Pokédex ZU Charizard #6 Types: FIRE FLYING Size: 1.7 m, 90.5 kg Grass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level HP Atk Def Spe SpD SpA Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y Shiny, Mega-X-Shiny, Mega-Y-Shiny Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD Move"
+      "snapshot": " Pokédex ZU Charizard #6 Types: FIRE FLYING Size: 1.7 m, 90.5 kgGrass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level HP Atk Def Spe SpD SpA Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y Shiny, Mega-X-Shiny, Mega-Y-Shiny Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD Moves"
     },
     {
       "name": "Pokémon detail: gen 5 sprite",
@@ -135,7 +172,7 @@
     {
       "name": "Pokémon Flavor tab: animated GIF + static sprites",
       "pass": true,
-      "detail": "38 images loaded, 14 GIF",
+      "detail": "53 images loaded, 14 GIF",
       "snapshot": ""
     },
     {
@@ -148,13 +185,13 @@
       "name": "Pokémon forme: Rotom-Wash",
       "pass": true,
       "detail": "Rotom, Wash, Electric, Water",
-      "snapshot": " Pokédex UU Rotom-Wash #479 Types: ELECTRIC WATER Size: 0.3 m, 0.3 kg Grass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level HP Atk Def Spe SpD SpA Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow Shiny, Heat-Shiny, Wash-Shiny, Frost-Shiny, Fan-Shiny, Mow-Shiny Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water MovesFlavor Level-up – Ast"
+      "snapshot": " Pokédex UU Rotom-Wash #479 Types: ELECTRIC WATER Size: 0.3 m, 0.3 kgGrass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level HP Atk Def Spe SpD SpA Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow Shiny, Heat-Shiny, Wash-Shiny, Frost-Shiny, Fan-Shiny, Mow-Shiny Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water Moves Flavor All 82 Level-u"
     },
     {
       "name": "Pokémon regional forme: Ninetales-Alola",
       "pass": true,
       "detail": "Ninetales, Alola, Ice, Fairy",
-      "snapshot": " Pokédex ZUBL Ninetales-Alola #38 Types: ICE FAIRY Size: 1.1 m, 19.9 kg Grass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level HP Atk Def Spe SpD SpA Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola Shiny, Alola-Shiny Egg groups: Field Gender ratio: 25% male, 75% female MovesFlavor Level-up – Dazzling Gleam Power 80 Accuracy 100% PP 16 – Auro"
+      "snapshot": " Pokédex ZUBL Ninetales-Alola #38 Types: ICE FAIRY Size: 1.1 m, 19.9 kgGrass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level HP Atk Def Spe SpD SpA Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola Shiny, Alola-Shiny Egg groups: Field Gender ratio: 25% male, 75% female Moves Flavor All 107 Level-up 17 TM/HM 49 Egg from Vulpix-Alola 6 Event 5 "
     },
     {
       "name": "Move detail: Thunderbolt",
@@ -165,7 +202,7 @@
     {
       "name": "Move detail: type/category icons",
       "pass": true,
-      "detail": "96 images loaded",
+      "detail": "30 images loaded",
       "snapshot": ""
     },
     {
@@ -190,7 +227,7 @@
       "name": "Type page: Fire (type chart)",
       "pass": true,
       "detail": "60 images loaded",
-      "snapshot": " Pokédex Fire Weaknesses: Resistances: Immunities: BRN status No type immunities MovesPokemon Physical Fire moves Bitter Blade Power 90 Accuracy 100% PP 16 Blaze Kick Power 85 Accuracy 90% PP 16 Blazing Torque Power 80 Accuracy 100% PP 16 Fire Fang Power 65 Accuracy 95% PP 24 Fire Lash Power 80 Accuracy 100% PP 24 Fire Punch Power 75 Accuracy 100% PP 24 Flame Charge Power 50 Accuracy 100% PP 32 Flame Wheel Power 60 Accuracy 100% PP 40 Flare Blitz Power 120 Accuracy 100% PP 24 G-Max Centiferno Power 10 Accuracy — PP 8 G-Max Fireball Power 160 Accuracy — PP 8 G-Max Wildfire Power 10 Accuracy — P"
+      "snapshot": " Pokédex Fire Weaknesses: Resistances: Immunities: BRN status No type immunities Moves Pokemon Physical Fire moves Bitter Blade Power 90 Accuracy 100% PP 16 Blaze Kick Power 85 Accuracy 90% PP 16 Blazing Torque Power 80 Accuracy 100% PP 16 Fire Fang Power 65 Accuracy 95% PP 24 Fire Lash Power 80 Accuracy 100% PP 24 Fire Punch Power 75 Accuracy 100% PP 24 Flame Charge Power 50 Accuracy 100% PP 32 Flame Wheel Power 60 Accuracy 100% PP 40 Flare Blitz Power 120 Accuracy 100% PP 24 G-Max Centiferno Power 10 Accuracy — PP 8 G-Max Fireball Power 160 Accuracy — PP 8 G-Max Wildfire Power 10 Accuracy — "
     },
     {
       "name": "Tier page: OU",

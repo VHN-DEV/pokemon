@@ -151,6 +151,12 @@ npm start
 
 In ra `Dex running (PID …): http://127.0.0.1:8001/`. Gọi lại khi đang chạy chỉ báo "Already running".
 
+Giao diện (`src\web\pokedex.local.css`, `src\web\dex-ux.local.js`): danh sách dài hơn 50 dòng chia trang (thanh trang
+ở cuối); icon hệ trong danh sách là SVG (rê chuột xem tên hệ); tab Pokémon/Moves có hàng icon hệ (và Physical/Special/Status) để lọc bằng một lần bấm, bấm lại để bỏ; phần khớp
+với từ khoá được tô vàng, icon hệ/ability/category khớp bộ lọc được viền; cột đang sắp xếp có mũi tên chiều (bấm lại để
+đảo, lần ba để bỏ). Trang Pokémon, tab Moves: hàng nút chọn mục (Level-up, TM/HM, Egg…). Nút gạt góc phải dưới
+(Solrock/Lunatone) đổi sáng/tối; lựa chọn lưu trong trình duyệt, chưa chọn thì theo hệ điều hành.
+
 ## 11. Dừng server
 
 ```powershell

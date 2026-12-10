@@ -1,6 +1,6 @@
 # ASSET INVENTORY
 
-Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-10T03:33:10.929Z. Mọi số liệu được đếm trực tiếp trên filesystem.
+Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-10T04:21:05.043Z. Mọi số liệu được đếm trực tiếp trên filesystem.
 
 ## 1. Cây sprite của Pokémon Showdown (dùng cho Dex)
 

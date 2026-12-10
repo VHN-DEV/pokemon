@@ -78,6 +78,19 @@ Copy-Item -LiteralPath (Join-Path $P.Web 'pokeapi-sprites.local.js'), (Join-Path
 $withExtras = [regex]::Replace($html, '(<script src="/js/pokedex-pokemon\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/pokeapi-sprites.local.js`"></script>`n`t<script src=`"/js/stats-chart.local.js`"></script>")
 if ($withExtras -eq $html) { throw 'index.php has no js/pokedex-pokemon.js script tag; cannot add the Pokemon page scripts' }
 $html = $withExtras
+# Search and list conveniences, loaded after the search panel they extend (src\web\dex-ux.local.js): result pages,
+# sort direction, type/category filter chips, marks on what matched, learnset sections on the Pokemon page.
+Copy-Item -LiteralPath (Join-Path $P.Web 'dex-ux.local.js') -Destination (Join-Path $P.Public 'js')
+# Type symbols for the filter chips (src\web\type-icons, MIT: partywhale/pokemon-type-icons)
+Copy-Item -LiteralPath (Join-Path $P.Web 'type-icons') -Destination (Join-Path $P.Public 'images') -Recurse -Force
+$withUx = [regex]::Replace($html, '(<script src="/js/pokedex-search\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/dex-ux.local.js`"></script>")
+if ($withUx -eq $html) { throw 'index.php has no js/pokedex-search.js script tag; cannot add dex-ux.local.js' }
+$html = $withUx
+# Light/dark theme set before the page is drawn (no light flash): the stored choice, else the system's.
+$themeJs = "<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('dex-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>"
+$withTheme = $html.Replace('</head>', "`t$themeJs`n</head>")
+if ($withTheme -eq $html) { throw 'index.php has no </head>; cannot add the theme script' }
+$html = $withTheme
 [IO.File]::WriteAllText($idx, $html, (New-Object Text.UTF8Encoding $false))
 
 foreach ($m in $map.mounts.PSObject.Properties) {
