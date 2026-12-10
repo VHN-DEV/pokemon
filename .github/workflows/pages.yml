@@ -1,0 +1,58 @@
+# Build the Dex and publish it on GitHub Pages (https://<owner>.github.io/<repo>/); Settings > Pages > Source: GitHub Actions.
+# Same build as on a PC (Windows: the scripts are Windows PowerShell), with the upstream repositories at the commits
+# in config/manifests/upstream-versions.json; sprites and cries from the assets release (scripts/build-pages.ps1).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      # the client's translation tooling only parses LF files (as scripts/clone.ps1)
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Upstream repositories at the recorded commits
+        shell: powershell
+        run: |
+          $m = Get-Content -LiteralPath config/manifests/upstream-versions.json -Raw | ConvertFrom-Json
+          foreach ($r in $m.repositories) {
+            git init -q $r.path
+            git -C $r.path fetch -q --depth 1 $r.remote $r.commit
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            git -C $r.path checkout -q FETCH_HEAD
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+      - run: npm run install:tools
+      - run: npm run build:data
+      - run: npm run build:site
+      - name: Pages copy of the site
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-pages.ps1 -FromRelease -Base "/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .cache/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -225,12 +225,31 @@ Get-Content .cache\php-server.log -Tail 30
 
   **Đưa lên GitHub để người clone có ảnh** (làm mỗi khi assets thay đổi): trên GitHub → *Releases* → *Draft a new
   release* → tag `assets` → kéo thả **tất cả** file `showdown-assets-<ngày giờ>-*of*.zip` của cùng một lần sao lưu →
-  *Publish release*. `restore:assets` đọc release qua `sources.assetsRelease` trong `config\asset-mapping.json`
+  *Publish release* (hoặc `gh release upload assets backup\showdown-assets-<ngày giờ>-*.zip`). `restore:assets` đọc release qua `sources.assetsRelease` trong `config\asset-mapping.json`
   (repo phải public; đổi URL này nếu fork), chọn bộ mới nhất đủ phần, kiểm tra kích thước rồi giải nén.
   Bản sao lưu chỉ gồm assets; mã nguồn upstream (GitHub), Node portable và gói npm vẫn tải qua mạng.
 - **Cần backup**: `config\local.json` (mã nguồn đã nằm trong git).
 
-## 16. Hạn chế đã biết
+## 16. Bản online (GitHub Pages)
+
+`.github\workflows\pages.yml` build lại site trên GitHub Actions (Windows, cùng các script trên) mỗi lần push lên
+`main` và đăng lên `https://<owner>.github.io/<repo>/` (Settings → Pages → Source: *GitHub Actions*; repo public).
+Repo upstream lấy đúng commit ghi trong `config\manifests\upstream-versions.json`.
+
+Khác bản local (`scripts\build-pages.ps1`):
+
+- Site nằm dưới đường dẫn `/<repo>/`: `src\web\pages-base.local.js` đặt root cho router, thêm đường dẫn đó vào link và
+  ajax (trang Pokémon là `/<repo>/pokemon/pikachu`). `index.php` thành `index.html` (trang tìm kiếm) và `404.html`
+  (mọi trang khác: Pages trả `404.html` cho đường dẫn không có file, router đọc URL và hiện đúng trang – mã HTTP vẫn là 404).
+- Pages giới hạn 1 GB: chỉ chứa sprite và tiếng kêu Dex dùng (~850 MB, lấy từ bộ sao lưu mới nhất trên Release
+  `assets`). Các bộ ảnh PokeAPI (6+ GB) và icon shiny PokeSprite tải thẳng từ GitHub của PokeAPI/PokeSprite theo
+  `config\manifests\pokeapi-extras.json` (do `fill:sprites` sinh; commit lại khi chạy `fill:sprites`).
+- Thử trên máy: `npm run build:pages` (lấy ảnh từ `assets\`) rồi phục vụ `.cache\pages\` dưới `/pokemon/`.
+
+Assets đổi thì `npm run backup:assets`, đưa bộ zip mới lên Release `assets` (mục 15) rồi chạy lại workflow
+(*Actions* → *Pages* → *Run workflow*).
+
+## 17. Hạn chế đã biết
 
 - Website gốc hiện không hiển thị mô tả chiêu/đặc tính/vật phẩm (hiện `undefined`); bản local giống hệt.
 - Đồng bộ sprite chỉ thêm file mới, không phát hiện file upstream đổi nội dung cùng tên.

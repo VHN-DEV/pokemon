@@ -6,7 +6,8 @@
 //    Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
 //    else the same form + view + shininess in another style ("substitute": true in <manifestJson>).
 // 2. Extras: sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
-//    plus <extrasDir>/index.json, read by src/web/pokeapi-sprites.local.js to add those sections.
+//    plus <extrasDir>/index.json, read by src/web/pokeapi-sprites.local.js to add those sections,
+//    and pokeapi-extras.json next to <manifestJson>: the same entries with their source URL (GitHub Pages build).
 // 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny*/<spriteid>.png.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -170,6 +171,9 @@ function stems(s) {
 }
 const trees = {};
 const extraJobs = [];
+// Where each extra comes from: {dir: {base, files: {spriteid: file under base}}}; the GitHub Pages build serves them from there.
+const sources = {};
+const addSource = (dir, base, id, f) => { (sources[dir] ??= {base, files: {}}).files[id] = f; };
 for (const [dir, remote, applies] of EXTRAS) {
 	// one tree per generation (versions/generation-ii) or for other/ (the whole repo is too big for one tree)
 	const root = remote.split('/').slice(0, remote.startsWith('versions/') ? 2 : 1).join('/');
@@ -184,6 +188,7 @@ for (const [dir, remote, applies] of EXTRAS) {
 		const f = stems(s).map(k => files.get(k)).find(Boolean);
 		if (!f) continue;
 		seen.add(s.spriteid);
+		addSource(dir, apiBase + remote + '/', s.spriteid, f);
 		const dst = path.join(extrasDir, dir, s.spriteid + path.extname(f));
 		if (!fs.existsSync(dst)) extraJobs.push({url: apiBase + remote + '/' + f, dst});
 	}
@@ -207,6 +212,7 @@ for (const [dir, remote] of ICONS) {
 		const f = iconKeys(s.spriteid).map(k => files.get(k)).find(Boolean);
 		if (!f) continue;
 		iconFound.add(s.spriteid);
+		addSource(dir, iconBase + remote + '/', s.spriteid, f);
 		const dst = path.join(extrasDir, dir, s.spriteid + '.png');
 		if (!fs.existsSync(dst)) extraJobs.push({url: iconBase + remote + '/' + f, dst});
 	}
@@ -225,6 +231,10 @@ for (const [dir] of [...EXTRAS, ...ICONS]) {
 	if (names.length) index[dir] = {ext: path.extname(names[0]), ids: names.map(n => n.replace(/\.\w+$/, '')).sort()};
 }
 fs.writeFileSync(path.join(extrasDir, 'index.json'), JSON.stringify(index));
+// Same entries with their source, next to <manifestJson>: the index.json of the GitHub Pages build (scripts/build-pages.ps1).
+const remoteIndex = Object.fromEntries(Object.entries(index).filter(([dir]) => sources[dir]).map(([dir, {ids}]) =>
+	[dir, {base: sources[dir].base, files: Object.fromEntries(ids.filter(id => sources[dir].files[id]).map(id => [id, sources[dir].files[id]]))}]));
+fs.writeFileSync(path.join(path.dirname(manifestFile), 'pokeapi-extras.json'), JSON.stringify(remoteIndex, null, '\t') + '\n');
 console.log(JSON.stringify({extras: {downloaded: queued - extraFailed.length, failed: extraFailed,
 	onDisk: Object.fromEntries(Object.entries(index).map(([d, v]) => [d, v.ids.length]))}}));
 if (failed.length || extraFailed.length) process.exitCode = 1;

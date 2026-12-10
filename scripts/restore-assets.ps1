@@ -7,16 +7,6 @@ param([string[]]$Path)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $backupDir = Join-Path $Root 'backup'
-$pattern = '^showdown-assets-(\d{8}-\d{6})-(\d+)of(\d+)\.zip$'
-# File names of the newest set whose parts are all there, or $null.
-function Select-NewestSet([string[]]$Names) {
-    $sets = $Names | Where-Object { $_ -match $pattern } |
-        Group-Object { [regex]::Match($_, $pattern).Groups[1].Value } | Sort-Object Name -Descending
-    foreach ($s in $sets) {
-        if ($s.Count -eq [int][regex]::Match($s.Group[0], $pattern).Groups[3].Value) { return @($s.Group | Sort-Object) }
-    }
-    return $null
-}
 
 if (-not $Path) {
     $set = Select-NewestSet @(Get-ChildItem -LiteralPath $backupDir -File -ErrorAction SilentlyContinue | ForEach-Object Name)

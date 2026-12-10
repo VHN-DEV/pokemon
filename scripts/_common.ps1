@@ -66,6 +66,18 @@ function Remove-GeneratedDir([string]$Dir) {
     [IO.Directory]::Delete($full)
 }
 
+# Zips of scripts\backup-assets.ps1 (showdown-assets-<date>-<n>of<total>.zip): the file names of the newest set
+# whose parts are all in $Names, or $null.
+function Select-NewestSet([string[]]$Names) {
+    $pattern = '^showdown-assets-(\d{8}-\d{6})-(\d+)of(\d+)\.zip$'
+    $sets = $Names | Where-Object { $_ -match $pattern } |
+        Group-Object { [regex]::Match($_, $pattern).Groups[1].Value } | Sort-Object Name -Descending
+    foreach ($s in $sets) {
+        if ($s.Count -eq [int][regex]::Match($s.Group[0], $pattern).Groups[3].Value) { return @($s.Group | Sort-Object) }
+    }
+    return $null
+}
+
 # Directory junction (no admin needed). Replaces an existing junction, never a real directory.
 function Set-Junction([string]$Link, [string]$Target) {
     if (Test-Path -LiteralPath $Link) {

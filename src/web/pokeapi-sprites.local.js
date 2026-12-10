@@ -55,6 +55,11 @@
 	function has(dir, id) {
 		return !!(index && index[dir] && index[dir].lookup[id]);
 	}
+	// This server's copy, or the source when index.json lists one per file (GitHub Pages build: config/manifests/pokeapi-extras.json).
+	function src(dir, id) {
+		var d = index[dir];
+		return d.files ? d.base + d.files[id] : Dex.resourcePrefix + 'pokeapi/' + dir + '/' + id + d.ext;
+	}
 	function addSections(panel) {
 		var species = Dex.species.get(panel.id), groups = GROUPS.slice();
 		// [..., sprite id] as the 5th item; reversed so they come out in order
@@ -66,7 +71,7 @@
 			var rows = [], id = g[4] || species.spriteid;
 			$.each(g[2], function (j, row) {
 				var imgs = $.map($.grep(row, function (d) { return has(d, id); }), function (d) {
-					return $('<img loading="lazy" />').addClass(g[3] || '').attr('src', Dex.resourcePrefix + 'pokeapi/' + d + '/' + id + index[d].ext)[0];
+					return $('<img loading="lazy" />').addClass(g[3] || '').attr('src', src(d, id))[0];
 				});
 				if (imgs.length) rows = rows.concat(spritesTable(imgs));
 			});
@@ -89,11 +94,11 @@
 	}
 	// Style for a 40x30 icon box showing the species' shiny icon; $el gets "shiny-noicon" when there is none.
 	function setShinyIcon($el, species) {
-		var id = species.spriteid, dir = Dex.resourcePrefix + 'pokeapi/', style;
+		var id = species.spriteid, style;
 		// Gen 7 icons: the sheet's own icons recolored, aligned at this offset on PokeSprite's 68x56 canvas
-		if (has('picon-shiny', id)) style = 'background:transparent url(' + dir + 'picon-shiny/' + id + '.png) no-repeat -14px -25px';
+		if (has('picon-shiny', id)) style = 'background:transparent url(' + src('picon-shiny', id) + ') no-repeat -14px -25px';
 		// shortcut: Gen 8 icons are drawn bigger than the 40x30 box, so they are shown whole at half size; crop per icon if that looks too small.
-		else if (has('picon-shiny-gen8', id)) style = 'background:transparent url(' + dir + 'picon-shiny-gen8/' + id + '.png) no-repeat center / 34px 28px;image-rendering:pixelated';
+		else if (has('picon-shiny-gen8', id)) style = 'background:transparent url(' + src('picon-shiny-gen8', id) + ') no-repeat center / 34px 28px;image-rendering:pixelated';
 		$el.attr('style', style || Dex.getPokemonIcon(species)).toggleClass('shiny-noicon', !style);
 	}
 
@@ -159,7 +164,7 @@
 	var ready = $.getJSON(Dex.resourcePrefix + 'pokeapi/index.json').done(function (data) {
 		$.each(data, function (dir, d) {
 			d.lookup = {};
-			$.each(d.ids, function (i, id) { d.lookup[id] = true; });
+			$.each(d.ids || Object.keys(d.files), function (i, id) { d.lookup[id] = true; });
 		});
 		index = data;
 		$.each(waiting, function (i, panel) {

@@ -16,6 +16,7 @@ D:\Projects\pokemon\
 │   │   ├── client-config.local.js     nối vào config.js: tài nguyên lấy từ máy local
 │   │   ├── dex-text.local.js          nạp sau battledata.js: mô tả move/item/ability
 │   │   ├── dex-ux.local.js            nạp sau js\pokedex-search.js: phân trang kết quả, chiều sắp xếp, chip lọc hệ, icon hệ SVG trong danh sách, đánh dấu lý do khớp, tab mục learnset, nút sáng/tối
+│   │   ├── pages-base.local.js        chỉ bản GitHub Pages (build-pages.ps1): router, link, ajax dưới đường dẫn /<repo>/
 │   │   ├── pokedex.local.css          nối vào theme\pokedex.css: giao diện (màu, chữ, bố cục, chế độ tối), header bỏ, tên dài "…"
 │   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang), dạng cưỡi Koraidon/Miraidon
 │   │   ├── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
@@ -38,12 +39,14 @@ D:\Projects\pokemon\
 │   ├── local.json                     cấu hình máy này (port, php); local.example.json, production.example.json
 │   ├── asset-mapping.json             file Client Dex cần, thư mục sprite cần đồng bộ, junction
 │   ├── upstreams.json  toolchain.json
-│   └── manifests\                     upstream-versions.json, assets-manifest.json (sinh tự động)
+│   └── manifests\                     upstream-versions.json, assets-manifest.json, pokeapi-sprites.json,
+│                                      pokeapi-extras.json (nguồn của từng ảnh bổ sung; index.json của bản Pages) – sinh tự động
 ├── scripts\                           _common.ps1 + 1 file / 1 việc (xem package.json)
+├── .github\workflows\pages.yml      build trên GitHub Actions -> GitHub Pages (https://<owner>.github.io/<repo>/)
 ├── tests\                             functional\ visual\ smoke\ (playwright-core + Chrome đã cài)
 ├── docs\                              README-LOCAL.md, ARCHITECTURE.md, THIRD-PARTY-NOTICES.md, reports\
 ├── backup\                            showdown-assets-<ngày giờ>-<n>of<tổng>.zip (backup:assets; gitignored, đưa lên Release)
-├── .cache\                            server.pid, php-server.log, staging\ (copy Dex để build)
+├── .cache\                            server.pid, php-server.log, staging\ (copy Dex để build), pages\ (bản GitHub Pages)
 ├── node_modules\                      showdown (build Dex), playwright-core (test)
 └── package.json  README.md  .gitignore  .gitattributes  .editorconfig
 ```
@@ -59,6 +62,8 @@ npm run build:assets    sprites.zip -> assets\sprites\ (1 lần, xong xoá zip) 
 npm run build:site      copy Dex -> .cache\staging ; config.js (routes) ; node build (index.php, articles)
                         -> public\ ; copy file Client + data ; nối config local ; junction sprites/audio
 npm start               php -n -S host:port -t public src\server\router.php
+npm run build:pages     public\ -> .cache\pages\ : index.html + 404.html, đường dẫn /<repo>/, sprite + tiếng kêu Dex dùng
+                        (~850 MB), ảnh PokeAPI/PokeSprite lấy từ nguồn (GitHub Actions: -FromRelease)
 ```
 
 ## Vì sao như vậy
