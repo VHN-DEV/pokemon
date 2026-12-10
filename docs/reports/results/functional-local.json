@@ -1,10 +1,10 @@
 {
   "base": "http://127.0.0.1:8001/",
   "blockExternal": false,
-  "when": "2026-12-10T02:20:25.331Z",
+  "when": "2026-12-10T02:38:53.919Z",
   "passed": 33,
   "failed": 0,
-  "requests": 911,
+  "requests": 914,
   "externalRequests": 0,
   "externalHosts": [],
   "requestsByHost": {
@@ -14,7 +14,7 @@
       "script": 475,
       "xhr": 20,
       "font": 19,
-      "image": 281,
+      "image": 284,
       "media": 1,
       "fetch": 1
     }
@@ -118,7 +118,7 @@
       "name": "Pokémon detail: Charizard",
       "pass": true,
       "detail": "Charizard, #6, Types:, Abilities:, Blaze, Solar Power, Base stats, Evolution, Charmander, Mega-X, Mega-Y",
-      "snapshot": " Pokédex ZU Charizard #6 Types: FIRE FLYING Size: 1.7 m, 90.5 kg Grass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD MovesFlavorEvents Level-up – Air Slash Power 75 Accuracy 95% "
+      "snapshot": " Pokédex ZU Charizard #6 Shiny Types: FIRE FLYING Size: 1.7 m, 90.5 kg Grass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y, Shiny Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD MovesFlavorEvents Level-up – Air Slash Power 75 "
     },
     {
       "name": "Pokémon detail: gen 5 sprite",
@@ -148,13 +148,13 @@
       "name": "Pokémon forme: Rotom-Wash",
       "pass": true,
       "detail": "Rotom, Wash, Electric, Water",
-      "snapshot": " Pokédex UU Rotom-Wash #479 Types: ELECTRIC WATER Size: 0.3 m, 0.3 kg Grass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water MovesFlavor Level-up – Astonish Power 30 Accuracy 100% PP 24 – Double Team Accuracy — PP 24 L5 Thunder Shock Power"
+      "snapshot": " Pokédex UU Rotom-Wash #479 Shiny Types: ELECTRIC WATER Size: 0.3 m, 0.3 kg Grass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow, Shiny Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water MovesFlavor Level-up – Astonish Power 30 Accuracy 100% PP 24 – Double Team Accuracy — PP 24 L5 Thunde"
     },
     {
       "name": "Pokémon regional forme: Ninetales-Alola",
       "pass": true,
       "detail": "Ninetales, Alola, Ice, Fairy",
-      "snapshot": " Pokédex ZUBL Ninetales-Alola #38 Types: ICE FAIRY Size: 1.1 m, 19.9 kg Grass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola Egg groups: Field Gender ratio: 25% male, 75% female MovesFlavor Level-up – Dazzling Gleam Power 80 Accuracy 100% PP 16 – Aurora Beam Power 65 Accuracy 100% PP 32 – Aur"
+      "snapshot": " Pokédex ZUBL Ninetales-Alola #38 Shiny Types: ICE FAIRY Size: 1.1 m, 19.9 kg Grass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola, Shiny Egg groups: Field Gender ratio: 25% male, 75% female MovesFlavor Level-up – Dazzling Gleam Power 80 Accuracy 100% PP 16 – Aurora Beam Power 65 Accuracy 100"
     },
     {
       "name": "Move detail: Thunderbolt",

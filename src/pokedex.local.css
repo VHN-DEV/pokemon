@@ -16,3 +16,32 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
+
+/* Header: shiny sprite on its own line under the main one; "Shiny" entry in Formes (src/pokeapi-sprites.local.js). */
+.dexentry .sprite-stack {
+	float: left;
+	padding-bottom: 6px;
+	text-align: center;
+}
+.dexentry .sprite-stack .sprite {
+	float: none;
+	display: block;
+	padding-bottom: 0;
+}
+.dexentry .sprite-stack img + img {
+	display: block;
+	padding: 0 10px;
+}
+.dexentry .sprite-caption {
+	color: #777;
+}
+.shiny-toggle {
+	color: LinkText;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.shiny-toggle[aria-pressed="true"] {
+	color: inherit;
+	text-decoration: none;
+	font-weight: bold;
+}
