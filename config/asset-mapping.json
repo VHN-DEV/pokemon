@@ -33,9 +33,9 @@
   },
   "mounts": {
     "_comment": "Junctions inside public/<clientMount>/ (no copies of the ~1 GB sprite tree).",
-    "sprites": "vendor/showdown-assets/sprites",
-    "audio": "vendor/showdown-assets/audio",
-    "pokeapi": "vendor/showdown-assets/pokeapi"
+    "sprites": "assets/sprites",
+    "audio": "assets/audio",
+    "pokeapi": "assets/pokeapi"
   },
   "sources": {
     "spritesZip": "https://www.pokemonshowdown.com/files/resources/sprites.zip",

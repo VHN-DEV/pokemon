@@ -1,5 +1,5 @@
 /*** Local integration (loaded after js/pokedex-pokemon.js by scripts/build-site.ps1; upstream files are untouched) ***/
-// Hexagon chart of the base stats beside the stat bars on the Pokemon page (styles in src/pokedex.local.css).
+// Hexagon chart of the base stats beside the stat bars on the Pokemon page (styles in src/web/pokedex.local.css).
 (function () {
 	// Clockwise from the top, as on the games' summary screens.
 	var STATS = [['hp', 'HP', 'HP'], ['atk', 'Atk', 'Attack'], ['def', 'Def', 'Defense'],

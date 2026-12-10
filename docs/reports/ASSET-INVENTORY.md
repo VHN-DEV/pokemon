@@ -1,11 +1,11 @@
 # ASSET INVENTORY
 
-Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-10T01:52:29.663Z. Mọi số liệu được đếm trực tiếp trên filesystem.
+Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-10T03:33:10.929Z. Mọi số liệu được đếm trực tiếp trên filesystem.
 
 ## 1. Cây sprite của Pokémon Showdown (dùng cho Dex)
 
 Nguồn: gói chính thức `https://www.pokemonshowdown.com/files/resources/sprites.zip` + bổ sung file thiếu từ `https://play.pokemonshowdown.com/sprites/`.
-Vị trí: `vendor/showdown-assets/sprites` (phục vụ qua junction `public/client/sprites`, không sao chép).
+Vị trí: `assets/sprites` (phục vụ qua junction `public/client/sprites`, không sao chép).
 
 | Định dạng | Số file | Dung lượng |
 |---|---:|---:|
@@ -107,7 +107,7 @@ Vị trí: `vendor/showdown-assets/sprites` (phục vụ qua junction `public/cl
 
 ## 2. Âm thanh (tiếng kêu Pokémon — trang Pokémon của Dex có trình phát audio)
 
-Vị trí: `vendor/showdown-assets/audio` — nguồn `https://play.pokemonshowdown.com/audio/`
+Vị trí: `assets/audio` — nguồn `https://play.pokemonshowdown.com/audio/`
 
 | Định dạng | Số file | Dung lượng |
 |---|---:|---:|
@@ -120,58 +120,7 @@ Vị trí: `vendor/showdown-assets/audio` — nguồn `https://play.pokemonshowd
 | Khác (mp3, ogg) | 2124 | 22.3 MB |
 | **Tổng** | **2124** | **22.3 MB** |
 
-## 3. Repository smogon/sprites (thư viện nguồn, giữ nguyên)
+## 3. Artwork / model
 
-Vị trí: `vendor/smogon-sprites`. Chỉ đếm `src/` (bỏ qua .git).
-
-| Định dạng | Số file | Dung lượng |
-|---|---:|---:|
-| PNG | 48498 | 573.1 MB |
-| GIF | 9937 | 665.9 MB |
-| WEBP | 0 | 0.0 MB |
-| SVG | 3 | 0.0 MB |
-| JPG | 0 | 0.0 MB |
-| JSON | 0 | 0.0 MB |
-| Khác (md) | 1 | 0.0 MB |
-| **Tổng** | **58439** | **1239.0 MB** |
-
-### Theo thư mục cấp 1
-
-| src/... | Số file | Dung lượng |
-|---|---:|---:|
-| (root files) | 1 | 0.0 MB |
-| _uncategorized | 4086 | 20.2 MB |
-| afd | 4961 | 11.3 MB |
-| champions | 852 | 8.5 MB |
-| dex | 2177 | 7.5 MB |
-| gen9species | 172 | 1.7 MB |
-| minisprites | 7381 | 27.4 MB |
-| models | 6031 | 523.6 MB |
-| pmd | 2969 | 1.6 MB |
-| previews | 5704 | 483.3 MB |
-| sprites | 24105 | 153.9 MB |
-
-### Theo thư mục cấp 2
-
-| src/... | Số file | Dung lượng |
-|---|---:|---:|
-| (root files) | 17163 | 554.2 MB |
-| _uncategorized/canonical | 3967 | 20.1 MB |
-| _uncategorized/items | 3 | 0.0 MB |
-| _uncategorized/noncanonical | 116 | 0.1 MB |
-| minisprites/items | 570 | 0.2 MB |
-| minisprites/otheritems | 284 | 0.1 MB |
-| minisprites/pokemon | 6527 | 27.2 MB |
-| previews/gen8 | 2562 | 227.2 MB |
-| previews/gen9 | 3142 | 256.1 MB |
-| sprites/gen1 | 1062 | 0.4 MB |
-| sprites/gen2 | 2865 | 2.6 MB |
-| sprites/gen3 | 2894 | 1.6 MB |
-| sprites/gen4 | 10833 | 6.7 MB |
-| sprites/gen5 | 6451 | 142.6 MB |
-
-## 4. Artwork / model
-
-- `src/models` của smogon/sprites là ảnh GIF render từ model 3D (không có file model 3D như .obj/.fbx/.glb): xem định dạng ở bảng mục 3.
-- Không có official artwork (Sugimori) trong cả hai nguồn.
+- Không có official artwork (Sugimori) trong cây Showdown.
 - `home`, `home-centered` trong cây Showdown là ảnh render từ Pokémon HOME.

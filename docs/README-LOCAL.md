@@ -27,10 +27,9 @@ Xem [ARCHITECTURE.md](ARCHITECTURE.md). Tóm tắt: `vendor\` (source gốc, kh�
 | `pokemon-showdown-dex` | Source website (bắt buộc) |
 | `pokemon-showdown-client` | JS (`battledata.js`, search), CSS, font, công cụ build dữ liệu |
 | `pokemon-showdown` | Dữ liệu Pokémon/moves/items/abilities/learnsets cho build của Client |
-| `smogon-sprites` | Thư viện sprite nguồn (giữ để dùng về sau; Dex không dùng trực tiếp) |
 
-Sprite và âm thanh Dex hiển thị lấy từ cây chính thức của Pokémon Showdown (`vendor\showdown-assets`),
-vì smogon/sprites không tạo ra cây thư mục mà Dex gọi – chi tiết trong `reports\SOURCE-DEPENDENCIES.md`.
+Sprite và âm thanh Dex hiển thị lấy từ cây chính thức của Pokémon Showdown, lưu ở `assets\` (không clone
+smogon/sprites: repo đó không tạo ra cây thư mục mà Dex gọi – chi tiết trong `reports\SOURCE-DEPENDENCIES.md`).
 
 ## 4. Dependencies
 
@@ -42,7 +41,6 @@ vì smogon/sprites không tạo ra cây thư mục mà Dex gọi – chi tiết 
 | PHP | 8.4.15 (XAMPP) | chạy với `-n`; đường dẫn ở `php` trong `config\local.json` |
 | curl.exe | có sẵn trong Windows | tải sprites.zip |
 | Google Chrome | đã cài | chỉ để kiểm thử |
-| ImageMagick, gifsicle, cwebp | không cần | chỉ khi muốn tự build smogon/sprites |
 
 ## 5. Kiểm tra môi trường
 
@@ -95,8 +93,8 @@ PokeAPI không có ảnh đúng kiểu của ô đó (vd. ô Gen 4 của Venusau
 dạng/hướng/shiny kiểu khác; ảnh tĩnh PNG khi đó được lưu dưới tên `.gif` (trình duyệt tự nhận dạng).
 `notInPokeAPI` liệt kê ô PokeAPI không có (CAP, MissingNo, Pokéstar) – vẫn để trống như website gốc.
 
-Cùng lệnh đó tải thêm các bộ ảnh động website gốc không có vào `vendor\showdown-assets\pokeapi\` (junction
-`public\client\pokeapi`); `src\pokeapi-sprites.local.js` hiện chúng thành các mục mới, ghi `(PokeAPI)`, trong tab Flavor:
+Cùng lệnh đó tải thêm các bộ ảnh động website gốc không có vào `assets\pokeapi\` (junction
+`public\client\pokeapi`); `src\web\pokeapi-sprites.local.js` hiện chúng thành các mục mới, ghi `(PokeAPI)`, trong tab Flavor:
 
 | Mục | Thư mục | Nguồn PokeAPI | Áp dụng |
 |---|---|---|---|
@@ -111,7 +109,7 @@ Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng 
 
 Shiny được coi như một dạng (giống Mega): ô tìm kiếm có thêm dòng `<tên>-Shiny` ngay dưới mỗi Pokémon, dẫn tới
 `/pokemon/<id>shiny` (trang của chính Pokémon đó, hiện ảnh shiny; mục Evolution dẫn tới bản shiny của từng bậc tiến
-hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\stats-chart.local.js`).
+hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\web\stats-chart.local.js`).
 Icon shiny là icon hộp pixel của [PokeSprite](https://github.com/msikma/pokesprite), cũng do `fill:sprites` tải về
 `pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown) và `pokeapi\picon-shiny-gen8\` (Pokémon Gen 8
 và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A, CAP: những con này dùng
@@ -121,16 +119,14 @@ icon thường kèm dấu ★.
 
 | Nhóm | Thư mục |
 |---|---|
-| Sprite Showdown (gen1–gen5, ani, gen5ani, dex, home, afd, shiny, back…) | `vendor\showdown-assets\sprites\<thư mục>` |
+| Sprite Showdown (gen1–gen5, ani, gen5ani, dex, home, afd, shiny, back…) | `assets\sprites\<thư mục>` |
 | Icon sheet Pokémon / item | `…\sprites\pokemonicons-sheet.png`, `itemicons-sheet.png` |
 | Icon item rời / icon hệ / loại chiêu | `…\sprites\itemicons`, `types`, `typeicons`, `categories` |
 | Trainer | `…\sprites\trainers` |
 | `types\???.png` | lưu thành `…\sprites\types\%3F%3F%3F.png` (Windows cấm `?`) |
-| 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `vendor\showdown-assets\case-collisions` |
-| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM), icon shiny từ PokeSprite | `vendor\showdown-assets\pokeapi\<thư mục>` + `index.json` |
-| Tiếng kêu | `vendor\showdown-assets\audio\cries` |
-| Gói gốc | `vendor\showdown-assets\sprites.zip` |
-| Thư viện smogon/sprites | `vendor\smogon-sprites\src` |
+| 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `assets\case-collisions` |
+| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM), icon shiny từ PokeSprite | `assets\pokeapi\<thư mục>` + `index.json` |
+| Tiếng kêu | `assets\audio\cries` |
 
 Số liệu: `reports\ASSET-INVENTORY.md`, `config\manifests\assets-manifest.json`.
 
@@ -153,8 +149,8 @@ Chỉ dừng tiến trình có PID trong `.cache\server.pid` và dòng lệnh ch
 ## 12. Cập nhật source
 
 ```powershell
-npm run update -- -Repo Dex      # hoặc Client, Server, Sprites
-npm run versions                 # branch/commit/thay đổi local của 4 repo
+npm run update -- -Repo Dex      # hoặc Client, Server
+npm run versions                 # branch/commit/thay đổi local của 3 repo
 ```
 
 `git pull --ff-only`; từ chối nếu repo có thay đổi local; không reset/clean. In commit trước/sau và
@@ -196,9 +192,10 @@ Get-Content .cache\php-server.log -Tail 30
   `git -C vendor\pokemon-showdown-dex checkout <commit>`, sau đó `npm run build`.
   Trở lại nhánh: `git -C vendor\pokemon-showdown-dex checkout master`.
 - **public\, .cache\**: luôn tái tạo được; không cần backup.
-- **Assets**: `sprites.zip` được giữ; xoá `vendor\showdown-assets\sprites` rồi `npm run build:assets` để giải nén lại.
-- **Sao lưu ảnh/âm thanh để không phụ thuộc link ngoài** (sprites Showdown + ảnh bổ sung từ PokeAPI + tiếng kêu,
-  ~2 GB, không gồm `sprites.zip` vì nội dung đã có trong `sprites\`). Các zip không nằm trong git (`backup\` bị bỏ qua):
+- **Assets**: `sprites.zip` bị xoá sau khi giải nén (nội dung đã nằm trong `assets\sprites\`); muốn giải nén lại từ gốc:
+  xoá `assets\sprites` rồi `npm run build:assets` (tự tải lại zip).
+- **Sao lưu ảnh/âm thanh để không phụ thuộc link ngoài** (toàn bộ `assets\`: sprites Showdown + ảnh bổ sung từ PokeAPI
+  + tiếng kêu). Các zip không nằm trong git (`backup\` bị bỏ qua):
 
   ```powershell
   npm run backup:assets      # -> backup\showdown-assets-<ngày giờ>-1of2.zip, -2of2.zip (mỗi phần ≤ 1,5 GiB, đọc lại kiểm tra)
@@ -212,12 +209,11 @@ Get-Content .cache\php-server.log -Tail 30
   *Publish release*. `restore:assets` đọc release qua `sources.assetsRelease` trong `config\asset-mapping.json`
   (repo phải public; đổi URL này nếu fork), chọn bộ mới nhất đủ phần, kiểm tra kích thước rồi giải nén.
   Bản sao lưu chỉ gồm assets; mã nguồn upstream (GitHub), Node portable và gói npm vẫn tải qua mạng.
-- **Cần backup**: `config\local.json` và `src\`.
+- **Cần backup**: `config\local.json` (mã nguồn đã nằm trong git).
 
 ## 16. Hạn chế đã biết
 
 - Website gốc hiện không hiển thị mô tả chiêu/đặc tính/vật phẩm (hiện `undefined`); bản local giống hệt.
 - Đồng bộ sprite chỉ thêm file mới, không phát hiện file upstream đổi nội dung cùng tên.
 - Kiểm thử offline thực hiện bằng cách chặn mạng ngoài trong trình duyệt; chưa ngắt mạng vật lý.
-- smogon/sprites không được build (cần ImageMagick 7, gifsicle, cwebp; sản phẩm dành cho smogon.com).
 - PHP built-in server đơn luồng: đủ cho một người dùng, không dành cho phục vụ công khai.

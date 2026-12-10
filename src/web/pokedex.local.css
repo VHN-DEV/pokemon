@@ -31,7 +31,7 @@
 	line-height: 10px;
 }
 
-/* Base stats: hexagon chart beside the table (src/stats-chart.local.js), below it on narrow pages. */
+/* Base stats: hexagon chart beside the table (src/web/stats-chart.local.js), below it on narrow pages. */
 .dexentry dd.stats-with-chart {
 	display: flex;
 	flex-wrap: wrap;

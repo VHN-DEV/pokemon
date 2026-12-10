@@ -1,10 +1,8 @@
-# Prepare the runtime assets the Dex uses (sprites, icons, cries) under vendor\showdown-assets.
-#   1. download the official sprites.zip (only with -Download, or when it is missing)
-#   2. extract it once to vendor\showdown-assets\sprites (never overwrites)
-#   3. fetch files the official listings have but the zip lacks (-NoSync to skip; needs network)
-#   4. run the inventory (scripts\inventory.ps1)
-# The smogon/sprites repo (vendor\smogon-sprites) is kept as the source library;
-# its build produces smogon.com's tree, not the play.pokemonshowdown.com tree the Dex reads.
+# Prepare the runtime assets the Dex uses (sprites, icons, cries) under assets\.
+#   1. when assets\sprites is missing: download the official sprites.zip (-Download: again, resuming),
+#      extract it (never overwrites), then delete the zip (sprites\ holds everything it had)
+#   2. fetch files the official listings have but the zip lacks (-NoSync to skip; needs network)
+#   3. run the inventory (scripts\inventory.ps1)
 param([switch]$Download, [switch]$NoSync)
 . (Join-Path $PSScriptRoot '_common.ps1')
 Use-ProjectNode
@@ -16,7 +14,7 @@ $spritesDir = Join-Path $P.Assets 'sprites'
 $audioDir = Join-Path $P.Assets 'audio'
 New-Item -ItemType Directory -Force -Path $P.Assets, $audioDir | Out-Null
 
-if ($Download -or -not (Test-Path -LiteralPath $zip)) {
+if (-not (Test-Path -LiteralPath $spritesDir) -and ($Download -or -not (Test-Path -LiteralPath $zip))) {
     Write-Host "==> Downloading $($map.sources.spritesZip)" -ForegroundColor Cyan
     # relative output name: curl.exe cannot take non-ASCII paths from Windows PowerShell 5.1
     Push-Location -LiteralPath $P.Assets
@@ -29,7 +27,7 @@ if (-not (Test-Path -LiteralPath $spritesDir)) {
     $tmp = Join-Path $P.Assets '.extract-tmp'
     if (Test-Path -LiteralPath $tmp) { throw "$tmp exists from an interrupted run; inspect and remove it first" }
     # Entry by entry: names with characters Windows forbids (sprites/types/???.png) are stored
-    # percent-encoded (%3F%3F%3F.png); src\router.php serves them back.
+    # percent-encoded (%3F%3F%3F.png); src\server\router.php serves them back.
     # NTFS is case-insensitive: when a name has a lowercase twin (ani-shiny/unown-L.gif vs unown-l.gif)
     # the twin the Dex requests (lowercase, as on the Linux server) goes in the tree, the other to case-collisions\.
     $za = [IO.Compression.ZipFile]::OpenRead($zip)
@@ -54,13 +52,14 @@ if (-not (Test-Path -LiteralPath $spritesDir)) {
     } finally { $za.Dispose() }
     Move-Item -LiteralPath (Join-Path $tmp 'sprites') -Destination $spritesDir
     Remove-Item -LiteralPath $tmp -Recurse -Force
+    Remove-Item -LiteralPath $zip
 } else {
     Write-Host "==> sprites\ already extracted, keeping it" -ForegroundColor DarkGray
 }
 
 $failures = @()
 if (-not $NoSync) {
-    $mirror = Join-Path $P.Src 'tools\mirror-listing.mjs'
+    $mirror = Join-Path $P.Tools 'mirror-listing.mjs'
     $jobs = @()
     foreach ($d in $map.sync.spriteDirs) { $jobs += , @(($map.sources.spritesBase + $d + '/'), (Join-Path $spritesDir $d)) }
     foreach ($d in $map.sync.audioDirs) { $jobs += , @(($map.sources.audioBase + $d + '/'), (Join-Path $audioDir $d)) }

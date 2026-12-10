@@ -37,7 +37,7 @@ function byTop(files, base, depth = 1) {
 }
 
 // --- 1. play.pokemonshowdown.com sprite tree (official zip + sync) ---
-const psDir = path.join(root, 'vendor/showdown-assets/sprites');
+const psDir = path.join(root, 'assets/sprites');
 const ps = walk(psDir);
 const psDirs = byTop(ps, psDir);
 const isDir = (f, test) => { const d = path.relative(psDir, f.p).split(path.sep); return d.length > 1 && test(d[0]); };
@@ -58,14 +58,8 @@ const formIds = new Set([...ids('gen5'), ...ids('ani'), ...ids('dex'), ...ids('h
 const dexUsed = ps.filter(f => isDir(f, d => usedDirs.has(d)) || (path.dirname(f.p) === psDir && usedRoot.has(path.basename(f.p))));
 
 // --- 2. audio ---
-const audioDir = path.join(root, 'vendor/showdown-assets/audio');
+const audioDir = path.join(root, 'assets/audio');
 const audio = walk(audioDir);
-
-// --- 3. smogon/sprites source repository ---
-const smDir = path.join(root, 'vendor/smogon-sprites');
-const sm = walk(path.join(smDir, 'src'));
-const smTop = byTop(sm, path.join(smDir, 'src'), 1);
-const smTop2 = byTop(sm, path.join(smDir, 'src'), 2);
 
 const row = (k, v) => `| ${k} | ${v.count} | ${mb(v.bytes)} |`;
 const table = (obj, h = 'Nhóm') => [`| ${h} | Số file | Dung lượng |`, '|---|---:|---:|', ...Object.entries(obj).map(([k, v]) => row(k, v))].join('\n');
@@ -123,24 +117,9 @@ Vị trí: \`${rel(audioDir)}\` — nguồn \`${mapping.sources.audioBase}\`
 
 ${extTable(audio)}
 
-## 3. Repository smogon/sprites (thư viện nguồn, giữ nguyên)
+## 3. Artwork / model
 
-Vị trí: \`${rel(smDir)}\`. Chỉ đếm \`src/\` (bỏ qua .git).
-
-${extTable(sm)}
-
-### Theo thư mục cấp 1
-
-${table(smTop, 'src/...')}
-
-### Theo thư mục cấp 2
-
-${table(smTop2, 'src/...')}
-
-## 4. Artwork / model
-
-- \`src/models\` của smogon/sprites là ảnh GIF render từ model 3D (không có file model 3D như .obj/.fbx/.glb): xem định dạng ở bảng mục 3.
-- Không có official artwork (Sugimori) trong cả hai nguồn.
+- Không có official artwork (Sugimori) trong cây Showdown.
 - \`home\`, \`home-centered\` trong cây Showdown là ảnh render từ Pokémon HOME.
 `;
 
@@ -160,12 +139,8 @@ const manifest = {
 			buildStatus: 'extracted', usedByDex: usedDirs.has(d) || d === '(root files)',
 		})),
 		group('ps-audio/cries', mapping.sources.audioBase + 'cries/', rel(path.join(audioDir, 'cries')), 'public/client/audio/cries', audio, {type: 'audio', buildStatus: 'mirrored', usedByDex: true}),
-		...Object.entries(smTop).map(([d, v]) => ({
-			id: 'smogon-sprites/src/' + d, source: 'https://github.com/smogon/sprites', sourcePath: rel(path.join(smDir, 'src', d)),
-			outputPath: null, files: v.count, bytes: v.bytes, type: 'source', buildStatus: 'not-built (not required by the Dex)', usedByDex: false,
-		})),
 	],
 };
 fs.mkdirSync(path.join(root, 'config/manifests'), {recursive: true});
 fs.writeFileSync(path.join(root, 'config/manifests/assets-manifest.json'), JSON.stringify(manifest, null, 2));
-console.log(JSON.stringify({showdownSprites: ps.length, audio: audio.length, smogonSrc: sm.length, dexUsed: dexUsed.length, missingDirs}));
+console.log(JSON.stringify({showdownSprites: ps.length, audio: audio.length, dexUsed: dexUsed.length, missingDirs}));

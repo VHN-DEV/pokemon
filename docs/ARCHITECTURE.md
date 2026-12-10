@@ -1,6 +1,7 @@
 # Kiến trúc
 
-Bố cục web thông thường: `vendor/` (mã bên thứ ba) → `src/` + `config/` (tích hợp) → `public/` (web root sinh ra).
+Bố cục web thông thường: `vendor/` (mã bên thứ ba) + `assets/` (ảnh, âm thanh tải về) → `src/` + `config/` (tích hợp)
+→ `public/` (web root sinh ra).
 
 ```
 D:\Projects\pokemon\
@@ -9,22 +10,27 @@ D:\Projects\pokemon\
 │   ├── js\ theme\ images\ .articles-cached\
 │   └── client\                        tương ứng play.pokemonshowdown.com
 │       ├── config\ js\ style\ data\   copy các file Dex cần (config\asset-mapping.json)
-│       └── sprites\ audio\ pokeapi\   junction -> vendor\showdown-assets\ (không sao chép 1 GB)
+│       └── sprites\ audio\ pokeapi\   junction -> assets\ (không sao chép vài GB)
 ├── src\
-│   ├── router.php                     thay .htaccess của Dex cho PHP built-in server
-│   ├── client-config.local.js         nối vào config.js: tài nguyên lấy từ máy local
-│   ├── pokedex.local.css              nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
-│   ├── pokeapi-sprites.local.js       nạp sau js\pokedex-pokemon.js: thêm mục ảnh động PokeAPI vào tab Flavor, dạng Shiny (tìm kiếm + trang)
-│   ├── stats-chart.local.js           nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
+│   ├── web\                           chèn vào site khi build (scripts\build-site.ps1)
+│   │   ├── client-config.local.js     nối vào config.js: tài nguyên lấy từ máy local
+│   │   ├── dex-text.local.js          nạp sau battledata.js: mô tả move/item/ability
+│   │   ├── pokedex.local.css          nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
+│   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang)
+│   │   └── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
+│   ├── server\router.php              thay .htaccess của Dex cho PHP built-in server
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
 │                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh động từ PokeAPI + icon shiny PokeSprite)
-├── vendor\                            KHÔNG sửa (git status của 4 repo luôn sạch)
+├── assets\                            ảnh, âm thanh tải về (gitignored; sao lưu lên GitHub Release)
+│   ├── sprites\                       cây sprite của Showdown (giải nén từ sprites.zip + bổ sung)
+│   ├── pokeapi\                       bộ ảnh bổ sung từ PokeAPI, icon shiny PokeSprite, index.json
+│   ├── audio\cries\                   tiếng kêu
+│   └── case-collisions\               2 file trùng tên khác hoa/thường
+├── vendor\                            KHÔNG sửa (git status của 3 repo luôn sạch)
 │   ├── pokemon-showdown-dex\          source website
 │   ├── pokemon-showdown-client\       + node_modules, output build (gitignored), caches\pokemon-showdown (junction)
 │   ├── pokemon-showdown\              + node_modules, dist\ (gitignored)
-│   ├── smogon-sprites\                thư viện sprite nguồn (giữ nguyên, không build)
 │   ├── dex.pokemonshowdown.com        junction -> pokemon-showdown-dex (Client đọc articles ở đây)
-│   ├── showdown-assets\               sprites.zip, sprites\, audio\cries\, case-collisions\, pokeapi\
 │   └── node\                          Node 24.23.0 portable
 ├── config\
 │   ├── local.json                     cấu hình máy này (port, php); local.example.json, production.example.json
@@ -47,16 +53,16 @@ npm run install:tools   Node portable ; npm ci (Server, Client) ; npm install (g
 npm run build:data      Server: node build -> dist\
                         Client: node build full --no-update -> data\*.js, js\battledata.js ...
                         kiểm tra 11 file dữ liệu nạp được + đếm bản ghi
-npm run build:assets    sprites.zip -> sprites\ (1 lần) ; tải file thiếu từ listing chính thức ; kiểm kê
+npm run build:assets    sprites.zip -> assets\sprites\ (1 lần, xong xoá zip) ; tải file thiếu từ listing chính thức ; kiểm kê
 npm run build:site      copy Dex -> .cache\staging ; config.js (routes) ; node build (index.php, articles)
                         -> public\ ; copy file Client + data ; nối config local ; junction sprites/audio
-npm start               php -n -S host:port -t public src\router.php
+npm start               php -n -S host:port -t public src\server\router.php
 ```
 
 ## Vì sao như vậy
 
 - **Không sửa vendor**: mọi khác biệt với website gốc là cấu hình (`config.js` của Dex), file nối thêm
-  (`src\client-config.local.js`) hoặc hậu xử lý output – liệt kê đủ trong `docs\reports\SOURCE-DEPENDENCIES.md`.
+  (`src\web\client-config.local.js`) hoặc hậu xử lý output – liệt kê đủ trong `docs\reports\SOURCE-DEPENDENCIES.md`.
 - **Không nhân bản sprites**: `public\client\sprites` là junction (liên kết thư mục, không cần quyền Admin).
 - **Dọn an toàn**: `Remove-GeneratedDir` chỉ xoá trong `public\`/`.cache\` và gỡ junction mà không đi
   xuyên qua (PS 5.1 `Remove-Item -Recurse` có thể xoá vào thư mục đích).

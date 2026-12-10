@@ -27,9 +27,9 @@ New-Item -ItemType Directory -Force -Path (Join-Path $stDex '.articles-cached') 
 $cfg = "exports.routes = {`n    root: '$($envCfg.routes.root)',`n    client: '$clientRoute',`n    replays: '$($envCfg.routes.replays)',`n};`n"
 Set-Content -LiteralPath (Join-Path $stDex 'config\config.js') -Value $cfg -Encoding ASCII
 # Local CSS overrides go in before the build so index.php's cache-busting hash covers them.
-[IO.File]::AppendAllText((Join-Path $stDex 'theme\pokedex.css'), [IO.File]::ReadAllText((Join-Path $P.Src 'pokedex.local.css')), (New-Object Text.UTF8Encoding $false))
-# Move/item/ability descriptions from Dex.text (src\dex-text.local.js), loaded right after battledata.js; hashed like the rest.
-Copy-Item -LiteralPath (Join-Path $P.Src 'dex-text.local.js') -Destination (Join-Path $stDex 'js')
+[IO.File]::AppendAllText((Join-Path $stDex 'theme\pokedex.css'), [IO.File]::ReadAllText((Join-Path $P.Web 'pokedex.local.css')), (New-Object Text.UTF8Encoding $false))
+# Move/item/ability descriptions from Dex.text (src\web\dex-text.local.js), loaded right after battledata.js; hashed like the rest.
+Copy-Item -LiteralPath (Join-Path $P.Web 'dex-text.local.js') -Destination (Join-Path $stDex 'js')
 $tpl = Join-Path $stDex 'index.template.php'
 $tplHtml = [IO.File]::ReadAllText($tpl)
 $withText = [regex]::Replace($tplHtml, '(<script src="//play\.pokemonshowdown\.com/js/battledata\.js\?"></script>)', "`$1`n`t<script src=`"/js/dex-text.local.js?`"></script>")
@@ -61,20 +61,20 @@ foreach ($c in $copies) {
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
     Copy-Item -LiteralPath $src -Destination $dst -Force
 }
-# Local route override appended to the copied client config (src\client-config.local.js).
-$override = (Get-Content -LiteralPath (Join-Path $P.Src 'client-config.local.js') -Raw).Replace('__CLIENT_MOUNT__', $envCfg.clientMount)
+# Local route override appended to the copied client config (src\web\client-config.local.js).
+$override = (Get-Content -LiteralPath (Join-Path $P.Web 'client-config.local.js') -Raw).Replace('__CLIENT_MOUNT__', $envCfg.clientMount)
 Add-Content -LiteralPath (Join-Path $pubClient 'config\config.js') -Value $override -Encoding ASCII
 
 # No Showdown site header (Home/Pokedex/Replay/Strategy/Forum/Play): panels.js lays panels out
-# from the top when .pfx-topbar is absent (go-left/right strips: src\pokedex.local.css).
+# from the top when .pfx-topbar is absent (go-left/right strips: src\web\pokedex.local.css).
 $idx = Join-Path $P.Public 'index.php'
 $html = [IO.File]::ReadAllText($idx)
 $html = [regex]::Replace($html, '(?s)<div class="pfx-topbar">.*?(?=<div class="pfx-panel">)', '')
 # Same-origin client URLs become root-relative so the site works on any host/port without a rebuild.
 $html = $html.Replace("`"//$clientRoute/", "`"/$($envCfg.clientMount)/")
 # Pokemon page additions, loaded right after the panel they extend: PokeAPI sprite sections and Shiny formes
-# (src\pokeapi-sprites.local.js), base stats hexagon chart (src\stats-chart.local.js).
-Copy-Item -LiteralPath (Join-Path $P.Src 'pokeapi-sprites.local.js'), (Join-Path $P.Src 'stats-chart.local.js') -Destination (Join-Path $P.Public 'js')
+# (src\web\pokeapi-sprites.local.js), base stats hexagon chart (src\web\stats-chart.local.js).
+Copy-Item -LiteralPath (Join-Path $P.Web 'pokeapi-sprites.local.js'), (Join-Path $P.Web 'stats-chart.local.js') -Destination (Join-Path $P.Public 'js')
 $withExtras = [regex]::Replace($html, '(<script src="/js/pokedex-pokemon\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/pokeapi-sprites.local.js`"></script>`n`t<script src=`"/js/stats-chart.local.js`"></script>")
 if ($withExtras -eq $html) { throw 'index.php has no js/pokedex-pokemon.js script tag; cannot add the Pokemon page scripts' }
 $html = $withExtras

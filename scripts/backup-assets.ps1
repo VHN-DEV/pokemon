@@ -1,4 +1,4 @@
-# Pack the downloaded assets (vendor\showdown-assets: sprites, PokeAPI sets, cries) into zips of at most 1.5 GiB
+# Pack the downloaded assets (assets\: sprites, PokeAPI sets, cries) into zips of at most 1.5 GiB
 # (GitHub release assets must be under 2 GiB), named showdown-assets-<date>-<n>of<total>.zip.
 # scripts\restore-assets.ps1 restores them without the original download links; upload all parts to the GitHub
 # release in config\asset-mapping.json (sources.assetsRelease) so that a fresh clone gets them too.

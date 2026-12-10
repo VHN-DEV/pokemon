@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-10T01:52:29.663Z",
+  "generatedAt": "2026-12-10T03:33:10.929Z",
   "groups": [
     {
       "id": "ps-sprites/(root files)",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites",
+      "sourcePath": "assets/sprites",
       "outputPath": "public/client/sprites/",
       "files": 17,
       "bytes": 1882334,
@@ -15,7 +15,7 @@
     {
       "id": "ps-sprites/afd",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/afd",
+      "sourcePath": "assets/sprites/afd",
       "outputPath": "public/client/sprites/afd",
       "files": 1973,
       "bytes": 9768087,
@@ -26,7 +26,7 @@
     {
       "id": "ps-sprites/afd-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/afd-back",
+      "sourcePath": "assets/sprites/afd-back",
       "outputPath": "public/client/sprites/afd-back",
       "files": 1969,
       "bytes": 9685802,
@@ -37,7 +37,7 @@
     {
       "id": "ps-sprites/afd-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/afd-back-shiny",
+      "sourcePath": "assets/sprites/afd-back-shiny",
       "outputPath": "public/client/sprites/afd-back-shiny",
       "files": 1961,
       "bytes": 9396169,
@@ -48,7 +48,7 @@
     {
       "id": "ps-sprites/afd-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/afd-shiny",
+      "sourcePath": "assets/sprites/afd-shiny",
       "outputPath": "public/client/sprites/afd-shiny",
       "files": 1962,
       "bytes": 10263179,
@@ -59,7 +59,7 @@
     {
       "id": "ps-sprites/ani",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/ani",
+      "sourcePath": "assets/sprites/ani",
       "outputPath": "public/client/sprites/ani",
       "files": 1733,
       "bytes": 168368506,
@@ -70,7 +70,7 @@
     {
       "id": "ps-sprites/ani-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/ani-back",
+      "sourcePath": "assets/sprites/ani-back",
       "outputPath": "public/client/sprites/ani-back",
       "files": 1656,
       "bytes": 135264403,
@@ -81,7 +81,7 @@
     {
       "id": "ps-sprites/ani-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/ani-back-shiny",
+      "sourcePath": "assets/sprites/ani-back-shiny",
       "outputPath": "public/client/sprites/ani-back-shiny",
       "files": 1679,
       "bytes": 137726005,
@@ -92,7 +92,7 @@
     {
       "id": "ps-sprites/ani-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/ani-shiny",
+      "sourcePath": "assets/sprites/ani-shiny",
       "outputPath": "public/client/sprites/ani-shiny",
       "files": 1723,
       "bytes": 167364576,
@@ -103,7 +103,7 @@
     {
       "id": "ps-sprites/bwicons",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/bwicons",
+      "sourcePath": "assets/sprites/bwicons",
       "outputPath": "public/client/sprites/bwicons",
       "files": 747,
       "bytes": 188996,
@@ -114,7 +114,7 @@
     {
       "id": "ps-sprites/categories",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/categories",
+      "sourcePath": "assets/sprites/categories",
       "outputPath": "public/client/sprites/categories",
       "files": 4,
       "bytes": 682,
@@ -125,7 +125,7 @@
     {
       "id": "ps-sprites/dex",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/dex",
+      "sourcePath": "assets/sprites/dex",
       "outputPath": "public/client/sprites/dex",
       "files": 1457,
       "bytes": 6687569,
@@ -136,7 +136,7 @@
     {
       "id": "ps-sprites/dex-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/dex-shiny",
+      "sourcePath": "assets/sprites/dex-shiny",
       "outputPath": "public/client/sprites/dex-shiny",
       "files": 1413,
       "bytes": 6704936,
@@ -147,7 +147,7 @@
     {
       "id": "ps-sprites/digimon",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/digimon",
+      "sourcePath": "assets/sprites/digimon",
       "outputPath": "public/client/sprites/digimon",
       "files": 2643,
       "bytes": 33983440,
@@ -158,7 +158,7 @@
     {
       "id": "ps-sprites/gen1",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen1",
+      "sourcePath": "assets/sprites/gen1",
       "outputPath": "public/client/sprites/gen1",
       "files": 170,
       "bytes": 105526,
@@ -169,7 +169,7 @@
     {
       "id": "ps-sprites/gen1-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen1-back",
+      "sourcePath": "assets/sprites/gen1-back",
       "outputPath": "public/client/sprites/gen1-back",
       "files": 165,
       "bytes": 60718,
@@ -180,7 +180,7 @@
     {
       "id": "ps-sprites/gen1rb",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen1rb",
+      "sourcePath": "assets/sprites/gen1rb",
       "outputPath": "public/client/sprites/gen1rb",
       "files": 151,
       "bytes": 83220,
@@ -191,7 +191,7 @@
     {
       "id": "ps-sprites/gen1rg",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen1rg",
+      "sourcePath": "assets/sprites/gen1rg",
       "outputPath": "public/client/sprites/gen1rg",
       "files": 151,
       "bytes": 84901,
@@ -202,7 +202,7 @@
     {
       "id": "ps-sprites/gen1rgb-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen1rgb-back",
+      "sourcePath": "assets/sprites/gen1rgb-back",
       "outputPath": "public/client/sprites/gen1rgb-back",
       "files": 151,
       "bytes": 44569,
@@ -213,7 +213,7 @@
     {
       "id": "ps-sprites/gen2",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2",
+      "sourcePath": "assets/sprites/gen2",
       "outputPath": "public/client/sprites/gen2",
       "files": 290,
       "bytes": 153690,
@@ -224,7 +224,7 @@
     {
       "id": "ps-sprites/gen2-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2-back",
+      "sourcePath": "assets/sprites/gen2-back",
       "outputPath": "public/client/sprites/gen2-back",
       "files": 289,
       "bytes": 128580,
@@ -235,7 +235,7 @@
     {
       "id": "ps-sprites/gen2-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2-back-shiny",
+      "sourcePath": "assets/sprites/gen2-back-shiny",
       "outputPath": "public/client/sprites/gen2-back-shiny",
       "files": 288,
       "bytes": 128239,
@@ -246,7 +246,7 @@
     {
       "id": "ps-sprites/gen2-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2-shiny",
+      "sourcePath": "assets/sprites/gen2-shiny",
       "outputPath": "public/client/sprites/gen2-shiny",
       "files": 288,
       "bytes": 152545,
@@ -257,7 +257,7 @@
     {
       "id": "ps-sprites/gen2g",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2g",
+      "sourcePath": "assets/sprites/gen2g",
       "outputPath": "public/client/sprites/gen2g",
       "files": 276,
       "bytes": 130936,
@@ -268,7 +268,7 @@
     {
       "id": "ps-sprites/gen2s",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen2s",
+      "sourcePath": "assets/sprites/gen2s",
       "outputPath": "public/client/sprites/gen2s",
       "files": 276,
       "bytes": 131645,
@@ -279,7 +279,7 @@
     {
       "id": "ps-sprites/gen3",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3",
+      "sourcePath": "assets/sprites/gen3",
       "outputPath": "public/client/sprites/gen3",
       "files": 435,
       "bytes": 288816,
@@ -290,7 +290,7 @@
     {
       "id": "ps-sprites/gen3-2",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3-2",
+      "sourcePath": "assets/sprites/gen3-2",
       "outputPath": "public/client/sprites/gen3-2",
       "files": 396,
       "bytes": 281171,
@@ -301,7 +301,7 @@
     {
       "id": "ps-sprites/gen3-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3-back",
+      "sourcePath": "assets/sprites/gen3-back",
       "outputPath": "public/client/sprites/gen3-back",
       "files": 434,
       "bytes": 248056,
@@ -312,7 +312,7 @@
     {
       "id": "ps-sprites/gen3-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3-back-shiny",
+      "sourcePath": "assets/sprites/gen3-back-shiny",
       "outputPath": "public/client/sprites/gen3-back-shiny",
       "files": 432,
       "bytes": 247784,
@@ -323,7 +323,7 @@
     {
       "id": "ps-sprites/gen3-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3-shiny",
+      "sourcePath": "assets/sprites/gen3-shiny",
       "outputPath": "public/client/sprites/gen3-shiny",
       "files": 433,
       "bytes": 288685,
@@ -334,7 +334,7 @@
     {
       "id": "ps-sprites/gen3frlg",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3frlg",
+      "sourcePath": "assets/sprites/gen3frlg",
       "outputPath": "public/client/sprites/gen3frlg",
       "files": 152,
       "bytes": 99773,
@@ -345,7 +345,7 @@
     {
       "id": "ps-sprites/gen3rs",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3rs",
+      "sourcePath": "assets/sprites/gen3rs",
       "outputPath": "public/client/sprites/gen3rs",
       "files": 386,
       "bytes": 251327,
@@ -356,7 +356,7 @@
     {
       "id": "ps-sprites/gen3rs-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen3rs-shiny",
+      "sourcePath": "assets/sprites/gen3rs-shiny",
       "outputPath": "public/client/sprites/gen3rs-shiny",
       "files": 386,
       "bytes": 249582,
@@ -367,7 +367,7 @@
     {
       "id": "ps-sprites/gen4",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4",
+      "sourcePath": "assets/sprites/gen4",
       "outputPath": "public/client/sprites/gen4",
       "files": 695,
       "bytes": 504938,
@@ -378,7 +378,7 @@
     {
       "id": "ps-sprites/gen4-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4-back",
+      "sourcePath": "assets/sprites/gen4-back",
       "outputPath": "public/client/sprites/gen4-back",
       "files": 690,
       "bytes": 466163,
@@ -389,7 +389,7 @@
     {
       "id": "ps-sprites/gen4-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4-back-shiny",
+      "sourcePath": "assets/sprites/gen4-back-shiny",
       "outputPath": "public/client/sprites/gen4-back-shiny",
       "files": 689,
       "bytes": 465381,
@@ -400,7 +400,7 @@
     {
       "id": "ps-sprites/gen4-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4-shiny",
+      "sourcePath": "assets/sprites/gen4-shiny",
       "outputPath": "public/client/sprites/gen4-shiny",
       "files": 691,
       "bytes": 503530,
@@ -411,7 +411,7 @@
     {
       "id": "ps-sprites/gen4dp",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4dp",
+      "sourcePath": "assets/sprites/gen4dp",
       "outputPath": "public/client/sprites/gen4dp",
       "files": 619,
       "bytes": 430483,
@@ -422,7 +422,7 @@
     {
       "id": "ps-sprites/gen4dp-2",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4dp-2",
+      "sourcePath": "assets/sprites/gen4dp-2",
       "outputPath": "public/client/sprites/gen4dp-2",
       "files": 619,
       "bytes": 422865,
@@ -433,7 +433,7 @@
     {
       "id": "ps-sprites/gen4dp-2-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4dp-2-shiny",
+      "sourcePath": "assets/sprites/gen4dp-2-shiny",
       "outputPath": "public/client/sprites/gen4dp-2-shiny",
       "files": 619,
       "bytes": 423183,
@@ -444,7 +444,7 @@
     {
       "id": "ps-sprites/gen4dp-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen4dp-shiny",
+      "sourcePath": "assets/sprites/gen4dp-shiny",
       "outputPath": "public/client/sprites/gen4dp-shiny",
       "files": 619,
       "bytes": 430930,
@@ -455,7 +455,7 @@
     {
       "id": "ps-sprites/gen5",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5",
+      "sourcePath": "assets/sprites/gen5",
       "outputPath": "public/client/sprites/gen5",
       "files": 1695,
       "bytes": 1898092,
@@ -466,7 +466,7 @@
     {
       "id": "ps-sprites/gen5-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5-back",
+      "sourcePath": "assets/sprites/gen5-back",
       "outputPath": "public/client/sprites/gen5-back",
       "files": 1692,
       "bytes": 1768514,
@@ -477,7 +477,7 @@
     {
       "id": "ps-sprites/gen5-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5-back-shiny",
+      "sourcePath": "assets/sprites/gen5-back-shiny",
       "outputPath": "public/client/sprites/gen5-back-shiny",
       "files": 1669,
       "bytes": 1747230,
@@ -488,7 +488,7 @@
     {
       "id": "ps-sprites/gen5-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5-shiny",
+      "sourcePath": "assets/sprites/gen5-shiny",
       "outputPath": "public/client/sprites/gen5-shiny",
       "files": 1673,
       "bytes": 2208870,
@@ -499,7 +499,7 @@
     {
       "id": "ps-sprites/gen5ani",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5ani",
+      "sourcePath": "assets/sprites/gen5ani",
       "outputPath": "public/client/sprites/gen5ani",
       "files": 1265,
       "bytes": 64307798,
@@ -510,7 +510,7 @@
     {
       "id": "ps-sprites/gen5ani-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5ani-back",
+      "sourcePath": "assets/sprites/gen5ani-back",
       "outputPath": "public/client/sprites/gen5ani-back",
       "files": 1149,
       "bytes": 48991987,
@@ -521,7 +521,7 @@
     {
       "id": "ps-sprites/gen5ani-back-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5ani-back-shiny",
+      "sourcePath": "assets/sprites/gen5ani-back-shiny",
       "outputPath": "public/client/sprites/gen5ani-back-shiny",
       "files": 1147,
       "bytes": 48967063,
@@ -532,7 +532,7 @@
     {
       "id": "ps-sprites/gen5ani-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5ani-shiny",
+      "sourcePath": "assets/sprites/gen5ani-shiny",
       "outputPath": "public/client/sprites/gen5ani-shiny",
       "files": 1262,
       "bytes": 64373968,
@@ -543,7 +543,7 @@
     {
       "id": "ps-sprites/gen5icons",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen5icons",
+      "sourcePath": "assets/sprites/gen5icons",
       "outputPath": "public/client/sprites/gen5icons",
       "files": 747,
       "bytes": 231978,
@@ -554,7 +554,7 @@
     {
       "id": "ps-sprites/gen6",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen6",
+      "sourcePath": "assets/sprites/gen6",
       "outputPath": "public/client/sprites/gen6",
       "files": 1091,
       "bytes": 1870854,
@@ -565,7 +565,7 @@
     {
       "id": "ps-sprites/gen6-back",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen6-back",
+      "sourcePath": "assets/sprites/gen6-back",
       "outputPath": "public/client/sprites/gen6-back",
       "files": 36,
       "bytes": 85381,
@@ -576,7 +576,7 @@
     {
       "id": "ps-sprites/gen6bgs",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/gen6bgs",
+      "sourcePath": "assets/sprites/gen6bgs",
       "outputPath": "public/client/sprites/gen6bgs",
       "files": 24,
       "bytes": 1984407,
@@ -587,7 +587,7 @@
     {
       "id": "ps-sprites/home",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/home",
+      "sourcePath": "assets/sprites/home",
       "outputPath": "public/client/sprites/home",
       "files": 1514,
       "bytes": 32790987,
@@ -598,7 +598,7 @@
     {
       "id": "ps-sprites/home-centered",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/home-centered",
+      "sourcePath": "assets/sprites/home-centered",
       "outputPath": "public/client/sprites/home-centered",
       "files": 1514,
       "bytes": 32801243,
@@ -609,7 +609,7 @@
     {
       "id": "ps-sprites/home-centered-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/home-centered-shiny",
+      "sourcePath": "assets/sprites/home-centered-shiny",
       "outputPath": "public/client/sprites/home-centered-shiny",
       "files": 1514,
       "bytes": 32856371,
@@ -620,7 +620,7 @@
     {
       "id": "ps-sprites/home-shiny",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/home-shiny",
+      "sourcePath": "assets/sprites/home-shiny",
       "outputPath": "public/client/sprites/home-shiny",
       "files": 1514,
       "bytes": 32849406,
@@ -631,7 +631,7 @@
     {
       "id": "ps-sprites/itemicons",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/itemicons",
+      "sourcePath": "assets/sprites/itemicons",
       "outputPath": "public/client/sprites/itemicons",
       "files": 581,
       "bytes": 158780,
@@ -642,7 +642,7 @@
     {
       "id": "ps-sprites/misc",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/misc",
+      "sourcePath": "assets/sprites/misc",
       "outputPath": "public/client/sprites/misc",
       "files": 18,
       "bytes": 9736,
@@ -653,7 +653,7 @@
     {
       "id": "ps-sprites/substitutes",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/substitutes",
+      "sourcePath": "assets/sprites/substitutes",
       "outputPath": "public/client/sprites/substitutes",
       "files": 8,
       "bytes": 2659,
@@ -664,7 +664,7 @@
     {
       "id": "ps-sprites/trainers",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/trainers",
+      "sourcePath": "assets/sprites/trainers",
       "outputPath": "public/client/sprites/trainers",
       "files": 2112,
       "bytes": 1129054,
@@ -675,7 +675,7 @@
     {
       "id": "ps-sprites/typeicons",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/typeicons",
+      "sourcePath": "assets/sprites/typeicons",
       "outputPath": "public/client/sprites/typeicons",
       "files": 19,
       "bytes": 20064,
@@ -686,7 +686,7 @@
     {
       "id": "ps-sprites/types",
       "source": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
-      "sourcePath": "vendor/showdown-assets/sprites/types",
+      "sourcePath": "assets/sprites/types",
       "outputPath": "public/client/sprites/types",
       "files": 40,
       "bytes": 39703,
@@ -697,7 +697,7 @@
     {
       "id": "ps-audio/cries",
       "source": "https://play.pokemonshowdown.com/audio/cries/",
-      "sourcePath": "vendor/showdown-assets/audio/cries",
+      "sourcePath": "assets/audio/cries",
       "outputPath": "public/client/audio/cries",
       "files": 2124,
       "bytes": 23335614,
@@ -714,127 +714,6 @@
       "type": "audio",
       "buildStatus": "mirrored",
       "usedByDex": true
-    },
-    {
-      "id": "smogon-sprites/src/(root files)",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/(root files)",
-      "outputPath": null,
-      "files": 1,
-      "bytes": 2886,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/_uncategorized",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/_uncategorized",
-      "outputPath": null,
-      "files": 4086,
-      "bytes": 21185508,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/afd",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/afd",
-      "outputPath": null,
-      "files": 4961,
-      "bytes": 11882014,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/champions",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/champions",
-      "outputPath": null,
-      "files": 852,
-      "bytes": 8912432,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/dex",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/dex",
-      "outputPath": null,
-      "files": 2177,
-      "bytes": 7817116,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/gen9species",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/gen9species",
-      "outputPath": null,
-      "files": 172,
-      "bytes": 1731031,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/minisprites",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/minisprites",
-      "outputPath": null,
-      "files": 7381,
-      "bytes": 28767975,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/models",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/models",
-      "outputPath": null,
-      "files": 6031,
-      "bytes": 549067313,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/pmd",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/pmd",
-      "outputPath": null,
-      "files": 2969,
-      "bytes": 1678790,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/previews",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/previews",
-      "outputPath": null,
-      "files": 5704,
-      "bytes": 506779996,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
-    },
-    {
-      "id": "smogon-sprites/src/sprites",
-      "source": "https://github.com/smogon/sprites",
-      "sourcePath": "vendor/smogon-sprites/src/sprites",
-      "outputPath": null,
-      "files": 24105,
-      "bytes": 161405903,
-      "type": "source",
-      "buildStatus": "not-built (not required by the Dex)",
-      "usedByDex": false
     }
   ]
 }

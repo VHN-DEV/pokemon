@@ -1,5 +1,5 @@
 {
-    "recordedAt":  "2026-12-09T10:14:58.8815857+07:00",
+    "recordedAt":  "2026-12-10T10:33:12.6538050+07:00",
     "repositories":  [
                          {
                              "key":  "Dex",
@@ -25,7 +25,7 @@
                              "subject":  "Champions: Update Toxic Boost tooltip",
                              "shallow":  true,
                              "clonedAt":  "2026-12-09 08:43:47 +0700",
-                             "trackedChanges":  4
+                             "trackedChanges":  0
                          },
                          {
                              "key":  "Server",
@@ -38,19 +38,6 @@
                              "subject":  "Descriptions: Clarify Embody Aspect (#12542)",
                              "shallow":  true,
                              "clonedAt":  "2026-12-09 08:43:59 +0700",
-                             "trackedChanges":  0
-                         },
-                         {
-                             "key":  "Sprites",
-                             "role":  "asset source library (kept whole; its build targets smogon.com)",
-                             "path":  "vendor/smogon-sprites",
-                             "remote":  "https://github.com/smogon/sprites.git",
-                             "branch":  "master",
-                             "commit":  "5eb182dd5bd8d6246299af3a8301d4fbbd0c5b18",
-                             "commitDate":  "2026-12-07T10:08:35-05:00",
-                             "subject":  "firstWins claims each published name on its own",
-                             "shallow":  true,
-                             "clonedAt":  "2026-12-09 08:51:24 +0700",
                              "trackedChanges":  0
                          }
                      ]

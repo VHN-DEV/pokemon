@@ -1,7 +1,7 @@
 # Update ONE upstream repository with a fast-forward pull. Refuses when there are local changes;
 # never resets or cleans. Prints the commit before/after and refreshes upstream-versions.json.
-#   .\scripts\update.ps1 -Repo Dex|Client|Server|Sprites      (npm run update -- -Repo Dex)
-param([Parameter(Mandatory = $true)][ValidateSet('Dex', 'Client', 'Server', 'Sprites')][string]$Repo)
+#   .\scripts\update.ps1 -Repo Dex|Client|Server      (npm run update -- -Repo Dex)
+param([Parameter(Mandatory = $true)][ValidateSet('Dex', 'Client', 'Server')][string]$Repo)
 . (Join-Path $PSScriptRoot '_common.ps1')
 $d = $P[$Repo]
 if (-not (Test-Path -LiteralPath (Join-Path $d '.git'))) { throw "$d is not a git repository" }
@@ -16,6 +16,5 @@ if ($before -ne $after) { git -C $d log --oneline "$before..$after" | Select-Obj
 & (Join-Path $PSScriptRoot 'versions.ps1') -WriteManifest
 switch ($Repo) {
     'Dex'     { Write-Host 'Next: npm run build:site' }
-    'Sprites' { Write-Host 'Next: npm run inventory (the Dex serves the Showdown sprite tree: npm run build:assets)' }
     default   { Write-Host 'Next: npm run build' }
 }

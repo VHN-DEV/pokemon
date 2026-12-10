@@ -1,126 +1,86 @@
 {
   "species": 1518,
   "expectedFiles": 7112,
-  "present": 6809,
-  "missingLocally": 303,
-  "missingAlsoUpstream": 303,
+  "present": 7112,
+  "missingLocally": 0,
+  "missingAlsoUpstream": 0,
   "missingOnlyLocally": [],
   "missingUpstreamOtherStatus": [],
-  "missingExamples": [
-    "ani/venusaur-gmax.gif (upstream 404)",
-    "ani-shiny/venusaur-gmax.gif (upstream 404)",
-    "ani-back/venusaur-gmax.gif (upstream 404)",
-    "ani-back-shiny/venusaur-gmax.gif (upstream 404)",
-    "ani/blastoise-gmax.gif (upstream 404)",
-    "ani-shiny/blastoise-gmax.gif (upstream 404)",
-    "ani-back/blastoise-gmax.gif (upstream 404)",
-    "ani-back-shiny/blastoise-gmax.gif (upstream 404)",
-    "ani-back/pikachu-libre.gif (upstream 404)",
-    "ani-back-shiny/pikachu-libre.gif (upstream 404)",
-    "ani-shiny/pikachu-original.gif (upstream 404)",
-    "ani-back-shiny/pikachu-original.gif (upstream 404)",
-    "ani-shiny/pikachu-hoenn.gif (upstream 404)",
-    "ani-back-shiny/pikachu-hoenn.gif (upstream 404)",
-    "ani-shiny/pikachu-sinnoh.gif (upstream 404)",
-    "ani-back-shiny/pikachu-sinnoh.gif (upstream 404)",
-    "ani-shiny/pikachu-unova.gif (upstream 404)",
-    "ani-back-shiny/pikachu-unova.gif (upstream 404)",
-    "ani-shiny/pikachu-kalos.gif (upstream 404)",
-    "ani-back-shiny/pikachu-kalos.gif (upstream 404)",
-    "ani-shiny/pikachu-alola.gif (upstream 404)",
-    "ani-back-shiny/pikachu-alola.gif (upstream 404)",
-    "ani-shiny/pikachu-starter.gif (upstream 404)",
-    "ani-back-shiny/pikachu-starter.gif (upstream 404)",
-    "ani/pikachu-world.gif (upstream 404)",
-    "ani-shiny/pikachu-world.gif (upstream 404)",
-    "ani-back/pikachu-world.gif (upstream 404)",
-    "ani-back-shiny/pikachu-world.gif (upstream 404)",
-    "gen5/raichu-megax.png (upstream 404)",
-    "ani-shiny/raichu-megax.gif (upstream 404)",
-    "ani-back/raichu-megax.gif (upstream 404)",
-    "ani-back-shiny/raichu-megax.gif (upstream 404)",
-    "gen5/raichu-megay.png (upstream 404)",
-    "ani-shiny/raichu-megay.gif (upstream 404)",
-    "ani-back/raichu-megay.gif (upstream 404)",
-    "ani-back-shiny/raichu-megay.gif (upstream 404)",
-    "ani-shiny/eevee-starter.gif (upstream 404)",
-    "ani-back-shiny/eevee-starter.gif (upstream 404)",
-    "ani-shiny/chimecho-mega.gif (upstream 404)",
-    "ani-back/chimecho-mega.gif (upstream 404)"
-  ],
+  "missingExamples": [],
   "gifStats": {
     "ani": {
-      "gifs": 1686,
-      "animated": 1655,
-      "singleFrame": 31,
+      "gifs": 1733,
+      "animated": 1665,
+      "singleFrame": 68,
       "singleFrameExamples": [
+        "absol-megaz.gif",
         "barbaracle-mega.gif",
+        "baxcalibur-mega.gif",
         "camperupt-mega.gif",
-        "chandelure-mega.gif",
-        "chesnaught-mega.gif",
-        "crabominable-mega.gif"
+        "chandelure-mega.gif"
       ]
     },
     "ani-shiny": {
-      "gifs": 1642,
-      "animated": 1636,
-      "singleFrame": 6,
+      "gifs": 1723,
+      "animated": 1654,
+      "singleFrame": 69,
       "singleFrameExamples": [
+        "absol-megaz.gif",
+        "barbaracle-mega.gif",
+        "baxcalibur-mega.gif",
         "camperupt-mega.gif",
-        "darmanitan-zen.gif",
-        "ferroseed.gif",
-        "hoopa-mega.gif",
-        "pikachu-partner.gif"
+        "chandelure-mega.gif"
       ]
     },
     "ani-back": {
-      "gifs": 1581,
-      "animated": 1576,
-      "singleFrame": 5,
+      "gifs": 1656,
+      "animated": 1580,
+      "singleFrame": 76,
       "singleFrameExamples": [
-        "camperupt-mega.gif",
-        "darmanitan-zen.gif",
-        "ferroseed.gif",
-        "hoopa-mega.gif",
-        "substitute.gif"
+        "absol-megaz.gif",
+        "barbaracle-mega.gif",
+        "baxcalibur-mega.gif",
+        "blastoise-gmax.gif",
+        "camperupt-mega.gif"
       ]
     },
     "ani-back-shiny": {
-      "gifs": 1596,
-      "animated": 1592,
-      "singleFrame": 4,
+      "gifs": 1679,
+      "animated": 1604,
+      "singleFrame": 75,
       "singleFrameExamples": [
-        "camperupt-mega.gif",
-        "darmanitan-zen.gif",
-        "ferroseed.gif",
-        "hoopa-mega.gif"
+        "absol-megaz.gif",
+        "barbaracle-mega.gif",
+        "baxcalibur-mega.gif",
+        "blastoise-gmax.gif",
+        "camperupt-mega.gif"
       ]
     },
     "gen5ani": {
-      "gifs": 1255,
-      "animated": 1254,
+      "gifs": 1265,
+      "animated": 1264,
       "singleFrame": 1,
       "singleFrameExamples": [
         "substitute.gif"
       ]
     },
     "gen5ani-shiny": {
-      "gifs": 1252,
-      "animated": 1252,
+      "gifs": 1262,
+      "animated": 1262,
       "singleFrame": 0,
       "singleFrameExamples": []
     },
     "gen5ani-back": {
-      "gifs": 1137,
-      "animated": 1136,
+      "gifs": 1149,
+      "animated": 1148,
       "singleFrame": 1,
       "singleFrameExamples": [
         "substitute.gif"
       ]
     },
     "gen5ani-back-shiny": {
-      "gifs": 1135,
-      "animated": 1135,
+      "gifs": 1147,
+      "animated": 1147,
       "singleFrame": 0,
       "singleFrameExamples": []
     }

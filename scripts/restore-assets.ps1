@@ -1,4 +1,4 @@
-# Restore vendor\showdown-assets from the zips made by scripts\backup-assets.ps1, without the original download links.
+# Restore assets\ from the zips made by scripts\backup-assets.ps1, without the original download links.
 # Source, in order: -Path <zip files>; else the newest complete set in backup\; else that set downloaded into backup\
 # from the GitHub release in config\asset-mapping.json (sources.assetsRelease).
 # Only adds missing files; never overwrites. Afterwards `npm run build:site` links them into public\ if needed.

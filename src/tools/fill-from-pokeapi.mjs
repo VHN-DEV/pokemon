@@ -5,7 +5,7 @@
 //    Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
 //    else the same form + view + shininess in another style ("substitute": true in <manifestJson>).
 // 2. Extras: animated sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
-//    plus <extrasDir>/index.json, read by src/pokeapi-sprites.local.js to add those sections.
+//    plus <extrasDir>/index.json, read by src/web/pokeapi-sprites.local.js to add those sections.
 // 3. Shiny box icons (msikma/pokesprite) for the "-Shiny" rows and Formes entry, into <extrasDir>/picon-shiny*/<spriteid>.png.
 import fs from 'node:fs';
 import path from 'node:path';

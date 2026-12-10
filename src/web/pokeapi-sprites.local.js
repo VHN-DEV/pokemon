@@ -1,5 +1,5 @@
 /*** Local integration (loaded after js/pokedex-pokemon.js by scripts/build-site.ps1; upstream files are untouched) ***/
-// Shiny as a forme of its own, like Mega (styles in src/pokedex.local.css):
+// Shiny as a forme of its own, like Mega (styles in src/web/pokedex.local.css):
 // - search: a "-Shiny" row under each Pokemon row, linking to /pokemon/<id>shiny, a page for <id> showing the shiny sprite;
 // - header: a second Formes line with the shiny version of every forme (Shiny, Mega-Shiny...);
 //   on a shiny page, Evolution lists the shiny version of every stage.

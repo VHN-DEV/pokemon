@@ -6,12 +6,14 @@
 ```
 pokemon/
 ├── public/        web root (sinh bởi build) – index.php, js/, theme/, client/
-├── src/           code tích hợp tự viết: router.php, client-config.local.js, pokedex.local.css, pokeapi-sprites.local.js, stats-chart.local.js, tools/
-├── vendor/        source gốc (không sửa) + sprites/audio + Node portable
+├── src/           code tự viết: web/ (JS, CSS chèn vào site), server/ (router.php), tools/ (công cụ Node)
+├── assets/        ảnh, âm thanh tải về (sprites, pokeapi, audio) – sao lưu lên GitHub Release
+├── vendor/        source gốc bên thứ ba (không sửa) + Node portable
 ├── config/        cấu hình: local.json, asset-mapping.json, manifests/
 ├── scripts/       script PowerShell (gọi qua npm)
 ├── tests/         kiểm thử trình duyệt
 ├── docs/          hướng dẫn, kiến trúc, giấy phép, reports/
+├── backup/        file zip sao lưu assets (backup:assets)
 ├── .cache/        pid, log, staging build
 └── package.json
 ```

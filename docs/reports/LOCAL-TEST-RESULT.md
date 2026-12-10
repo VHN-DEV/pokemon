@@ -61,8 +61,8 @@ số liệu: `docs/reports/screenshots/visual-result.json`.
 |---|---|
 | JS/CSS/font của Client | Local (`/client/js`, `/client/style`) |
 | Dữ liệu (JS data, search index, learnsets) | Local (`/client/data` → `public/client/data`) |
-| Sprites, icon sheet, type/category icon | Local (`/client/sprites` → `vendor/showdown-assets/sprites`) |
-| Audio tiếng kêu | Local (`/client/audio` → `vendor/showdown-assets/audio`) |
+| Sprites, icon sheet, type/category icon | Local (`/client/sprites` → `assets/sprites`) |
+| Audio tiếng kêu | Local (`/client/audio` → `assets/audio`) |
 | Article | Local (`/.articles-cached`) |
 | External assets / API khi xem Dex | **Không có** (0 request ra ngoài trong 704 request) |
 | Liên kết điều hướng ngoài (giữ nguyên như gốc) | Home/Replay → pokemonshowdown.com, Strategy/Forum → smogon.com, Play → play.pokemonshowdown.com, link CAP/Bulbapedia trong nội dung |
@@ -74,5 +74,5 @@ Kiểm tra offline: thực hiện ở mức trình duyệt (huỷ mọi request 
 
 - Đang chạy ở port **8001** vì 8000 bị chiếm. Đổi `port` trong `config/local.json` về 8000 khi trống (không cần build lại).
 - Website gốc hiện **không hiển thị mô tả** chiêu/đặc tính/vật phẩm (trang Thunderbolt hiện chữ `undefined`). Local giống hệt – là hành vi upstream hiện tại, không sửa.
-- Sprite đã có không được cập nhật nếu upstream thay nội dung cùng tên (đồng bộ chỉ thêm file mới). Muốn làm mới: xoá `vendor/showdown-assets/sprites` rồi chạy `build-assets.ps1 -Download`.
+- Sprite đã có không được cập nhật nếu upstream thay nội dung cùng tên (đồng bộ chỉ thêm file mới). Muốn làm mới: xoá `assets/sprites` rồi chạy `build-assets.ps1 -Download`.
 - Chỉ kiểm tra nhánh tiếng Anh (Dex chỉ có tiếng Anh).

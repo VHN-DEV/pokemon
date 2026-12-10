@@ -20,11 +20,7 @@ $php = $envCfg.php
 Show 'php' $(if (Test-Path -LiteralPath $php) { ((& $php -n -v | Select-Object -First 1) + $(if ((& $php -n -m) -contains 'ctype') { ' (ctype ok)' } else { ' (NO ctype: required)' })) } else { "missing: $php (set 'php' in config\local.json)" }) (Test-Path -LiteralPath $php)
 $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
 Show 'curl.exe' $(if ($curl) { $curl.Source } else { 'MISSING' }) ([bool]$curl)
-foreach ($t in 'magick', 'gifsicle', 'cwebp') {
-    $c = Get-Command $t -ErrorAction SilentlyContinue
-    Show "$t (optional)" $(if ($c) { $c.Source } else { 'not installed (only for building smogon/sprites, not needed by the Dex)' }) $true
-}
-foreach ($k in 'Dex', 'Client', 'Server', 'Sprites') {
+foreach ($k in 'Dex', 'Client', 'Server') {
     $d = $P[$k]
     Show "repo $k" $(if (Test-Path -LiteralPath (Join-Path $d '.git')) { git -C $d rev-parse --short HEAD } else { 'not cloned' }) (Test-Path -LiteralPath $d)
 }

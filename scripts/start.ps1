@@ -1,10 +1,10 @@
-# Start the local Dex: PHP built-in server, document root public\, router src\router.php
+# Start the local Dex: PHP built-in server, document root public\, router src\server\router.php
 . (Join-Path $PSScriptRoot '_common.ps1')
 $envCfg = Get-LocalEnv
 $url = "http://$($envCfg.host):$($envCfg.port)/"
 $pidFile = Join-Path $P.Cache 'server.pid'
 $log = Join-Path $P.Cache 'php-server.log'
-$router = Join-Path $P.Src 'router.php'
+$router = $P.Router
 
 if (-not (Test-Path -LiteralPath (Join-Path $P.Public 'index.php'))) { throw "public\ is not built. Run scripts\build-site.ps1" }
 if (-not (Test-Path -LiteralPath (Join-Path $P.Public 'client\sprites'))) { Write-Warning "public\client\sprites missing: sprites will not show. Run build-assets.ps1 then build-site.ps1" }

@@ -44,7 +44,6 @@ Chuỗi phụ thuộc: **Dex → Client (đã build) → Server (dist) ; Dex →
 | Client | `engines.node >=24.12.0`; `build` cần Node có type-stripping TS (`lib/news.ts`) | Node **24.23.0 portable** tại `vendor/node` (SHA256 đã kiểm), chỉ thêm vào PATH của tiến trình script |
 | Server | `engines.node >=22.18.0` | như trên |
 | Dex | Node (build) + package `showdown` (không khai báo trong repo) + PHP có `ctype` | `package.json` ở gốc (showdown 2.1.0); PHP 8.4.15 của XAMPP chạy với `-n` |
-| smogon/sprites | Node ≥24, pnpm, ImageMagick 7, gifsicle, cwebp | **Không build** – Dex không dùng sản phẩm của nó. Máy chưa có ImageMagick/gifsicle/cwebp. |
 
 Node hệ thống (22.12.0) giữ nguyên, PATH hệ thống không đổi. `npm ci` dùng đúng lockfile; không lockfile upstream nào bị sửa.
 
@@ -55,12 +54,12 @@ Node hệ thống (22.12.0) giữ nguyên, PATH hệ thống không đổi. `npm
 | 1 | `.cache/staging/dex.pokemonshowdown.com/config/config.js` (sinh ra) | `routes.client = <host>:<port>/client` | Cơ chế chính thức của Dex để đổi host Client |
 | 2 | `public/index.php` (hậu xử lý trong `build-site.ps1`) | URL `//<host>:<port>/client/…` → `/client/…` | Cùng origin; chạy được trên mọi host/port mà không build lại |
 | 3 | như trên | Bỏ header của site (`.pfx-topbar`: Home/Pokédex/Replay/Strategy/Forum/Play) | Chỉ dùng Dex local, không cần điều hướng sang các trang Showdown |
-| 3b | `theme/pokedex.css` (nối `src/pokedex.local.css` trong staging, trước `node build` để hash cache-busting đúng) | `.pfx-go-left/right` `top: 0` (header đã bỏ); tên Pokémon/move/item dài trong danh sách kết quả cắt bằng "…" | Tên dài (vd. 10,000,000 Volt Thunderbolt) đè lên icon hệ |
-| 3c | `index.template.php` + `js/` trong staging (trước `node build`) | Thêm `src/dex-text.local.js` ngay sau `battledata.js`: điền `desc`/`shortDesc` của move/item/ability từ `Dex.text.get()` | Client mới chuyển mô tả sang `BattleText`; Dex vẫn đọc `.desc` nên trang move hiện "undefined", item/ability để trống |
-| 4 | `public/client/config/config.js` | Nối thêm `src/client-config.local.js`: `Config.routes.client = location.host + '/client'` | `Dex.resourcePrefix` (sprites, icons, audio) lấy từ đây |
-| 5 | `src/router.php` | Tái tạo RewriteRule của `.htaccess` cho PHP built-in server; gộp `//`; 404 cho file không tồn tại; phục vụ `types/???.png` | Production dùng Apache; Windows không cho ký tự `?` trong tên file |
+| 3b | `theme/pokedex.css` (nối `src/web/pokedex.local.css` trong staging, trước `node build` để hash cache-busting đúng) | `.pfx-go-left/right` `top: 0` (header đã bỏ); tên Pokémon/move/item dài trong danh sách kết quả cắt bằng "…" | Tên dài (vd. 10,000,000 Volt Thunderbolt) đè lên icon hệ |
+| 3c | `index.template.php` + `js/` trong staging (trước `node build`) | Thêm `src/web/dex-text.local.js` ngay sau `battledata.js`: điền `desc`/`shortDesc` của move/item/ability từ `Dex.text.get()` | Client mới chuyển mô tả sang `BattleText`; Dex vẫn đọc `.desc` nên trang move hiện "undefined", item/ability để trống |
+| 4 | `public/client/config/config.js` | Nối thêm `src/web/client-config.local.js`: `Config.routes.client = location.host + '/client'` | `Dex.resourcePrefix` (sprites, icons, audio) lấy từ đây |
+| 5 | `src/server/router.php` | Tái tạo RewriteRule của `.htaccess` cho PHP built-in server; gộp `//`; 404 cho file không tồn tại; phục vụ `types/???.png` | Production dùng Apache; Windows không cho ký tự `?` trong tên file |
 | 6 | `config.js` của Client | Lấy file đích thật của symlink Git `play.pokemonshowdown.com/config/config.js → ../../config/config.js` | Windows checkout symlink thành file text |
-| 7 | `public/index.php` + `public/js/pokeapi-sprites.local.js` (từ `src/`, thêm trong `build-site.ps1`) | Bọc `PokedexPokemonPanel.prototype.renderDetails`: sau khi tab Flavor render, chèn các mục ảnh động lấy từ PokeAPI (`/client/pokeapi/`, ghi `(PokeAPI)`). Bọc `initialize` (id `<id>shiny` → trang của `<id>` ở dạng Shiny) và `BattleSearch.prototype.find`/`renderRow` (thêm dòng `-Shiny` vào kết quả tìm kiếm) | Bổ sung ảnh động pixel/shiny website gốc không có, shiny như một dạng; source upstream không đổi |
-| 8 | `public/index.php` + `public/js/stats-chart.local.js` (từ `src/`, thêm trong `build-site.ps1`) | Bọc `PokedexPokemonPanel.prototype.initialize`: thêm biểu đồ lục giác (SVG) 6 chỉ số gốc cạnh `table.stats`, cùng thang với thanh chỉ số (200 = đầy) | Xem nhanh hình dạng chỉ số; source upstream không đổi |
+| 7 | `public/index.php` + `public/js/pokeapi-sprites.local.js` (từ `src/web/`, thêm trong `build-site.ps1`) | Bọc `PokedexPokemonPanel.prototype.renderDetails`: sau khi tab Flavor render, chèn các mục ảnh động lấy từ PokeAPI (`/client/pokeapi/`, ghi `(PokeAPI)`). Bọc `initialize` (id `<id>shiny` → trang của `<id>` ở dạng Shiny) và `BattleSearch.prototype.find`/`renderRow` (thêm dòng `-Shiny` vào kết quả tìm kiếm) | Bổ sung ảnh động pixel/shiny website gốc không có, shiny như một dạng; source upstream không đổi |
+| 8 | `public/index.php` + `public/js/stats-chart.local.js` (từ `src/web/`, thêm trong `build-site.ps1`) | Bọc `PokedexPokemonPanel.prototype.initialize`: thêm biểu đồ lục giác (SVG) 6 chỉ số gốc cạnh `table.stats`, cùng thang với thanh chỉ số (200 = đầy) | Xem nhanh hình dạng chỉ số; source upstream không đổi |
 
 Không có patch nào cho code upstream.
