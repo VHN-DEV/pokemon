@@ -26,6 +26,8 @@ Set-Junction (Join-Path $P.Staging 'play.pokemonshowdown.com') $P.ClientPlay
 New-Item -ItemType Directory -Force -Path (Join-Path $stDex '.articles-cached') | Out-Null
 $cfg = "exports.routes = {`n    root: '$($envCfg.routes.root)',`n    client: '$clientRoute',`n    replays: '$($envCfg.routes.replays)',`n};`n"
 Set-Content -LiteralPath (Join-Path $stDex 'config\config.js') -Value $cfg -Encoding ASCII
+# Local CSS overrides go in before the build so index.php's cache-busting hash covers them.
+[IO.File]::AppendAllText((Join-Path $stDex 'theme\pokedex.css'), [IO.File]::ReadAllText((Join-Path $P.Src 'pokedex.local.css')), (New-Object Text.UTF8Encoding $false))
 Invoke-Step 'Dex build (index.php + articles)' $stDex { node build }
 
 # --- public ---
@@ -56,11 +58,11 @@ foreach ($c in $copies) {
 $override = (Get-Content -LiteralPath (Join-Path $P.Src 'client-config.local.js') -Raw).Replace('__CLIENT_MOUNT__', $envCfg.clientMount)
 Add-Content -LiteralPath (Join-Path $pubClient 'config\config.js') -Value $override -Encoding ASCII
 
-# The Dex build rewrites every play.pokemonshowdown.com URL to routes.client, including the
-# header's "Play" link. The battle client is not hosted locally, so that link keeps its official target.
+# No Showdown site header (Home/Pokedex/Replay/Strategy/Forum/Play): panels.js lays panels out
+# from the top when .pfx-topbar is absent (go-left/right strips: src\pokedex.local.css).
 $idx = Join-Path $P.Public 'index.php'
 $html = [IO.File]::ReadAllText($idx)
-$html = $html.Replace("href=`"http://$clientRoute/`"", 'href="http://play.pokemonshowdown.com/"')
+$html = [regex]::Replace($html, '(?s)<div class="pfx-topbar">.*?(?=<div class="pfx-panel">)', '')
 # Same-origin client URLs become root-relative so the site works on any host/port without a rebuild.
 $html = $html.Replace("`"//$clientRoute/", "`"/$($envCfg.clientMount)/")
 [IO.File]::WriteAllText($idx, $html, (New-Object Text.UTF8Encoding $false))

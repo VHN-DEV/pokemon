@@ -13,6 +13,7 @@ D:\Projects\pokemon\
 ├── src\
 │   ├── router.php                     thay .htaccess của Dex cho PHP built-in server
 │   ├── client-config.local.js         nối vào config.js: tài nguyên lấy từ máy local
+│   ├── pokedex.local.css              nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê)
 ├── vendor\                            KHÔNG sửa (git status của 4 repo luôn sạch)
 │   ├── pokemon-showdown-dex\          source website

@@ -54,7 +54,8 @@ Node hệ thống (22.12.0) giữ nguyên, PATH hệ thống không đổi. `npm
 |---|---|---|---|
 | 1 | `.cache/staging/dex.pokemonshowdown.com/config/config.js` (sinh ra) | `routes.client = <host>:<port>/client` | Cơ chế chính thức của Dex để đổi host Client |
 | 2 | `public/index.php` (hậu xử lý trong `build-site.ps1`) | URL `//<host>:<port>/client/…` → `/client/…` | Cùng origin; chạy được trên mọi host/port mà không build lại |
-| 3 | như trên | Nút **Play** giữ `http://play.pokemonshowdown.com/` | `build` của Dex đổi mọi URL play.* thành route client; client battle không nằm trong phạm vi |
+| 3 | như trên | Bỏ header của site (`.pfx-topbar`: Home/Pokédex/Replay/Strategy/Forum/Play) | Chỉ dùng Dex local, không cần điều hướng sang các trang Showdown |
+| 3b | `theme/pokedex.css` (nối `src/pokedex.local.css` trong staging, trước `node build` để hash cache-busting đúng) | `.pfx-go-left/right` `top: 0` (header đã bỏ); tên Pokémon/move/item dài trong danh sách kết quả cắt bằng "…" | Tên dài (vd. 10,000,000 Volt Thunderbolt) đè lên icon hệ |
 | 4 | `public/client/config/config.js` | Nối thêm `src/client-config.local.js`: `Config.routes.client = location.host + '/client'` | `Dex.resourcePrefix` (sprites, icons, audio) lấy từ đây |
 | 5 | `src/router.php` | Tái tạo RewriteRule của `.htaccess` cho PHP built-in server; gộp `//`; 404 cho file không tồn tại; phục vụ `types/???.png` | Production dùng Apache; Windows không cho ký tự `?` trong tên file |
 | 6 | `config.js` của Client | Lấy file đích thật của symlink Git `play.pokemonshowdown.com/config/config.js → ../../config/config.js` | Windows checkout symlink thành file text |

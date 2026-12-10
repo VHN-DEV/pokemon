@@ -1,10 +1,10 @@
 {
   "base": "http://127.0.0.1:8001/",
   "blockExternal": true,
-  "when": "2026-12-09T03:03:01.032Z",
-  "passed": 31,
+  "when": "2026-12-10T01:35:34.378Z",
+  "passed": 32,
   "failed": 0,
-  "requests": 704,
+  "requests": 689,
   "externalRequests": 0,
   "externalHosts": [],
   "requestsByHost": {
@@ -12,8 +12,8 @@
       "document": 15,
       "stylesheet": 75,
       "script": 345,
-      "image": 251,
       "font": 15,
+      "image": 236,
       "media": 1,
       "fetch": 1,
       "xhr": 1
@@ -25,10 +25,10 @@
   "consoleErrors": [],
   "results": [
     {
-      "name": "Home: header, tabs, search box",
+      "name": "Home: no site header, tabs, search box",
       "pass": true,
-      "detail": "Home, Pokédex, Replay, Strategy, Forum, Play, Search, Pokémon, Moves",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex SearchPokémonMoves Pokédex Search I'm Feeling Lucky"
+      "detail": "Pokédex, Search, Pokémon, Moves",
+      "snapshot": "Pokédex SearchPokémonMoves Pokédex Search I'm Feeling Lucky"
     },
     {
       "name": "Search Pokémon \"pikachu\"",
@@ -67,6 +67,12 @@
       "snapshot": "Moves Thunderbolt Power 90 Accuracy 100% PP 24 10% chance to paralyze the target. 10,000,000 Volt Thunderbolt Power 195 Accuracy — PP 1 Very high critical hit ratio."
     },
     {
+      "name": "Long move name is cut with \"...\" (no overlap)",
+      "pass": true,
+      "detail": "ok",
+      "snapshot": ""
+    },
+    {
       "name": "Search ability \"levitate\"",
       "pass": true,
       "detail": "Levitate",
@@ -88,7 +94,7 @@
       "name": "Result click opens a panel (URL changes)",
       "pass": true,
       "detail": "Pikachu, Base stats",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex SearchPokémonMoves Pokémon Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Cosplay Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Gmax Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Hoenn Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Kalos Static Lightning Rod HP 35"
+      "snapshot": "Pokédex SearchPokémonMoves Pokémon Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Belle Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Cosplay Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Gmax Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Hoenn Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 Pikachu-Kalos Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST "
     },
     {
       "name": "Panel back button returns to search",
@@ -112,7 +118,7 @@
       "name": "Pokémon detail: Charizard",
       "pass": true,
       "detail": "Charizard, #6, Types:, Abilities:, Blaze, Solar Power, Base stats, Evolution, Charmander, Mega-X, Mega-Y",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex ZU Charizard #6 Types: FIRE FLYING Size: 1.7 m, 90.5 kg Grass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD MovesFlavorEvents Leve"
+      "snapshot": " Pokédex ZU Charizard #6 Types: FIRE FLYING Size: 1.7 m, 90.5 kg Grass Knot: 80 Abilities: Blaze | Solar Power (H) Base stats: min− min max max+ HP: 78 297 360 Attack: 84 155 204 267 293 Defense: 78 144 192 255 280 Sp. Atk: 109 200 254 317 348 Sp. Def: 85 157 206 269 295 Speed: 100 184 236 299 328 Total: 534 at level Evolution: Charmander → Charmeleon → Charizard Evolves from Charmeleon (level 36) Formes: Base, Mega-X, Mega-Y Egg groups: Monster, Dragon Gender ratio: 87.5% male, 12.5% female Past gens Gen 1 2: 85 Spc 109 SpA, 85 SpD MovesFlavorEvents Level-up – Air Slash Power 75 Accuracy 95% "
     },
     {
       "name": "Pokémon detail: gen 5 sprite",
@@ -142,73 +148,73 @@
       "name": "Pokémon forme: Rotom-Wash",
       "pass": true,
       "detail": "Rotom, Wash, Electric, Water",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex UU Rotom-Wash #479 Types: ELECTRIC WATER Size: 0.3 m, 0.3 kg Grass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water MovesFlavor Level-up – Astonish Power 30 Accuracy 100% PP 24 – Double Team "
+      "snapshot": " Pokédex UU Rotom-Wash #479 Types: ELECTRIC WATER Size: 0.3 m, 0.3 kg Grass Knot: 20 Abilities: Levitate Base stats: min− min max max+ HP: 50 241 304 Attack: 65 121 166 229 251 Defense: 107 197 250 313 344 Sp. Atk: 105 193 246 309 339 Sp. Def: 107 197 250 313 344 Speed: 86 159 208 271 298 Total: 520 at level Evolution: Does not evolve Formes: Base, Heat, Wash, Frost, Fan, Mow Egg groups: Amorphous Gender ratio: 100% genderless Past gens Gen 4 5: Type: Electric/Ghost Electric/Water MovesFlavor Level-up – Astonish Power 30 Accuracy 100% PP 24 – Double Team Accuracy — PP 24 L5 Thunder Shock Power"
     },
     {
       "name": "Pokémon regional forme: Ninetales-Alola",
       "pass": true,
       "detail": "Ninetales, Alola, Ice, Fairy",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex ZUBL Ninetales-Alola #38 Types: ICE FAIRY Size: 1.1 m, 19.9 kg Grass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola Egg groups: Field Gender ratio: 25% male, 75% female MovesFlavor Level-up – Dazzling Gleam Power 80 Accuracy 100% PP 16 – Aurora "
+      "snapshot": " Pokédex ZUBL Ninetales-Alola #38 Types: ICE FAIRY Size: 1.1 m, 19.9 kg Grass Knot: 40 Abilities: Snow Cloak | Snow Warning (H) Base stats: min− min max max+ HP: 73 287 350 Attack: 67 125 170 233 256 Defense: 75 139 186 249 273 Sp. Atk: 81 150 198 261 287 Sp. Def: 100 184 236 299 328 Speed: 109 200 254 317 348 Total: 505 at level Evolution: Vulpix-Alola → Ninetales-Alola Evolves from Vulpix-Alola (Ice Stone) Formes: Base, Alola Egg groups: Field Gender ratio: 25% male, 75% female MovesFlavor Level-up – Dazzling Gleam Power 80 Accuracy 100% PP 16 – Aurora Beam Power 65 Accuracy 100% PP 32 – Aur"
     },
     {
       "name": "Move detail: Thunderbolt",
       "pass": true,
       "detail": "Thunderbolt, Electric, Special, Base power:, 90, Accuracy:, 100%, PP:, 15",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Thunderbolt Type: ELECTRIC SPECIAL Base power: 90 Accuracy: 100% PP: 15 (max: 24) undefined Past gens Gen 5 6: Base power: 95 90 Level-up – Vikavolt Levitate HP 77 Atk 70 Def 90 SpA 145 SpD 75 Spe 43 BST 500 L5 Raichu Static Lightning Rod HP 60 Atk 90 Def 55 SpA 90 SpD 80 Spe 110 BST 485 L5 Raichu-Alola Surge Surfer HP 60 Atk 85 Def 50 SpA 95 SpD 85 Spe 110 BST 485 L36 Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Ho"
+      "snapshot": " Pokédex Thunderbolt Type: ELECTRIC SPECIAL Base power: 90 Accuracy: 100% PP: 15 (max: 24) undefined Past gens Gen 5 6: Base power: 95 90 Level-up – Vikavolt Levitate HP 77 Atk 70 Def 90 SpA 145 SpD 75 Spe 43 BST 500 L5 Raichu Static Lightning Rod HP 60 Atk 90 Def 55 SpA 90 SpD 80 Spe 110 BST 485 L5 Raichu-Alola Surge Surfer HP 60 Atk 85 Def 50 SpA 95 SpD 85 Spe 110 BST 485 L36 Pikachu Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Alola Static Lightning Rod HP 35 Atk 55 Def 40 SpA 50 SpD 50 Spe 90 BST 320 L36 Pikachu-Hoenn Static Lightning Rod HP 35 Atk 55 D"
     },
     {
       "name": "Move detail: type/category icons",
       "pass": true,
-      "detail": "91 images loaded",
+      "detail": "96 images loaded",
       "snapshot": ""
     },
     {
       "name": "Ability detail: Levitate",
       "pass": true,
       "detail": "Levitate, Pokémon with this ability, Gastly",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Levitate Pokémon with this ability 92 Gastly Levitate HP 30 Atk 35 Def 30 SpA 100 SpD 35 Spe 80 BST 310 93 Haunter Levitate HP 45 Atk 50 Def 45 SpA 115 SpD 55 Spe 95 BST 405 109 Koffing Levitate Neutralizing Gas Stench HP 40 Atk 65 Def 95 SpA 60 SpD 45 Spe 35 BST 340 110 Weezing Levitate Neutralizing Gas Stench HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 110 Weezing-Galar Levitate Neutralizing Gas Misty Surge HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 200 Misdreavus Levitate HP 60 Atk 60 Def 60 SpA 85 SpD 85 Spe 85 BST 435 329 Vibrav"
+      "snapshot": " Pokédex Levitate Pokémon with this ability 92 Gastly Levitate HP 30 Atk 35 Def 30 SpA 100 SpD 35 Spe 80 BST 310 93 Haunter Levitate HP 45 Atk 50 Def 45 SpA 115 SpD 55 Spe 95 BST 405 109 Koffing Levitate Neutralizing Gas Stench HP 40 Atk 65 Def 95 SpA 60 SpD 45 Spe 35 BST 340 110 Weezing Levitate Neutralizing Gas Stench HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 110 Weezing-Galar Levitate Neutralizing Gas Misty Surge HP 65 Atk 90 Def 120 SpA 85 SpD 70 Spe 60 BST 490 200 Misdreavus Levitate HP 60 Atk 60 Def 60 SpA 85 SpD 85 Spe 85 BST 435 329 Vibrava Levitate HP 50 Atk 70 Def 50 SpA 50 S"
     },
     {
       "name": "Item detail: Leftovers (+ item icon sheet)",
       "pass": true,
       "detail": "/client/sprites/itemicons-sheet.png?v1",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Leftovers"
+      "snapshot": " Pokédex Leftovers"
     },
     {
       "name": "Type page: Fire (type chart)",
       "pass": true,
       "detail": "60 images loaded",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Fire Weaknesses: Resistances: Immunities: BRN status No type immunities MovesPokemon Physical Fire moves Bitter Blade Power 90 Accuracy 100% PP 16 Blaze Kick Power 85 Accuracy 90% PP 16 Blazing Torque Power 80 Accuracy 100% PP 16 Fire Fang Power 65 Accuracy 95% PP 24 Fire Lash Power 80 Accuracy 100% PP 24 Fire Punch Power 75 Accuracy 100% PP 24 Flame Charge Power 50 Accuracy 100% PP 32 Flame Wheel Power 60 Accuracy 100% PP 40 Flare Blitz Power 120 Accuracy 100% PP 24 G-Max Centiferno Power 10 Accuracy — PP 8 G-Max Fireball Power 160 Accuracy — PP"
+      "snapshot": " Pokédex Fire Weaknesses: Resistances: Immunities: BRN status No type immunities MovesPokemon Physical Fire moves Bitter Blade Power 90 Accuracy 100% PP 16 Blaze Kick Power 85 Accuracy 90% PP 16 Blazing Torque Power 80 Accuracy 100% PP 16 Fire Fang Power 65 Accuracy 95% PP 24 Fire Lash Power 80 Accuracy 100% PP 24 Fire Punch Power 75 Accuracy 100% PP 24 Flame Charge Power 50 Accuracy 100% PP 32 Flame Wheel Power 60 Accuracy 100% PP 40 Flare Blitz Power 120 Accuracy 100% PP 24 G-Max Centiferno Power 10 Accuracy — PP 8 G-Max Fireball Power 160 Accuracy — PP 8 G-Max Wildfire Power 10 Accuracy — P"
     },
     {
       "name": "Tier page: OU",
       "pass": true,
       "detail": "OU",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex OU Pokémon in this tier 36 Clefable Cute Charm Magic Guard Unaware HP 95 Atk 70 Def 73 SpA 95 SpD 90 Spe 60 BST 483 145 Zapdos Pressure Static HP 90 Atk 90 Def 85 SpA 125 SpD 90 Spe 100 BST 580 146 Moltres Pressure Flame Body HP 90 Atk 100 Def 90 SpA 125 SpD 85 Spe 90 BST 580 149 Dragonite Inner Focus Multiscale HP 91 Atk 134 Def 95 SpA 100 SpD 100 Spe 80 BST 600 199 Slowking-Galar Curious Medicine Own Tempo Regenerator HP 95 Atk 65 Def 80 SpA 110 SpD 110 Spe 30 BST 490 386 Deoxys-Speed Pressure HP 50 Atk 95 Def 90 SpA 95 SpD 90 Spe 180 BST 600 4"
+      "snapshot": " Pokédex OU Pokémon in this tier 36 Clefable Cute Charm Magic Guard Unaware HP 95 Atk 70 Def 73 SpA 95 SpD 90 Spe 60 BST 483 145 Zapdos Pressure Static HP 90 Atk 90 Def 85 SpA 125 SpD 90 Spe 100 BST 580 146 Moltres Pressure Flame Body HP 90 Atk 100 Def 90 SpA 125 SpD 85 Spe 90 BST 580 149 Dragonite Inner Focus Multiscale HP 91 Atk 134 Def 95 SpA 100 SpD 100 Spe 80 BST 600 199 Slowking-Galar Curious Medicine Own Tempo Regenerator HP 95 Atk 65 Def 80 SpA 110 SpD 110 Spe 30 BST 490 386 Deoxys-Speed Pressure HP 50 Atk 95 Def 90 SpA 95 SpD 90 Spe 180 BST 600 472 Gliscor Hyper Cutter Sand Veil Poiso"
     },
     {
       "name": "Egg group page: Monster",
       "pass": true,
       "detail": "Monster, Bulbasaur",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Monster Basic Monster pokemon Abomasnow Snow Warning Soundproof HP 90 Atk 92 Def 75 SpA 92 SpD 85 Spe 60 BST 494 Ampharos Static Plus HP 90 Atk 75 Def 85 SpA 115 SpD 90 Spe 55 BST 510 Avalugg Own Tempo Ice Body Sturdy HP 95 Atk 117 Def 184 SpA 44 SpD 46 Spe 28 BST 514 Axew Rivalry Mold Breaker Unnerve HP 46 Atk 87 Def 60 SpA 30 SpD 40 Spe 57 BST 320 Bastiodon Sturdy Soundproof HP 60 Atk 52 Def 168 SpA 47 SpD 138 Spe 30 BST 495 Bayleef Overgrow Leaf Guard HP 60 Atk 62 Def 80 SpA 63 SpD 80 Spe 60 BST 405 Bergmite Own Tempo Ice Body Sturdy HP 55 Atk"
+      "snapshot": " Pokédex Monster Basic Monster pokemon Abomasnow Snow Warning Soundproof HP 90 Atk 92 Def 75 SpA 92 SpD 85 Spe 60 BST 494 Ampharos Static Plus HP 90 Atk 75 Def 85 SpA 115 SpD 90 Spe 55 BST 510 Avalugg Own Tempo Ice Body Sturdy HP 95 Atk 117 Def 184 SpA 44 SpD 46 Spe 28 BST 514 Axew Rivalry Mold Breaker Unnerve HP 46 Atk 87 Def 60 SpA 30 SpD 40 Spe 57 BST 320 Bastiodon Sturdy Soundproof HP 60 Atk 52 Def 168 SpA 47 SpD 138 Spe 30 BST 495 Bayleef Overgrow Leaf Guard HP 60 Atk 62 Def 80 SpA 63 SpD 80 Spe 60 BST 405 Bergmite Own Tempo Ice Body Sturdy HP 55 Atk 69 Def 85 SpA 32 SpD 35 Spe 28 BST 304"
     },
     {
       "name": "Category page: Physical",
       "pass": true,
       "detail": "Physical",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Physical Physical moves are damaging moves generally calculated with the user's Attack stat and the target's Defense stat."
+      "snapshot": " Pokédex Physical Physical moves are damaging moves generally calculated with the user's Attack stat and the target's Defense stat."
     },
     {
       "name": "Article page: Hazards",
       "pass": true,
       "detail": "Hazards, Stealth Rock, Spikes",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Hazards Hazards are a set of moves that affect Pokemon as they switch into battle, including Spikes, Stealth Rock, Sticky Web, and Toxic Spikes. They are set up on the opposing side of the field when used, and can be removed when a Pokemon on that side uses Defog or Rapid Spin, or is hit by Defog. Toxic Spikes can also be removed when a grounded Poison-type Pokemon switches in on the affected side."
+      "snapshot": " Pokédex Hazards Hazards are a set of moves that affect Pokemon as they switch into battle, including Spikes, Stealth Rock, Sticky Web, and Toxic Spikes. They are set up on the opposing side of the field when used, and can be removed when a Pokemon on that side uses Defog or Rapid Spin, or is hit by Defog. Toxic Spikes can also be removed when a grounded Poison-type Pokemon switches in on the affected side."
     },
     {
       "name": "Deep link refresh (no 404)",
       "pass": true,
       "detail": "Earthquake, 100",
-      "snapshot": "Home Pokédex Replay Strategy Forum Play Pokédex Earthquake Type: GROUND PHYSICAL Base power: 100 Accuracy: 100% PP: 10 (max: 16) undefined In Doubles, hits all adjacent Pokémon (including allies) Level-up – Torterra Overgrow Shell Armor HP 95 Atk 109 Def 105 SpA 75 SpD 85 Spe 56 BST 525 – Gogoat Sap Sipper Grass Pelt HP 123 Atk 100 Def 62 SpA 97 SpD 81 Spe 68 BST 531 – Swampert Torrent Damp HP 100 Atk 110 Def 90 SpA 85 SpD 90 Spe 60 BST 535 L27 Groudon Drought HP 100 Atk 150 Def 140 SpA 100 SpD 90 Spe 90 BST 670 L31 Larvitar Guts Sand Veil HP 50 Atk 64 Def 50 SpA 45 SpD 50 Spe 41 BST 300 L33 P"
+      "snapshot": " Pokédex Earthquake Type: GROUND PHYSICAL Base power: 100 Accuracy: 100% PP: 10 (max: 16) undefined In Doubles, hits all adjacent Pokémon (including allies) Level-up – Torterra Overgrow Shell Armor HP 95 Atk 109 Def 105 SpA 75 SpD 85 Spe 56 BST 525 – Gogoat Sap Sipper Grass Pelt HP 123 Atk 100 Def 62 SpA 97 SpD 81 Spe 68 BST 531 – Swampert Torrent Damp HP 100 Atk 110 Def 90 SpA 85 SpD 90 Spe 60 BST 535 L27 Groudon Drought HP 100 Atk 150 Def 140 SpA 100 SpD 90 Spe 90 BST 670 L31 Larvitar Guts Sand Veil HP 50 Atk 64 Def 50 SpA 45 SpD 50 Spe 41 BST 300 L33 Pupitar Shed Skin HP 70 Atk 84 Def 70 Sp"
     }
   ]
 }

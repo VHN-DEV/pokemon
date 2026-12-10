@@ -1,0 +1,18 @@
+
+/* Local overrides, appended to theme/pokedex.css by scripts/build-site.ps1. */
+
+/* The site header (.pfx-topbar) is removed, so the go-left/right strips start at the top (was 51px). */
+.pfx-go-left, .pfx-go-right {
+	top: 0;
+}
+
+/* Long names end in "..." instead of running over the type icons next to them. */
+.utilichart .namecol,
+.utilichart .pokemonnamecol,
+.utilichart .shortpokemonnamecol,
+.utilichart .movenamecol,
+.utilichart .shortmovenamecol {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

@@ -78,9 +78,10 @@ async function bgLoaded(sel) {
 	return m[1].replace(/^https?:\/\/[^/]+/, '');
 }
 
-await check('Home: header, tabs, search box', async () => {
+await check('Home: no site header, tabs, search box', async () => {
 	await open('');
-	return expectAll(await text('body'), ['Home', 'Pokédex', 'Replay', 'Strategy', 'Forum', 'Play', 'Search', 'Pokémon', 'Moves']);
+	if (await page.locator('.pfx-topbar').count()) throw new Error('site header still present');
+	return expectAll(await text('body'), ['Pokédex', 'Search', 'Pokémon', 'Moves']);
 });
 await check('Search Pokémon "pikachu"', async () => expectAll(await search('pikachu'), ['Pikachu']));
 await check('Search results show Pokémon icons (sheet)', async () => bgLoaded('.results .iconcol span'));
@@ -88,6 +89,12 @@ await check('Inexact search "pikaku"', async () => expectAll(await search('pikak
 await check('Abbreviation search "hjk"', async () => expectAll(await search('hjk'), ['High Jump Kick']));
 await check('Nickname search "pdon"', async () => expectAll(await search('pdon'), ['Groudon']));
 await check('Search move "thunderbolt"', async () => expectAll(await search('thunderbolt'), ['Thunderbolt', 'Power', '90', 'Accuracy', '100%']));
+await check('Long move name is cut with "..." (no overlap)', async () => {
+	await search('10,000,000 volt');
+	const s = await page.locator('.results .movenamecol').first().evaluate(e => ({o: getComputedStyle(e).textOverflow, over: e.scrollWidth > e.clientWidth}));
+	if (s.o !== 'ellipsis' || !s.over) throw new Error(JSON.stringify(s));
+	return 'ok';
+});
 await check('Search ability "levitate"', async () => expectAll(await search('levitate'), ['Levitate']));
 await check('Search item "leftovers"', async () => expectAll(await search('leftovers'), ['Leftovers']));
 await check('Search type "fire"', async () => expectAll(await search('fire'), ['Fire']));
