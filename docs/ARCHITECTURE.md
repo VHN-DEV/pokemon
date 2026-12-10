@@ -9,19 +9,21 @@ D:\Projects\pokemon\
 │   ├── js\ theme\ images\ .articles-cached\
 │   └── client\                        tương ứng play.pokemonshowdown.com
 │       ├── config\ js\ style\ data\   copy các file Dex cần (config\asset-mapping.json)
-│       └── sprites\ audio\            junction -> vendor\showdown-assets\ (không sao chép 1 GB)
+│       └── sprites\ audio\ pokeapi\   junction -> vendor\showdown-assets\ (không sao chép 1 GB)
 ├── src\
 │   ├── router.php                     thay .htaccess của Dex cho PHP built-in server
 │   ├── client-config.local.js         nối vào config.js: tài nguyên lấy từ máy local
 │   ├── pokedex.local.css              nối vào theme\pokedex.css: CSS chỉnh riêng (header bỏ, tên dài "…")
-│   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê)
+│   ├── pokeapi-sprites.local.js       nạp sau js\pokedex-pokemon.js: thêm mục ảnh động PokeAPI vào tab Flavor
+│   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
+│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh động từ PokeAPI)
 ├── vendor\                            KHÔNG sửa (git status của 4 repo luôn sạch)
 │   ├── pokemon-showdown-dex\          source website
 │   ├── pokemon-showdown-client\       + node_modules, output build (gitignored), caches\pokemon-showdown (junction)
 │   ├── pokemon-showdown\              + node_modules, dist\ (gitignored)
 │   ├── smogon-sprites\                thư viện sprite nguồn (giữ nguyên, không build)
 │   ├── dex.pokemonshowdown.com        junction -> pokemon-showdown-dex (Client đọc articles ở đây)
-│   ├── showdown-assets\               sprites.zip, sprites\, audio\cries\, case-collisions\
+│   ├── showdown-assets\               sprites.zip, sprites\, audio\cries\, case-collisions\, pokeapi\
 │   └── node\                          Node 24.23.0 portable
 ├── config\
 │   ├── local.json                     cấu hình máy này (port, php); local.example.json, production.example.json

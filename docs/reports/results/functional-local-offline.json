@@ -1,22 +1,22 @@
 {
   "base": "http://127.0.0.1:8001/",
   "blockExternal": true,
-  "when": "2026-12-10T01:35:34.378Z",
+  "when": "2026-12-10T01:56:03.026Z",
   "passed": 32,
   "failed": 0,
-  "requests": 689,
+  "requests": 731,
   "externalRequests": 0,
   "externalHosts": [],
   "requestsByHost": {
     "127.0.0.1:8001": {
       "document": 15,
       "stylesheet": 75,
-      "script": 345,
+      "script": 360,
+      "xhr": 16,
       "font": 15,
-      "image": 236,
+      "image": 248,
       "media": 1,
-      "fetch": 1,
-      "xhr": 1
+      "fetch": 1
     }
   },
   "failedRequests": [
@@ -135,7 +135,7 @@
     {
       "name": "Pokémon Flavor tab: animated GIF + static sprites",
       "pass": true,
-      "detail": "26 images loaded, 8 GIF",
+      "detail": "38 images loaded, 14 GIF",
       "snapshot": ""
     },
     {

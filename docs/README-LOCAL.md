@@ -92,6 +92,20 @@ PokeAPI không có ảnh đúng kiểu của ô đó (vd. ô Gen 4 của Venusau
 dạng/hướng/shiny kiểu khác; ảnh tĩnh PNG khi đó được lưu dưới tên `.gif` (trình duyệt tự nhận dạng).
 `notInPokeAPI` liệt kê ô PokeAPI không có (CAP, MissingNo, Pokéstar) – vẫn để trống như website gốc.
 
+Cùng lệnh đó tải thêm các bộ ảnh động website gốc không có vào `vendor\showdown-assets\pokeapi\` (junction
+`public\client\pokeapi`); `src\pokeapi-sprites.local.js` hiện chúng thành các mục mới, ghi `(PokeAPI)`, trong tab Flavor:
+
+| Mục | Thư mục | Nguồn PokeAPI | Áp dụng |
+|---|---|---|---|
+| Animated Gen 2 sprites (Crystal) | `gen2ani`, `-shiny` | `versions/generation-ii/crystal/animated` (GIF) | Gen 1–2 |
+| Animated Gen 3 sprites (Emerald) | `gen3ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-iii/emerald/animated` (APNG) | Gen 1–3 + dạng |
+| Animated Gen 4 sprites (Platinum) | `gen4ani`, `-shiny` | `versions/generation-iv/platinum/animated` (APNG) | Gen 1–4 + dạng |
+| Animated Gen 5-style sprites | `gen5ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-v/black-white/animated` (GIF) | chỉ Pokémon/dạng Gen ≥ 6 (Gen 1–5 đã có mục của Showdown) |
+| Animated Gen 7 sprites (Ultra Sun/Ultra Moon) | `gen7ani`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-vii/ultra-sun-ultra-moon` (GIF) | Gen 1–7 + dạng |
+
+Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng (không lấy ảnh dạng gốc thay cho dạng khác).
+`pokeapi\index.json` liệt kê ảnh có sẵn nên trang không hiện ô vỡ; chưa chạy `fill:sprites` thì tab Flavor giữ nguyên như gốc.
+
 ## 9. Vị trí các nhóm assets
 
 | Nhóm | Thư mục |
@@ -102,6 +116,7 @@ dạng/hướng/shiny kiểu khác; ảnh tĩnh PNG khi đó được lưu dư�
 | Trainer | `…\sprites\trainers` |
 | `types\???.png` | lưu thành `…\sprites\types\%3F%3F%3F.png` (Windows cấm `?`) |
 | 2 file trùng tên khác hoa/thường (`unown-L.gif`) | `vendor\showdown-assets\case-collisions` |
+| Ảnh động bổ sung từ PokeAPI (Crystal, Emerald, Platinum, BW cho Gen ≥ 6, USUM) | `vendor\showdown-assets\pokeapi\<thư mục>` + `index.json` |
 | Tiếng kêu | `vendor\showdown-assets\audio\cries` |
 | Gói gốc | `vendor\showdown-assets\sprites.zip` |
 | Thư viện smogon/sprites | `vendor\smogon-sprites\src` |

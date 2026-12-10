@@ -59,5 +59,6 @@ Node hệ thống (22.12.0) giữ nguyên, PATH hệ thống không đổi. `npm
 | 4 | `public/client/config/config.js` | Nối thêm `src/client-config.local.js`: `Config.routes.client = location.host + '/client'` | `Dex.resourcePrefix` (sprites, icons, audio) lấy từ đây |
 | 5 | `src/router.php` | Tái tạo RewriteRule của `.htaccess` cho PHP built-in server; gộp `//`; 404 cho file không tồn tại; phục vụ `types/???.png` | Production dùng Apache; Windows không cho ký tự `?` trong tên file |
 | 6 | `config.js` của Client | Lấy file đích thật của symlink Git `play.pokemonshowdown.com/config/config.js → ../../config/config.js` | Windows checkout symlink thành file text |
+| 7 | `public/index.php` + `public/js/pokeapi-sprites.local.js` (từ `src/`, thêm trong `build-site.ps1`) | Bọc `PokedexPokemonPanel.prototype.renderDetails`: sau khi tab Flavor render, chèn các mục ảnh động lấy từ PokeAPI (`/client/pokeapi/`, ghi `(PokeAPI)`) | Bổ sung ảnh động pixel/shiny website gốc không có; source upstream không đổi |
 
 Không có patch nào cho code upstream.

@@ -1,15 +1,18 @@
-// Fill sprites the Dex asks for but neither sprites.zip nor play.pokemonshowdown.com has, from PokeAPI/sprites.
-//   node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson>
-// Sprite ids come from the running Dex (as in tests/smoke/assets-coverage.mjs). Never overwrites a file.
-// Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
-// else the same form + view + shininess in another style ("substitute": true in the manifest).
+// Sprites from PokeAPI/sprites, in two parts. Sprite ids come from the running Dex
+// (as in tests/smoke/assets-coverage.mjs). Never overwrites a file.
+//   node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir>
+// 1. Fill: sprites the Dex asks for but neither sprites.zip nor play.pokemonshowdown.com has, into <spritesDir>.
+//    Per slot: the PokeAPI file of the same style (Showdown animated, Black/White, Platinum...) if it exists,
+//    else the same form + view + shininess in another style ("substitute": true in <manifestJson>).
+// 2. Extras: animated sets the Dex has no section for (EXTRAS below), into <extrasDir>/<dir>/<spriteid>.<ext>,
+//    plus <extrasDir>/index.json, read by src/pokeapi-sprites.local.js to add those sections.
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium} from 'playwright-core';
 
-const [base, spritesDir, apiBase, csvUrl, manifestFile] = process.argv.slice(2);
-if (!manifestFile || !apiBase.endsWith('/')) {
-	console.error('usage: node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson>');
+const [base, spritesDir, apiBase, csvUrl, manifestFile, treesBase, extrasDir] = process.argv.slice(2);
+if (!extrasDir || !apiBase.endsWith('/') || !treesBase.endsWith('/')) {
+	console.error('usage: node fill-from-pokeapi.mjs <localBase> <spritesDir> <pokeapiSpritesBase/> <pokeapiPokemonCsv> <manifestJson> <pokeapiTreesBase/> <extrasDir>');
 	process.exit(2);
 }
 
@@ -22,6 +25,56 @@ const species = await page.evaluate(() => Object.keys(BattlePokedex).map(id => {
 }));
 await browser.close();
 
+const PNG = [0x89, 0x50, 0x4e, 0x47], GIF = [0x47, 0x49, 0x46, 0x38];
+const isImage = b => [PNG, GIF].some(sig => sig.every((x, i) => b[i] === x));
+// Body of url, or null on 404. Waits and retries when rate-limited.
+async function get(url, json = false) {
+	for (let attempt = 0; ; attempt++) {
+		const r = await fetch(url, {headers: {'user-agent': 'Mozilla/5.0 (local-dex-mirror)'}});
+		if (r.status === 404) return null;
+		if ((r.status === 429 || r.status >= 500) && attempt < 5) {
+			await new Promise(ok => setTimeout(ok, (+r.headers.get('retry-after') || 2 ** attempt * 5) * 1000));
+			continue;
+		}
+		if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+		if (json) return r.json();
+		const buf = Buffer.from(await r.arrayBuffer());
+		if (!isImage(buf)) throw new Error(`${url}: not a PNG/GIF`);
+		return buf;
+	}
+}
+function save(dst, buf) {
+	fs.mkdirSync(path.dirname(dst), {recursive: true});
+	fs.writeFileSync(dst + '.part', buf);
+	fs.renameSync(dst + '.part', dst);
+}
+async function pool(jobs, fn) {
+	const failed = [];
+	await Promise.all(Array.from({length: 8}, async () => {
+		while (jobs.length) { const j = jobs.shift(); await fn(j).catch(e => failed.push(e.message)); }
+	}));
+	return failed;
+}
+
+// Showdown sprite id -> PokeAPI pokemon id: names match once punctuation is dropped, except these.
+const csv = await fetch(csvUrl);
+if (!csv.ok) throw new Error(`${csvUrl}: HTTP ${csv.status}`);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const byName = new Map((await csv.text()).trim().split('\n').slice(1).map(l => l.split(','))
+	.map(([id, name, sp]) => [norm(name), {id: +id, species: +sp}]));
+const RENAMED = {'meowstic-mmega': 'meowstic-male-mega', 'meowstic-fmega': 'meowstic-female-mega', 'urshifu-gmax': 'urshifu-single-strike-gmax'};
+// No Terastal Ogerpon in PokeAPI: fill uses the same mask, marked as a substitute (extras skip them).
+const STAND_IN = {'ogerpon-tealtera': 'ogerpon', 'ogerpon-wellspringtera': 'ogerpon-wellspring-mask',
+	'ogerpon-hearthflametera': 'ogerpon-hearthflame-mask', 'ogerpon-cornerstonetera': 'ogerpon-cornerstone-mask'};
+function pokeapiId({spriteid, num}) {
+	for (const n of [STAND_IN[spriteid], RENAMED[spriteid], spriteid, spriteid + 'cap', spriteid + 'mask', spriteid.replace(/-f$/, '-female')]) {
+		const p = n && byName.get(norm(n));
+		if (p && p.species === num) return p.id;
+	}
+	return null;
+}
+
+// --- 1. fill ---
 // Same sections and conditions as renderDetails() in js/pokedex-pokemon.js.
 const four = d => [d, d + '-shiny', d + '-back', d + '-back-shiny'];
 const want = new Map();
@@ -41,23 +94,6 @@ for (const s of species) {
 const safe = k => /^[a-z0-9-]+\/[a-z0-9-]+\.(png|gif)$/.test(k);
 const missing = [...want].filter(([k]) => safe(k) && !fs.existsSync(path.join(spritesDir, k)));
 
-// Showdown sprite id -> PokeAPI pokemon id: names match once punctuation is dropped, except these.
-const res = await fetch(csvUrl);
-if (!res.ok) throw new Error(`${csvUrl}: HTTP ${res.status}`);
-const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-const byName = new Map((await res.text()).trim().split('\n').slice(1).map(l => l.split(','))
-	.map(([id, name, sp]) => [norm(name), {id: +id, species: +sp}]));
-const RENAMED = {'meowstic-mmega': 'meowstic-male-mega', 'meowstic-fmega': 'meowstic-female-mega', 'urshifu-gmax': 'urshifu-single-strike-gmax'};
-// No Terastal Ogerpon in PokeAPI: use the same mask, marked as a substitute.
-const STAND_IN = {'ogerpon-tealtera': 'ogerpon', 'ogerpon-wellspringtera': 'ogerpon-wellspring-mask',
-	'ogerpon-hearthflametera': 'ogerpon-hearthflame-mask', 'ogerpon-cornerstonetera': 'ogerpon-cornerstone-mask'};
-function pokeapiId({spriteid, num}) {
-	for (const n of [STAND_IN[spriteid], RENAMED[spriteid], spriteid, spriteid + 'cap', spriteid + 'mask']) {
-		const p = n && byName.get(norm(n));
-		if (p && p.species === num) return p.id;
-	}
-	return null;
-}
 const STYLE = {ani: 'other/showdown/', gen5ani: 'versions/generation-v/black-white/animated/', gen5: 'versions/generation-v/black-white/',
 	gen4: 'versions/generation-iv/platinum/', gen3: 'versions/generation-iii/ruby-sapphire/', gen2: 'versions/generation-ii/crystal/',
 	gen1: 'versions/generation-i/red-blue/'};
@@ -69,39 +105,81 @@ function candidates(dir, id) {
 	return [...new Set(gif ? list : [list[0], list[2], list[1]])];
 }
 
-const PNG = [0x89, 0x50, 0x4e, 0x47], GIF = [0x47, 0x49, 0x46, 0x38];
-const isImage = b => [PNG, GIF].some(sig => sig.every((x, i) => b[i] === x));
 const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {files: {}};
 const notFound = [];
 let added = 0, substitutes = 0;
-async function fill([key, {dir, s}]) {
+const failed = await pool([...missing], async ([key, {dir, s}]) => {
 	const id = pokeapiId(s);
 	if (id === null) return notFound.push(key + ' (not in PokeAPI)');
 	const list = candidates(dir, id);
 	for (const c of list) {
-		const r = await fetch(apiBase + c);
-		if (r.status === 404) continue;
-		if (!r.ok) throw new Error(`${apiBase + c}: HTTP ${r.status}`);
-		const buf = Buffer.from(await r.arrayBuffer());
-		if (!isImage(buf)) throw new Error(`${apiBase + c}: not a PNG/GIF`);
+		const buf = await get(apiBase + c);
+		if (!buf) continue;
 		// shortcut: a PNG may land under a .gif name (browsers sniff the image type); re-encode if a strict reader appears.
-		const dst = path.join(spritesDir, key);
-		fs.writeFileSync(dst + '.part', buf);
-		fs.renameSync(dst + '.part', dst);
+		save(path.join(spritesDir, key), buf);
 		const substitute = c !== list[0] || s.spriteid in STAND_IN;
 		manifest.files[key] = {source: apiBase + c, substitute};
 		added++; substitutes += substitute;
 		return;
 	}
 	notFound.push(key + ' (no file in PokeAPI)');
-}
-const queue = [...missing], failed = [];
-await Promise.all(Array.from({length: 8}, async () => {
-	while (queue.length) { const job = queue.shift(); await fill(job).catch(e => failed.push(e.message)); }
-}));
-
+});
 manifest.files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => a.localeCompare(b)));
 manifest.notInPokeAPI = notFound.sort();
 fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, '\t') + '\n');
-console.log(JSON.stringify({wanted: want.size, missing: missing.length, added, substitutes, notInPokeAPI: notFound.length, failed}));
-if (failed.length) process.exitCode = 1;
+console.log(JSON.stringify({fill: {wanted: want.size, missing: missing.length, added, substitutes, notInPokeAPI: notFound.length, failed}}));
+
+// --- 2. extras ---
+// [local dir, PokeAPI dir under versions/, species it applies to]
+const all = () => true;
+const EXTRAS = [
+	...['', '/shiny'].map(v => ['gen2ani' + v.replace('/', '-'), 'generation-ii/crystal/animated' + v, all]),
+	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen3ani' + v.replaceAll('/', '-'), 'generation-iii/emerald/animated' + v, all]),
+	...['', '/shiny'].map(v => ['gen4ani' + v.replace('/', '-'), 'generation-iv/platinum/animated' + v, all]),
+	// the Dex already shows Showdown's gen5ani for gen < 6
+	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen5ani' + v.replaceAll('/', '-'), 'generation-v/black-white/animated' + v, s => s.gen >= 6]),
+	...['', '/shiny', '/back', '/back/shiny'].map(v => ['gen7ani' + v.replaceAll('/', '-'), 'generation-vii/ultra-sun-ultra-moon' + v, all]),
+];
+// PokeAPI names files <pokemon id> (10001+ for formes) or <dex number>-<form name> (unown-b -> 201-b).
+const fileKey = stem => stem.replace(/^(\d+)-(.+)$/, (_, n, f) => n + '-' + norm(f));
+function stems(s) {
+	const dash = s.spriteid.indexOf('-');
+	if (dash < 0) return [String(s.num)];
+	const form = s.spriteid.slice(dash + 1), id = pokeapiId(s);
+	return [id > 10000 && String(id), s.num + '-' + norm(form), form === 'f' && s.num + '-female'].filter(Boolean);
+}
+const trees = {};
+const extraJobs = [];
+for (const [dir, remote, applies] of EXTRAS) {
+	const gen = remote.split('/')[0];
+	trees[gen] ??= await get(treesBase + gen + '?recursive=1', true);
+	if (!trees[gen] || trees[gen].truncated) throw new Error(`${treesBase + gen}: missing or truncated tree`);
+	const prefix = remote.slice(gen.length + 1) + '/';
+	const files = new Map(trees[gen].tree.filter(t => t.type === 'blob' && t.path.startsWith(prefix) && !t.path.slice(prefix.length).includes('/'))
+		.map(t => t.path.slice(prefix.length)).map(f => [fileKey(f.replace(/\.\w+$/, '')), f]));
+	const seen = new Set();
+	for (const s of species) {
+		if (seen.has(s.spriteid) || s.spriteid in STAND_IN || !applies(s) || !/^[a-z0-9-]+$/.test(s.spriteid)) continue;
+		const f = stems(s).map(k => files.get(k)).find(Boolean);
+		if (!f) continue;
+		seen.add(s.spriteid);
+		const dst = path.join(extrasDir, dir, s.spriteid + path.extname(f));
+		if (!fs.existsSync(dst)) extraJobs.push({url: apiBase + 'versions/' + remote + '/' + f, dst});
+	}
+}
+const queued = extraJobs.length;
+const extraFailed = await pool(extraJobs, async ({url, dst}) => {
+	const buf = await get(url);
+	if (!buf) throw new Error(`${url}: HTTP 404`);
+	save(dst, buf);
+});
+// Index of what is on disk (not only this run), so the page never shows a missing image.
+const index = {};
+for (const [dir] of EXTRAS) {
+	const names = fs.existsSync(path.join(extrasDir, dir)) ? fs.readdirSync(path.join(extrasDir, dir)).filter(n => !n.endsWith('.part')) : [];
+	if (names.length) index[dir] = {ext: path.extname(names[0]), ids: names.map(n => n.replace(/\.\w+$/, '')).sort()};
+}
+fs.writeFileSync(path.join(extrasDir, 'index.json'), JSON.stringify(index));
+console.log(JSON.stringify({extras: {downloaded: queued - extraFailed.length, failed: extraFailed,
+	onDisk: Object.fromEntries(Object.entries(index).map(([d, v]) => [d, v.ids.length]))}}));
+if (failed.length || extraFailed.length) process.exitCode = 1;
