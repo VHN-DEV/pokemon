@@ -39,7 +39,9 @@
   "sources": {
     "spritesZip": "https://www.pokemonshowdown.com/files/resources/sprites.zip",
     "spritesBase": "https://play.pokemonshowdown.com/sprites/",
-    "audioBase": "https://play.pokemonshowdown.com/audio/"
+    "audioBase": "https://play.pokemonshowdown.com/audio/",
+    "pokeapiSprites": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/",
+    "pokeapiPokemonCsv": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv"
   },
   "sync": {
     "_comment": "Directories the Dex/battledata reference (see js/pokedex-pokemon.js, battle-dex.ts). Missing files are fetched from the official listing after the zip is extracted.",

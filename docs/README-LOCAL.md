@@ -80,6 +80,18 @@ npm run build:assets -- -Download    # tải lại sprites.zip (tiếp tục n�
 
 Không ghi đè file đã có; GIF giữ nguyên byte gốc (không chuyển đổi/nén lại).
 
+Sprite Dex cần nhưng cả `sprites.zip` lẫn play.pokemonshowdown.com đều không có (Mega Z-A, Gigantamax, Gen 9…)
+được bổ sung từ [PokeAPI/sprites](https://github.com/PokeAPI/sprites) – cần server đang chạy (`npm start`) và mạng:
+
+```powershell
+npm run fill:sprites
+```
+
+Mỗi file thêm vào được ghi kèm URL nguồn trong `config\manifests\pokeapi-sprites.json`. `"substitute": true` nghĩa là
+PokeAPI không có ảnh đúng kiểu của ô đó (vd. ô Gen 4 của Venusaur-Gmax, ảnh động của Iron Treads) nên dùng ảnh cùng
+dạng/hướng/shiny kiểu khác; ảnh tĩnh PNG khi đó được lưu dưới tên `.gif` (trình duyệt tự nhận dạng).
+`notInPokeAPI` liệt kê ô PokeAPI không có (CAP, MissingNo, Pokéstar) – vẫn để trống như website gốc.
+
 ## 9. Vị trí các nhóm assets
 
 | Nhóm | Thư mục |
@@ -147,7 +159,7 @@ Get-Content .cache\php-server.log -Tail 30
 | `Missing portable Node` / `Missing node module` | `npm run install:tools` |
 | Junction hỏng sau khi đổi tên/chuyển thư mục dự án | `npm run build` (tạo lại mọi junction) |
 | `UI translation template needs manual changes` khi build Client | File bị checkout CRLF: `git -C vendor\pokemon-showdown-client config core.autocrlf false`, rồi checkout lại file sạch |
-| Sprite không hiện | `npm run build:assets` rồi `npm run build:site` |
+| Sprite không hiện | `npm run build:assets` rồi `npm run build:site`; sprite dạng mới (Mega Z-A, Gmax, Gen 9): `npm start` rồi `npm run fill:sprites` |
 | `PHP not found` | Sửa `php` trong `config\local.json` |
 | `scripts\x.ps1 cannot be loaded…` khi gọi trực tiếp | Dùng `npm run …` hoặc `powershell -ExecutionPolicy Bypass -File scripts\x.ps1` |
 

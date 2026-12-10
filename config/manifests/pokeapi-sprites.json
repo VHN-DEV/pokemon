@@ -1,0 +1,2505 @@
+{
+	"files": {
+		"ani-back-shiny/absol-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10307.png",
+			"substitute": true
+		},
+		"ani-back-shiny/barbaracle-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10298.png",
+			"substitute": true
+		},
+		"ani-back-shiny/baxcalibur-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10325.png",
+			"substitute": true
+		},
+		"ani-back-shiny/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10197.png",
+			"substitute": true
+		},
+		"ani-back-shiny/chandelure-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10291.png",
+			"substitute": true
+		},
+		"ani-back-shiny/chesnaught-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10292.png",
+			"substitute": true
+		},
+		"ani-back-shiny/chimecho-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10306.png",
+			"substitute": true
+		},
+		"ani-back-shiny/cinderace-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10210.png",
+			"substitute": true
+		},
+		"ani-back-shiny/crabominable-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10315.png",
+			"substitute": true
+		},
+		"ani-back-shiny/darkrai-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10312.png",
+			"substitute": true
+		},
+		"ani-back-shiny/delphox-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10293.png",
+			"substitute": true
+		},
+		"ani-back-shiny/dialga-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10245.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/dragalge-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10299.png",
+			"substitute": true
+		},
+		"ani-back-shiny/drampa-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10302.png",
+			"substitute": true
+		},
+		"ani-back-shiny/eelektross-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10290.png",
+			"substitute": true
+		},
+		"ani-back-shiny/eevee-starter.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10159.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/excadrill-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10287.png",
+			"substitute": true
+		},
+		"ani-back-shiny/falinks-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10303.png",
+			"substitute": true
+		},
+		"ani-back-shiny/floette-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10296.png",
+			"substitute": true
+		},
+		"ani-back-shiny/garchomp-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10309.png",
+			"substitute": true
+		},
+		"ani-back-shiny/glimmora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10321.png",
+			"substitute": true
+		},
+		"ani-back-shiny/golisopod-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10316.png",
+			"substitute": true
+		},
+		"ani-back-shiny/golurk-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10313.png",
+			"substitute": true
+		},
+		"ani-back-shiny/greninja-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10294.png",
+			"substitute": true
+		},
+		"ani-back-shiny/hawlucha-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10300.png",
+			"substitute": true
+		},
+		"ani-back-shiny/heatran-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10311.png",
+			"substitute": true
+		},
+		"ani-back-shiny/inteleon-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10211.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironboulder.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1022.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironbundle.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/991.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironcrown.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1023.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironhands.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/992.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironjugulis.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/993.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironleaves.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1010.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironmoth.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/994.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironthorns.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/995.png",
+			"substitute": true
+		},
+		"ani-back-shiny/irontreads.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/990.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ironvaliant.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1006.png",
+			"substitute": true
+		},
+		"ani-back-shiny/lucario-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10310.png",
+			"substitute": true
+		},
+		"ani-back-shiny/magearna-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10317.png",
+			"substitute": true
+		},
+		"ani-back-shiny/magearna-originalmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10318.png",
+			"substitute": true
+		},
+		"ani-back-shiny/malamar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10297.png",
+			"substitute": true
+		},
+		"ani-back-shiny/meowstic-fmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10326.png",
+			"substitute": true
+		},
+		"ani-back-shiny/meowstic-mmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10314.png",
+			"substitute": true
+		},
+		"ani-back-shiny/miraidon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1008.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-cornerstone.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10275.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-cornerstonetera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10275.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-hearthflame.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10274.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-hearthflametera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10274.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-tealtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1017.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-wellspring.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10273.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon-wellspringtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10273.png",
+			"substitute": true
+		},
+		"ani-back-shiny/ogerpon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1017.png",
+			"substitute": true
+		},
+		"ani-back-shiny/palkia-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10246.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pecharunt.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1025.png",
+			"substitute": true
+		},
+		"ani-back-shiny/pikachu-alola.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10099.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-hoenn.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10095.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-kalos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10098.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-libre.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10084.png",
+			"substitute": true
+		},
+		"ani-back-shiny/pikachu-original.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10094.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-sinnoh.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10096.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-starter.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10158.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-unova.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10097.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pikachu-world.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10160.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/pyroar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10295.png",
+			"substitute": true
+		},
+		"ani-back-shiny/raichu-megax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10304.png",
+			"substitute": true
+		},
+		"ani-back-shiny/raichu-megay.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10305.png",
+			"substitute": true
+		},
+		"ani-back-shiny/rillaboom-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10209.png",
+			"substitute": true
+		},
+		"ani-back-shiny/scolipede-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10288.png",
+			"substitute": true
+		},
+		"ani-back-shiny/scovillain-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10320.png",
+			"substitute": true
+		},
+		"ani-back-shiny/scrafty-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10289.png",
+			"substitute": true
+		},
+		"ani-back-shiny/staraptor-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10308.png",
+			"substitute": true
+		},
+		"ani-back-shiny/tatsugiri-curlymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10322.png",
+			"substitute": true
+		},
+		"ani-back-shiny/tatsugiri-droopymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10323.png",
+			"substitute": true
+		},
+		"ani-back-shiny/tatsugiri-stretchymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10324.png",
+			"substitute": true
+		},
+		"ani-back-shiny/terapagos-stellar.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10277.png",
+			"substitute": true
+		},
+		"ani-back-shiny/terapagos-terastal.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10276.png",
+			"substitute": true
+		},
+		"ani-back-shiny/terapagos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/1024.png",
+			"substitute": true
+		},
+		"ani-back-shiny/toxtricity-lowkeygmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/shiny/10228.gif",
+			"substitute": false
+		},
+		"ani-back-shiny/urshifu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10226.png",
+			"substitute": true
+		},
+		"ani-back-shiny/urshifu-rapidstrikegmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10227.png",
+			"substitute": true
+		},
+		"ani-back-shiny/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10195.png",
+			"substitute": true
+		},
+		"ani-back-shiny/zeraora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10319.png",
+			"substitute": true
+		},
+		"ani-back-shiny/zygarde-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10301.png",
+			"substitute": true
+		},
+		"ani-back/absol-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10307.png",
+			"substitute": true
+		},
+		"ani-back/barbaracle-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10298.png",
+			"substitute": true
+		},
+		"ani-back/baxcalibur-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10325.png",
+			"substitute": true
+		},
+		"ani-back/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10197.png",
+			"substitute": true
+		},
+		"ani-back/chandelure-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10291.png",
+			"substitute": true
+		},
+		"ani-back/chesnaught-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10292.png",
+			"substitute": true
+		},
+		"ani-back/chimecho-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10306.png",
+			"substitute": true
+		},
+		"ani-back/cinderace-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10210.png",
+			"substitute": true
+		},
+		"ani-back/crabominable-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10315.png",
+			"substitute": true
+		},
+		"ani-back/darkrai-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10312.png",
+			"substitute": true
+		},
+		"ani-back/delphox-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10293.png",
+			"substitute": true
+		},
+		"ani-back/dialga-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/10245.gif",
+			"substitute": false
+		},
+		"ani-back/dragalge-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10299.png",
+			"substitute": true
+		},
+		"ani-back/drampa-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10302.png",
+			"substitute": true
+		},
+		"ani-back/eelektross-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10290.png",
+			"substitute": true
+		},
+		"ani-back/excadrill-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10287.png",
+			"substitute": true
+		},
+		"ani-back/falinks-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10303.png",
+			"substitute": true
+		},
+		"ani-back/floette-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10296.png",
+			"substitute": true
+		},
+		"ani-back/garchomp-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10309.png",
+			"substitute": true
+		},
+		"ani-back/glimmora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10321.png",
+			"substitute": true
+		},
+		"ani-back/golisopod-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10316.png",
+			"substitute": true
+		},
+		"ani-back/golurk-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10313.png",
+			"substitute": true
+		},
+		"ani-back/greninja-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10294.png",
+			"substitute": true
+		},
+		"ani-back/hawlucha-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10300.png",
+			"substitute": true
+		},
+		"ani-back/heatran-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10311.png",
+			"substitute": true
+		},
+		"ani-back/inteleon-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10211.png",
+			"substitute": true
+		},
+		"ani-back/ironboulder.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1022.png",
+			"substitute": true
+		},
+		"ani-back/ironbundle.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/991.png",
+			"substitute": true
+		},
+		"ani-back/ironcrown.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1023.png",
+			"substitute": true
+		},
+		"ani-back/ironhands.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/992.png",
+			"substitute": true
+		},
+		"ani-back/ironjugulis.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/993.png",
+			"substitute": true
+		},
+		"ani-back/ironleaves.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1010.png",
+			"substitute": true
+		},
+		"ani-back/ironmoth.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/994.png",
+			"substitute": true
+		},
+		"ani-back/ironthorns.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/995.png",
+			"substitute": true
+		},
+		"ani-back/irontreads.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/990.png",
+			"substitute": true
+		},
+		"ani-back/ironvaliant.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1006.png",
+			"substitute": true
+		},
+		"ani-back/lucario-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10310.png",
+			"substitute": true
+		},
+		"ani-back/magearna-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10317.png",
+			"substitute": true
+		},
+		"ani-back/magearna-originalmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10318.png",
+			"substitute": true
+		},
+		"ani-back/malamar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10297.png",
+			"substitute": true
+		},
+		"ani-back/meowstic-fmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10326.png",
+			"substitute": true
+		},
+		"ani-back/meowstic-mmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10314.png",
+			"substitute": true
+		},
+		"ani-back/miraidon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1008.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-cornerstone.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10275.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-cornerstonetera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10275.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-hearthflame.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10274.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-hearthflametera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10274.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-tealtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1017.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-wellspring.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10273.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon-wellspringtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10273.png",
+			"substitute": true
+		},
+		"ani-back/ogerpon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1017.png",
+			"substitute": true
+		},
+		"ani-back/palkia-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/10246.gif",
+			"substitute": false
+		},
+		"ani-back/pecharunt.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1025.png",
+			"substitute": true
+		},
+		"ani-back/pikachu-libre.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10084.png",
+			"substitute": true
+		},
+		"ani-back/pikachu-world.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/10160.gif",
+			"substitute": false
+		},
+		"ani-back/pyroar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10295.png",
+			"substitute": true
+		},
+		"ani-back/raichu-megax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10304.png",
+			"substitute": true
+		},
+		"ani-back/raichu-megay.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10305.png",
+			"substitute": true
+		},
+		"ani-back/rillaboom-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10209.png",
+			"substitute": true
+		},
+		"ani-back/scolipede-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10288.png",
+			"substitute": true
+		},
+		"ani-back/scovillain-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10320.png",
+			"substitute": true
+		},
+		"ani-back/scrafty-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10289.png",
+			"substitute": true
+		},
+		"ani-back/staraptor-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10308.png",
+			"substitute": true
+		},
+		"ani-back/tatsugiri-curlymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10322.png",
+			"substitute": true
+		},
+		"ani-back/tatsugiri-droopymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10323.png",
+			"substitute": true
+		},
+		"ani-back/tatsugiri-stretchymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10324.png",
+			"substitute": true
+		},
+		"ani-back/terapagos-stellar.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10277.png",
+			"substitute": true
+		},
+		"ani-back/terapagos-terastal.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10276.png",
+			"substitute": true
+		},
+		"ani-back/terapagos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1024.png",
+			"substitute": true
+		},
+		"ani-back/toxtricity-lowkeygmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/10228.gif",
+			"substitute": false
+		},
+		"ani-back/urshifu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10226.png",
+			"substitute": true
+		},
+		"ani-back/urshifu-rapidstrikegmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10227.png",
+			"substitute": true
+		},
+		"ani-back/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10195.png",
+			"substitute": true
+		},
+		"ani-back/zeraora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10319.png",
+			"substitute": true
+		},
+		"ani-back/zygarde-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10301.png",
+			"substitute": true
+		},
+		"ani-shiny/absol-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10307.png",
+			"substitute": true
+		},
+		"ani-shiny/barbaracle-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10298.png",
+			"substitute": true
+		},
+		"ani-shiny/baxcalibur-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10325.png",
+			"substitute": true
+		},
+		"ani-shiny/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10197.gif",
+			"substitute": false
+		},
+		"ani-shiny/chandelure-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10291.png",
+			"substitute": true
+		},
+		"ani-shiny/chesnaught-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10292.png",
+			"substitute": true
+		},
+		"ani-shiny/chimecho-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10306.png",
+			"substitute": true
+		},
+		"ani-shiny/cinderace-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10210.gif",
+			"substitute": false
+		},
+		"ani-shiny/crabominable-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10315.png",
+			"substitute": true
+		},
+		"ani-shiny/darkrai-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10312.png",
+			"substitute": true
+		},
+		"ani-shiny/delphox-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10293.png",
+			"substitute": true
+		},
+		"ani-shiny/dialga-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10245.gif",
+			"substitute": false
+		},
+		"ani-shiny/dragalge-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10299.png",
+			"substitute": true
+		},
+		"ani-shiny/drampa-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10302.png",
+			"substitute": true
+		},
+		"ani-shiny/eelektross-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10290.png",
+			"substitute": true
+		},
+		"ani-shiny/eevee-starter.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10159.gif",
+			"substitute": false
+		},
+		"ani-shiny/excadrill-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10287.png",
+			"substitute": true
+		},
+		"ani-shiny/falinks-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10303.png",
+			"substitute": true
+		},
+		"ani-shiny/floette-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10296.png",
+			"substitute": true
+		},
+		"ani-shiny/garchomp-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10309.png",
+			"substitute": true
+		},
+		"ani-shiny/glimmora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10321.png",
+			"substitute": true
+		},
+		"ani-shiny/golisopod-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10316.png",
+			"substitute": true
+		},
+		"ani-shiny/golurk-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10313.png",
+			"substitute": true
+		},
+		"ani-shiny/greninja-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10294.png",
+			"substitute": true
+		},
+		"ani-shiny/hawlucha-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10300.png",
+			"substitute": true
+		},
+		"ani-shiny/heatran-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10311.png",
+			"substitute": true
+		},
+		"ani-shiny/ironboulder.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1022.png",
+			"substitute": true
+		},
+		"ani-shiny/ironbundle.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/991.png",
+			"substitute": true
+		},
+		"ani-shiny/ironcrown.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1023.png",
+			"substitute": true
+		},
+		"ani-shiny/ironhands.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/992.png",
+			"substitute": true
+		},
+		"ani-shiny/ironjugulis.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/993.png",
+			"substitute": true
+		},
+		"ani-shiny/ironleaves.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1010.png",
+			"substitute": true
+		},
+		"ani-shiny/ironmoth.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/994.png",
+			"substitute": true
+		},
+		"ani-shiny/ironthorns.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/995.png",
+			"substitute": true
+		},
+		"ani-shiny/irontreads.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/990.png",
+			"substitute": true
+		},
+		"ani-shiny/ironvaliant.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1006.png",
+			"substitute": true
+		},
+		"ani-shiny/lucario-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10310.png",
+			"substitute": true
+		},
+		"ani-shiny/magearna-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10317.png",
+			"substitute": true
+		},
+		"ani-shiny/magearna-originalmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10318.png",
+			"substitute": true
+		},
+		"ani-shiny/malamar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10297.png",
+			"substitute": true
+		},
+		"ani-shiny/meowstic-fmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10326.png",
+			"substitute": true
+		},
+		"ani-shiny/meowstic-mmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10314.png",
+			"substitute": true
+		},
+		"ani-shiny/miraidon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1008.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-cornerstone.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10275.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-cornerstonetera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10275.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-hearthflame.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10274.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-hearthflametera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10274.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-tealtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1017.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-wellspring.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10273.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon-wellspringtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10273.png",
+			"substitute": true
+		},
+		"ani-shiny/ogerpon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1017.png",
+			"substitute": true
+		},
+		"ani-shiny/palkia-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10246.gif",
+			"substitute": false
+		},
+		"ani-shiny/pecharunt.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1025.png",
+			"substitute": true
+		},
+		"ani-shiny/pikachu-alola.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10099.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-hoenn.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10095.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-kalos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10098.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-original.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10094.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-sinnoh.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10096.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-starter.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10158.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-unova.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10097.gif",
+			"substitute": false
+		},
+		"ani-shiny/pikachu-world.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10160.gif",
+			"substitute": false
+		},
+		"ani-shiny/pyroar-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10295.png",
+			"substitute": true
+		},
+		"ani-shiny/raichu-megax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10304.png",
+			"substitute": true
+		},
+		"ani-shiny/raichu-megay.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10305.png",
+			"substitute": true
+		},
+		"ani-shiny/rillaboom-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10209.gif",
+			"substitute": false
+		},
+		"ani-shiny/scolipede-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10288.png",
+			"substitute": true
+		},
+		"ani-shiny/scovillain-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10320.png",
+			"substitute": true
+		},
+		"ani-shiny/scrafty-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10289.png",
+			"substitute": true
+		},
+		"ani-shiny/staraptor-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10308.png",
+			"substitute": true
+		},
+		"ani-shiny/tatsugiri-curlymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10322.png",
+			"substitute": true
+		},
+		"ani-shiny/tatsugiri-droopymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10323.png",
+			"substitute": true
+		},
+		"ani-shiny/tatsugiri-stretchymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10324.png",
+			"substitute": true
+		},
+		"ani-shiny/terapagos-stellar.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10277.png",
+			"substitute": true
+		},
+		"ani-shiny/terapagos-terastal.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10276.png",
+			"substitute": true
+		},
+		"ani-shiny/terapagos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1024.png",
+			"substitute": true
+		},
+		"ani-shiny/toxtricity-lowkeygmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10228.gif",
+			"substitute": false
+		},
+		"ani-shiny/urshifu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10226.gif",
+			"substitute": false
+		},
+		"ani-shiny/urshifu-rapidstrikegmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10227.gif",
+			"substitute": false
+		},
+		"ani-shiny/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/10195.gif",
+			"substitute": false
+		},
+		"ani-shiny/zeraora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10319.png",
+			"substitute": true
+		},
+		"ani-shiny/zygarde-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10301.png",
+			"substitute": true
+		},
+		"ani/absol-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10307.png",
+			"substitute": true
+		},
+		"ani/baxcalibur-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10325.png",
+			"substitute": true
+		},
+		"ani/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10197.gif",
+			"substitute": false
+		},
+		"ani/cinderace-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10210.gif",
+			"substitute": false
+		},
+		"ani/darkrai-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10312.png",
+			"substitute": true
+		},
+		"ani/dialga-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10245.gif",
+			"substitute": false
+		},
+		"ani/garchomp-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10309.png",
+			"substitute": true
+		},
+		"ani/golisopod-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10316.png",
+			"substitute": true
+		},
+		"ani/heatran-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10311.png",
+			"substitute": true
+		},
+		"ani/ironboulder.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1022.png",
+			"substitute": true
+		},
+		"ani/ironbundle.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/991.png",
+			"substitute": true
+		},
+		"ani/ironcrown.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1023.png",
+			"substitute": true
+		},
+		"ani/ironhands.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/992.png",
+			"substitute": true
+		},
+		"ani/ironjugulis.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/993.png",
+			"substitute": true
+		},
+		"ani/ironleaves.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1010.png",
+			"substitute": true
+		},
+		"ani/ironmoth.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/994.png",
+			"substitute": true
+		},
+		"ani/ironthorns.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/995.png",
+			"substitute": true
+		},
+		"ani/irontreads.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/990.png",
+			"substitute": true
+		},
+		"ani/ironvaliant.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1006.png",
+			"substitute": true
+		},
+		"ani/lucario-megaz.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png",
+			"substitute": true
+		},
+		"ani/magearna-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10317.png",
+			"substitute": true
+		},
+		"ani/magearna-originalmega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10318.png",
+			"substitute": true
+		},
+		"ani/miraidon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1008.png",
+			"substitute": true
+		},
+		"ani/ogerpon-cornerstone.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10275.png",
+			"substitute": true
+		},
+		"ani/ogerpon-cornerstonetera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10275.png",
+			"substitute": true
+		},
+		"ani/ogerpon-hearthflame.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10274.png",
+			"substitute": true
+		},
+		"ani/ogerpon-hearthflametera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10274.png",
+			"substitute": true
+		},
+		"ani/ogerpon-tealtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1017.png",
+			"substitute": true
+		},
+		"ani/ogerpon-wellspring.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10273.png",
+			"substitute": true
+		},
+		"ani/ogerpon-wellspringtera.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10273.png",
+			"substitute": true
+		},
+		"ani/ogerpon.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1017.png",
+			"substitute": true
+		},
+		"ani/palkia-origin.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10246.gif",
+			"substitute": false
+		},
+		"ani/pecharunt.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png",
+			"substitute": true
+		},
+		"ani/pikachu-world.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10160.gif",
+			"substitute": false
+		},
+		"ani/rillaboom-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10209.gif",
+			"substitute": false
+		},
+		"ani/tatsugiri-curlymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10322.png",
+			"substitute": true
+		},
+		"ani/tatsugiri-droopymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10323.png",
+			"substitute": true
+		},
+		"ani/tatsugiri-stretchymega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10324.png",
+			"substitute": true
+		},
+		"ani/terapagos-stellar.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10277.png",
+			"substitute": true
+		},
+		"ani/terapagos-terastal.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10276.png",
+			"substitute": true
+		},
+		"ani/terapagos.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1024.png",
+			"substitute": true
+		},
+		"ani/toxtricity-lowkeygmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10228.gif",
+			"substitute": false
+		},
+		"ani/urshifu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10226.gif",
+			"substitute": false
+		},
+		"ani/urshifu-rapidstrikegmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10227.gif",
+			"substitute": false
+		},
+		"ani/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/10195.gif",
+			"substitute": false
+		},
+		"ani/zeraora-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10319.png",
+			"substitute": true
+		},
+		"ani/zygarde-mega.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10301.png",
+			"substitute": true
+		},
+		"gen1-back/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10197.png",
+			"substitute": true
+		},
+		"gen1-back/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10198.png",
+			"substitute": true
+		},
+		"gen1-back/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10196.png",
+			"substitute": true
+		},
+		"gen1-back/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10205.png",
+			"substitute": true
+		},
+		"gen1-back/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10202.png",
+			"substitute": true
+		},
+		"gen1-back/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10203.png",
+			"substitute": true
+		},
+		"gen1-back/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10204.png",
+			"substitute": true
+		},
+		"gen1-back/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10201.png",
+			"substitute": true
+		},
+		"gen1-back/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10200.png",
+			"substitute": true
+		},
+		"gen1-back/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10199.png",
+			"substitute": true
+		},
+		"gen1-back/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10206.png",
+			"substitute": true
+		},
+		"gen1-back/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10195.png",
+			"substitute": true
+		},
+		"gen1/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10197.png",
+			"substitute": true
+		},
+		"gen1/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10198.png",
+			"substitute": true
+		},
+		"gen1/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
+			"substitute": true
+		},
+		"gen1/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10205.png",
+			"substitute": true
+		},
+		"gen1/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10202.png",
+			"substitute": true
+		},
+		"gen1/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10203.png",
+			"substitute": true
+		},
+		"gen1/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png",
+			"substitute": true
+		},
+		"gen1/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png",
+			"substitute": true
+		},
+		"gen1/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10200.png",
+			"substitute": true
+		},
+		"gen1/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10199.png",
+			"substitute": true
+		},
+		"gen1/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png",
+			"substitute": true
+		},
+		"gen1/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10195.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10197.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10198.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10196.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10205.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10202.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10203.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10204.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10201.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10200.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10199.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10206.png",
+			"substitute": true
+		},
+		"gen2-back-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10195.png",
+			"substitute": true
+		},
+		"gen2-back/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10197.png",
+			"substitute": true
+		},
+		"gen2-back/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10198.png",
+			"substitute": true
+		},
+		"gen2-back/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10196.png",
+			"substitute": true
+		},
+		"gen2-back/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10205.png",
+			"substitute": true
+		},
+		"gen2-back/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10202.png",
+			"substitute": true
+		},
+		"gen2-back/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10203.png",
+			"substitute": true
+		},
+		"gen2-back/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10204.png",
+			"substitute": true
+		},
+		"gen2-back/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10201.png",
+			"substitute": true
+		},
+		"gen2-back/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10200.png",
+			"substitute": true
+		},
+		"gen2-back/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10199.png",
+			"substitute": true
+		},
+		"gen2-back/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10206.png",
+			"substitute": true
+		},
+		"gen2-back/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10195.png",
+			"substitute": true
+		},
+		"gen2-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10197.png",
+			"substitute": true
+		},
+		"gen2-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10198.png",
+			"substitute": true
+		},
+		"gen2-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10196.png",
+			"substitute": true
+		},
+		"gen2-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10205.png",
+			"substitute": true
+		},
+		"gen2-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10202.png",
+			"substitute": true
+		},
+		"gen2-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10203.png",
+			"substitute": true
+		},
+		"gen2-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10204.png",
+			"substitute": true
+		},
+		"gen2-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10201.png",
+			"substitute": true
+		},
+		"gen2-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10200.png",
+			"substitute": true
+		},
+		"gen2-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10199.png",
+			"substitute": true
+		},
+		"gen2-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10206.png",
+			"substitute": true
+		},
+		"gen2-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10195.png",
+			"substitute": true
+		},
+		"gen2/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10197.png",
+			"substitute": true
+		},
+		"gen2/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10198.png",
+			"substitute": true
+		},
+		"gen2/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
+			"substitute": true
+		},
+		"gen2/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10205.png",
+			"substitute": true
+		},
+		"gen2/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10202.png",
+			"substitute": true
+		},
+		"gen2/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10203.png",
+			"substitute": true
+		},
+		"gen2/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png",
+			"substitute": true
+		},
+		"gen2/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png",
+			"substitute": true
+		},
+		"gen2/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10200.png",
+			"substitute": true
+		},
+		"gen2/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10199.png",
+			"substitute": true
+		},
+		"gen2/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png",
+			"substitute": true
+		},
+		"gen2/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10195.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10197.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10198.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10196.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10205.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10202.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10203.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10204.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10201.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10200.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10199.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10206.png",
+			"substitute": true
+		},
+		"gen3-back-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10195.png",
+			"substitute": true
+		},
+		"gen3-back/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10197.png",
+			"substitute": true
+		},
+		"gen3-back/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10198.png",
+			"substitute": true
+		},
+		"gen3-back/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10196.png",
+			"substitute": true
+		},
+		"gen3-back/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10205.png",
+			"substitute": true
+		},
+		"gen3-back/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10202.png",
+			"substitute": true
+		},
+		"gen3-back/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10203.png",
+			"substitute": true
+		},
+		"gen3-back/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10204.png",
+			"substitute": true
+		},
+		"gen3-back/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10201.png",
+			"substitute": true
+		},
+		"gen3-back/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10200.png",
+			"substitute": true
+		},
+		"gen3-back/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10199.png",
+			"substitute": true
+		},
+		"gen3-back/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10206.png",
+			"substitute": true
+		},
+		"gen3-back/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10195.png",
+			"substitute": true
+		},
+		"gen3-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10197.png",
+			"substitute": true
+		},
+		"gen3-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10198.png",
+			"substitute": true
+		},
+		"gen3-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10196.png",
+			"substitute": true
+		},
+		"gen3-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10205.png",
+			"substitute": true
+		},
+		"gen3-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10202.png",
+			"substitute": true
+		},
+		"gen3-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10203.png",
+			"substitute": true
+		},
+		"gen3-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10204.png",
+			"substitute": true
+		},
+		"gen3-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10201.png",
+			"substitute": true
+		},
+		"gen3-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10200.png",
+			"substitute": true
+		},
+		"gen3-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10199.png",
+			"substitute": true
+		},
+		"gen3-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10206.png",
+			"substitute": true
+		},
+		"gen3-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10195.png",
+			"substitute": true
+		},
+		"gen3/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10197.png",
+			"substitute": true
+		},
+		"gen3/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10198.png",
+			"substitute": true
+		},
+		"gen3/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
+			"substitute": true
+		},
+		"gen3/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10205.png",
+			"substitute": true
+		},
+		"gen3/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10202.png",
+			"substitute": true
+		},
+		"gen3/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10203.png",
+			"substitute": true
+		},
+		"gen3/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png",
+			"substitute": true
+		},
+		"gen3/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png",
+			"substitute": true
+		},
+		"gen3/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10200.png",
+			"substitute": true
+		},
+		"gen3/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10199.png",
+			"substitute": true
+		},
+		"gen3/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png",
+			"substitute": true
+		},
+		"gen3/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10195.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10197.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10198.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10196.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10205.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10202.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10203.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10204.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10201.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10200.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10199.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10206.png",
+			"substitute": true
+		},
+		"gen4-back-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10195.png",
+			"substitute": true
+		},
+		"gen4-back/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10197.png",
+			"substitute": true
+		},
+		"gen4-back/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10198.png",
+			"substitute": true
+		},
+		"gen4-back/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10196.png",
+			"substitute": true
+		},
+		"gen4-back/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10205.png",
+			"substitute": true
+		},
+		"gen4-back/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10202.png",
+			"substitute": true
+		},
+		"gen4-back/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10203.png",
+			"substitute": true
+		},
+		"gen4-back/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10204.png",
+			"substitute": true
+		},
+		"gen4-back/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10201.png",
+			"substitute": true
+		},
+		"gen4-back/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10200.png",
+			"substitute": true
+		},
+		"gen4-back/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10199.png",
+			"substitute": true
+		},
+		"gen4-back/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10206.png",
+			"substitute": true
+		},
+		"gen4-back/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10195.png",
+			"substitute": true
+		},
+		"gen4-shiny/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10197.png",
+			"substitute": true
+		},
+		"gen4-shiny/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10198.png",
+			"substitute": true
+		},
+		"gen4-shiny/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10196.png",
+			"substitute": true
+		},
+		"gen4-shiny/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10205.png",
+			"substitute": true
+		},
+		"gen4-shiny/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10202.png",
+			"substitute": true
+		},
+		"gen4-shiny/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10203.png",
+			"substitute": true
+		},
+		"gen4-shiny/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10204.png",
+			"substitute": true
+		},
+		"gen4-shiny/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10201.png",
+			"substitute": true
+		},
+		"gen4-shiny/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10200.png",
+			"substitute": true
+		},
+		"gen4-shiny/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10199.png",
+			"substitute": true
+		},
+		"gen4-shiny/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10206.png",
+			"substitute": true
+		},
+		"gen4-shiny/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10195.png",
+			"substitute": true
+		},
+		"gen4/blastoise-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10197.png",
+			"substitute": true
+		},
+		"gen4/butterfree-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10198.png",
+			"substitute": true
+		},
+		"gen4/charizard-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png",
+			"substitute": true
+		},
+		"gen4/eevee-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10205.png",
+			"substitute": true
+		},
+		"gen4/gengar-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10202.png",
+			"substitute": true
+		},
+		"gen4/kingler-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10203.png",
+			"substitute": true
+		},
+		"gen4/lapras-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png",
+			"substitute": true
+		},
+		"gen4/machamp-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png",
+			"substitute": true
+		},
+		"gen4/meowth-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10200.png",
+			"substitute": true
+		},
+		"gen4/pikachu-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10199.png",
+			"substitute": true
+		},
+		"gen4/snorlax-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png",
+			"substitute": true
+		},
+		"gen4/venusaur-gmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10195.png",
+			"substitute": true
+		},
+		"gen5-back-shiny/absol-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10307.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/barbaracle-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10298.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/baxcalibur-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10325.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/darkrai-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10312.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/dragalge-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10299.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/eelektross-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10290.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/falinks-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10303.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/garchomp-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10309.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/golisopod-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10316.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/lucario-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10310.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/magearna-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10317.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/magearna-originalmega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10318.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/malamar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10297.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/pyroar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10295.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/raichu-megax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10304.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/raichu-megay.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10305.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/scolipede-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10288.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/scrafty-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10289.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/staraptor-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10308.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/toxtricity-lowkeygmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10228.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/zeraora-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10319.png",
+			"substitute": false
+		},
+		"gen5-back-shiny/zygarde-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/shiny/10301.png",
+			"substitute": false
+		},
+		"gen5-back/absol-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10307.png",
+			"substitute": false
+		},
+		"gen5-back/barbaracle-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10298.png",
+			"substitute": false
+		},
+		"gen5-back/baxcalibur-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10325.png",
+			"substitute": false
+		},
+		"gen5-back/darkrai-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10312.png",
+			"substitute": false
+		},
+		"gen5-back/dragalge-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10299.png",
+			"substitute": false
+		},
+		"gen5-back/eelektross-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10290.png",
+			"substitute": false
+		},
+		"gen5-back/falinks-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10303.png",
+			"substitute": false
+		},
+		"gen5-back/garchomp-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10309.png",
+			"substitute": false
+		},
+		"gen5-back/golisopod-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10316.png",
+			"substitute": false
+		},
+		"gen5-back/lucario-megaz.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10310.png",
+			"substitute": false
+		},
+		"gen5-back/magearna-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10317.png",
+			"substitute": false
+		},
+		"gen5-back/magearna-originalmega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10318.png",
+			"substitute": false
+		},
+		"gen5-back/malamar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10297.png",
+			"substitute": false
+		},
+		"gen5-back/pyroar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10295.png",
+			"substitute": false
+		},
+		"gen5-back/raichu-megax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10304.png",
+			"substitute": false
+		},
+		"gen5-back/raichu-megay.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10305.png",
+			"substitute": false
+		},
+		"gen5-back/scolipede-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10288.png",
+			"substitute": false
+		},
+		"gen5-back/scrafty-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10289.png",
+			"substitute": false
+		},
+		"gen5-back/staraptor-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10308.png",
+			"substitute": false
+		},
+		"gen5-back/toxtricity-lowkeygmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10228.png",
+			"substitute": false
+		},
+		"gen5-back/zeraora-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10319.png",
+			"substitute": false
+		},
+		"gen5-back/zygarde-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/back/10301.png",
+			"substitute": false
+		},
+		"gen5-shiny/barbaracle-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10298.png",
+			"substitute": false
+		},
+		"gen5-shiny/darkrai-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10312.png",
+			"substitute": false
+		},
+		"gen5-shiny/dragalge-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10299.png",
+			"substitute": false
+		},
+		"gen5-shiny/eelektross-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10290.png",
+			"substitute": false
+		},
+		"gen5-shiny/falinks-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10303.png",
+			"substitute": false
+		},
+		"gen5-shiny/magearna-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10317.png",
+			"substitute": false
+		},
+		"gen5-shiny/magearna-originalmega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10318.png",
+			"substitute": false
+		},
+		"gen5-shiny/malamar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10297.png",
+			"substitute": false
+		},
+		"gen5-shiny/pyroar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10295.png",
+			"substitute": false
+		},
+		"gen5-shiny/raichu-megax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10304.png",
+			"substitute": false
+		},
+		"gen5-shiny/raichu-megay.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10305.png",
+			"substitute": false
+		},
+		"gen5-shiny/scolipede-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10288.png",
+			"substitute": false
+		},
+		"gen5-shiny/scrafty-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10289.png",
+			"substitute": false
+		},
+		"gen5-shiny/staraptor-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10308.png",
+			"substitute": false
+		},
+		"gen5-shiny/toxtricity-lowkeygmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10228.png",
+			"substitute": false
+		},
+		"gen5-shiny/zeraora-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10319.png",
+			"substitute": false
+		},
+		"gen5-shiny/zygarde-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/shiny/10301.png",
+			"substitute": false
+		},
+		"gen5/barbaracle-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10298.png",
+			"substitute": false
+		},
+		"gen5/darkrai-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10312.png",
+			"substitute": false
+		},
+		"gen5/dragalge-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10299.png",
+			"substitute": false
+		},
+		"gen5/eelektross-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10290.png",
+			"substitute": false
+		},
+		"gen5/falinks-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10303.png",
+			"substitute": false
+		},
+		"gen5/magearna-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10317.png",
+			"substitute": false
+		},
+		"gen5/magearna-originalmega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10318.png",
+			"substitute": false
+		},
+		"gen5/malamar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10297.png",
+			"substitute": false
+		},
+		"gen5/pyroar-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10295.png",
+			"substitute": false
+		},
+		"gen5/raichu-megax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10304.png",
+			"substitute": false
+		},
+		"gen5/raichu-megay.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10305.png",
+			"substitute": false
+		},
+		"gen5/scolipede-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10288.png",
+			"substitute": false
+		},
+		"gen5/scrafty-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10289.png",
+			"substitute": false
+		},
+		"gen5/staraptor-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10308.png",
+			"substitute": false
+		},
+		"gen5/toxtricity-lowkeygmax.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10228.png",
+			"substitute": false
+		},
+		"gen5/zeraora-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10319.png",
+			"substitute": false
+		},
+		"gen5/zygarde-mega.png": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/10301.png",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10197.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/butterfree-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10198.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/charizard-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10196.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/eevee-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10205.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/gengar-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10202.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/kingler-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10203.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/lapras-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10204.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/machamp-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10201.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/meowth-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10200.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/pikachu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10199.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/snorlax-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10206.gif",
+			"substitute": false
+		},
+		"gen5ani-back-shiny/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/shiny/10195.gif",
+			"substitute": false
+		},
+		"gen5ani-back/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10197.gif",
+			"substitute": false
+		},
+		"gen5ani-back/butterfree-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10198.gif",
+			"substitute": false
+		},
+		"gen5ani-back/charizard-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10196.gif",
+			"substitute": false
+		},
+		"gen5ani-back/eevee-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10205.gif",
+			"substitute": false
+		},
+		"gen5ani-back/gengar-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10202.gif",
+			"substitute": false
+		},
+		"gen5ani-back/kingler-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10203.gif",
+			"substitute": false
+		},
+		"gen5ani-back/lapras-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10204.gif",
+			"substitute": false
+		},
+		"gen5ani-back/machamp-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10201.gif",
+			"substitute": false
+		},
+		"gen5ani-back/meowth-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10200.gif",
+			"substitute": false
+		},
+		"gen5ani-back/pikachu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10199.gif",
+			"substitute": false
+		},
+		"gen5ani-back/snorlax-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10206.gif",
+			"substitute": false
+		},
+		"gen5ani-back/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/10195.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10197.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/butterfree-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10198.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/charizard-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10196.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/gengar-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10202.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/kingler-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10203.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/lapras-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10204.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/machamp-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10201.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/pikachu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10199.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/snorlax-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10206.gif",
+			"substitute": false
+		},
+		"gen5ani-shiny/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/10195.gif",
+			"substitute": false
+		},
+		"gen5ani/blastoise-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10197.gif",
+			"substitute": false
+		},
+		"gen5ani/butterfree-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10198.gif",
+			"substitute": false
+		},
+		"gen5ani/charizard-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10196.gif",
+			"substitute": false
+		},
+		"gen5ani/gengar-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10202.gif",
+			"substitute": false
+		},
+		"gen5ani/kingler-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10203.gif",
+			"substitute": false
+		},
+		"gen5ani/lapras-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10204.gif",
+			"substitute": false
+		},
+		"gen5ani/machamp-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10201.gif",
+			"substitute": false
+		},
+		"gen5ani/pikachu-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10199.gif",
+			"substitute": false
+		},
+		"gen5ani/snorlax-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10206.gif",
+			"substitute": false
+		},
+		"gen5ani/venusaur-gmax.gif": {
+			"source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/10195.gif",
+			"substitute": false
+		}
+	},
+	"notInPokeAPI": [
+		"gen1-back/missingno.png (not in PokeAPI)",
+		"gen2-back-shiny/missingno.png (not in PokeAPI)",
+		"gen2-back/missingno.png (not in PokeAPI)",
+		"gen2-shiny/missingno.png (not in PokeAPI)",
+		"gen3-back-shiny/missingno.png (not in PokeAPI)",
+		"gen3-back/missingno.png (not in PokeAPI)",
+		"gen3-shiny/missingno.png (not in PokeAPI)",
+		"gen4-back-shiny/breezi.png (not in PokeAPI)",
+		"gen4-back-shiny/dorsoil.png (not in PokeAPI)",
+		"gen4-back-shiny/duohm.png (not in PokeAPI)",
+		"gen4-back-shiny/embirch.png (not in PokeAPI)",
+		"gen4-back-shiny/flarelm.png (not in PokeAPI)",
+		"gen4-back-shiny/missingno.png (not in PokeAPI)",
+		"gen4-back-shiny/monohm.png (not in PokeAPI)",
+		"gen4-back-shiny/nohface.png (not in PokeAPI)",
+		"gen4-back-shiny/privatyke.png (not in PokeAPI)",
+		"gen4-back-shiny/protowatt.png (not in PokeAPI)",
+		"gen4-back-shiny/rebble.png (not in PokeAPI)",
+		"gen4-back-shiny/syclar.png (not in PokeAPI)",
+		"gen4-back-shiny/tactite.png (not in PokeAPI)",
+		"gen4-back-shiny/voodoll.png (not in PokeAPI)",
+		"gen4-back/breezi.png (not in PokeAPI)",
+		"gen4-back/dorsoil.png (not in PokeAPI)",
+		"gen4-back/duohm.png (not in PokeAPI)",
+		"gen4-back/embirch.png (not in PokeAPI)",
+		"gen4-back/flarelm.png (not in PokeAPI)",
+		"gen4-back/missingno.png (not in PokeAPI)",
+		"gen4-back/monohm.png (not in PokeAPI)",
+		"gen4-back/nohface.png (not in PokeAPI)",
+		"gen4-back/privatyke.png (not in PokeAPI)",
+		"gen4-back/protowatt.png (not in PokeAPI)",
+		"gen4-back/rebble.png (not in PokeAPI)",
+		"gen4-back/syclar.png (not in PokeAPI)",
+		"gen4-back/tactite.png (not in PokeAPI)",
+		"gen4-back/voodoll.png (not in PokeAPI)",
+		"gen4-shiny/breezi.png (not in PokeAPI)",
+		"gen4-shiny/dorsoil.png (not in PokeAPI)",
+		"gen4-shiny/duohm.png (not in PokeAPI)",
+		"gen4-shiny/embirch.png (not in PokeAPI)",
+		"gen4-shiny/flarelm.png (not in PokeAPI)",
+		"gen4-shiny/missingno.png (not in PokeAPI)",
+		"gen4-shiny/monohm.png (not in PokeAPI)",
+		"gen4-shiny/nohface.png (not in PokeAPI)",
+		"gen4-shiny/privatyke.png (not in PokeAPI)",
+		"gen4-shiny/protowatt.png (not in PokeAPI)",
+		"gen4-shiny/rebble.png (not in PokeAPI)",
+		"gen4-shiny/syclar.png (not in PokeAPI)",
+		"gen4-shiny/tactite.png (not in PokeAPI)",
+		"gen4-shiny/voodoll.png (not in PokeAPI)",
+		"gen4/breezi.png (not in PokeAPI)",
+		"gen4/dorsoil.png (not in PokeAPI)",
+		"gen4/duohm.png (not in PokeAPI)",
+		"gen4/embirch.png (not in PokeAPI)",
+		"gen4/flarelm.png (not in PokeAPI)",
+		"gen4/monohm.png (not in PokeAPI)",
+		"gen4/nohface.png (not in PokeAPI)",
+		"gen4/privatyke.png (not in PokeAPI)",
+		"gen4/protowatt.png (not in PokeAPI)",
+		"gen4/rebble.png (not in PokeAPI)",
+		"gen4/syclar.png (not in PokeAPI)",
+		"gen4/tactite.png (not in PokeAPI)",
+		"gen4/voodoll.png (not in PokeAPI)",
+		"gen5-back-shiny/missingno.png (not in PokeAPI)",
+		"gen5-back-shiny/pokestarufo-2.png (not in PokeAPI)",
+		"gen5-back-shiny/pokestarufo-propu2.png (not in PokeAPI)",
+		"gen5-back/missingno.png (not in PokeAPI)",
+		"gen5-shiny/missingno.png (not in PokeAPI)",
+		"gen5-shiny/pokestarufo-2.png (not in PokeAPI)",
+		"gen5-shiny/pokestarufo-propu2.png (not in PokeAPI)",
+		"gen5ani-back-shiny/argalis.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/arghonaut.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/brattler.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/breezi.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/cawdet.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/colossoil.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/cupra.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/cyclohm.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/dorsoil.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/duohm.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/embirch.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/fidgit.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/flarelm.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/kitsunoh.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/krilowatt.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/monohm.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/necturine.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/nohface.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/pokestarufo-2.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/pokestarufo-propu2.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/privatyke.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/protowatt.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/pyroak.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/rebble.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/revenankh.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/scratchet.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/stratagem.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/syclant.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/syclar.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/tactite.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/voodoll.gif (not in PokeAPI)",
+		"gen5ani-back-shiny/voodoom.gif (not in PokeAPI)",
+		"gen5ani-back/argalis.gif (not in PokeAPI)",
+		"gen5ani-back/arghonaut.gif (not in PokeAPI)",
+		"gen5ani-back/brattler.gif (not in PokeAPI)",
+		"gen5ani-back/breezi.gif (not in PokeAPI)",
+		"gen5ani-back/cawdet.gif (not in PokeAPI)",
+		"gen5ani-back/colossoil.gif (not in PokeAPI)",
+		"gen5ani-back/cupra.gif (not in PokeAPI)",
+		"gen5ani-back/cyclohm.gif (not in PokeAPI)",
+		"gen5ani-back/dorsoil.gif (not in PokeAPI)",
+		"gen5ani-back/duohm.gif (not in PokeAPI)",
+		"gen5ani-back/embirch.gif (not in PokeAPI)",
+		"gen5ani-back/fidgit.gif (not in PokeAPI)",
+		"gen5ani-back/flarelm.gif (not in PokeAPI)",
+		"gen5ani-back/kitsunoh.gif (not in PokeAPI)",
+		"gen5ani-back/krilowatt.gif (not in PokeAPI)",
+		"gen5ani-back/monohm.gif (not in PokeAPI)",
+		"gen5ani-back/necturine.gif (not in PokeAPI)",
+		"gen5ani-back/nohface.gif (not in PokeAPI)",
+		"gen5ani-back/pokestarufo-2.gif (not in PokeAPI)",
+		"gen5ani-back/pokestarufo-propu2.gif (not in PokeAPI)",
+		"gen5ani-back/privatyke.gif (not in PokeAPI)",
+		"gen5ani-back/protowatt.gif (not in PokeAPI)",
+		"gen5ani-back/pyroak.gif (not in PokeAPI)",
+		"gen5ani-back/rebble.gif (not in PokeAPI)",
+		"gen5ani-back/revenankh.gif (not in PokeAPI)",
+		"gen5ani-back/scratchet.gif (not in PokeAPI)",
+		"gen5ani-back/stratagem.gif (not in PokeAPI)",
+		"gen5ani-back/syclant.gif (not in PokeAPI)",
+		"gen5ani-back/syclar.gif (not in PokeAPI)",
+		"gen5ani-back/tactite.gif (not in PokeAPI)",
+		"gen5ani-back/voodoll.gif (not in PokeAPI)",
+		"gen5ani-back/voodoom.gif (not in PokeAPI)",
+		"gen5ani-shiny/argalis.gif (not in PokeAPI)",
+		"gen5ani-shiny/arghonaut.gif (not in PokeAPI)",
+		"gen5ani-shiny/brattler.gif (not in PokeAPI)",
+		"gen5ani-shiny/breezi.gif (not in PokeAPI)",
+		"gen5ani-shiny/cawdet.gif (not in PokeAPI)",
+		"gen5ani-shiny/cupra.gif (not in PokeAPI)",
+		"gen5ani-shiny/cyclohm.gif (not in PokeAPI)",
+		"gen5ani-shiny/dorsoil.gif (not in PokeAPI)",
+		"gen5ani-shiny/duohm.gif (not in PokeAPI)",
+		"gen5ani-shiny/embirch.gif (not in PokeAPI)",
+		"gen5ani-shiny/fidgit.gif (not in PokeAPI)",
+		"gen5ani-shiny/flarelm.gif (not in PokeAPI)",
+		"gen5ani-shiny/kitsunoh.gif (not in PokeAPI)",
+		"gen5ani-shiny/krilowatt.gif (not in PokeAPI)",
+		"gen5ani-shiny/monohm.gif (not in PokeAPI)",
+		"gen5ani-shiny/necturine.gif (not in PokeAPI)",
+		"gen5ani-shiny/nohface.gif (not in PokeAPI)",
+		"gen5ani-shiny/pokestarufo-2.gif (not in PokeAPI)",
+		"gen5ani-shiny/pokestarufo-propu2.gif (not in PokeAPI)",
+		"gen5ani-shiny/privatyke.gif (not in PokeAPI)",
+		"gen5ani-shiny/protowatt.gif (not in PokeAPI)",
+		"gen5ani-shiny/pyroak.gif (not in PokeAPI)",
+		"gen5ani-shiny/rebble.gif (not in PokeAPI)",
+		"gen5ani-shiny/revenankh.gif (not in PokeAPI)",
+		"gen5ani-shiny/scratchet.gif (not in PokeAPI)",
+		"gen5ani-shiny/stratagem.gif (not in PokeAPI)",
+		"gen5ani-shiny/syclant.gif (not in PokeAPI)",
+		"gen5ani-shiny/syclar.gif (not in PokeAPI)",
+		"gen5ani-shiny/tactite.gif (not in PokeAPI)",
+		"gen5ani-shiny/voodoll.gif (not in PokeAPI)",
+		"gen5ani-shiny/voodoom.gif (not in PokeAPI)",
+		"gen5ani/argalis.gif (not in PokeAPI)",
+		"gen5ani/arghonaut.gif (not in PokeAPI)",
+		"gen5ani/brattler.gif (not in PokeAPI)",
+		"gen5ani/breezi.gif (not in PokeAPI)",
+		"gen5ani/cawdet.gif (not in PokeAPI)",
+		"gen5ani/cupra.gif (not in PokeAPI)",
+		"gen5ani/cyclohm.gif (not in PokeAPI)",
+		"gen5ani/dorsoil.gif (not in PokeAPI)",
+		"gen5ani/duohm.gif (not in PokeAPI)",
+		"gen5ani/embirch.gif (not in PokeAPI)",
+		"gen5ani/fidgit.gif (not in PokeAPI)",
+		"gen5ani/flarelm.gif (not in PokeAPI)",
+		"gen5ani/kitsunoh.gif (not in PokeAPI)",
+		"gen5ani/krilowatt.gif (not in PokeAPI)",
+		"gen5ani/monohm.gif (not in PokeAPI)",
+		"gen5ani/necturine.gif (not in PokeAPI)",
+		"gen5ani/nohface.gif (not in PokeAPI)",
+		"gen5ani/pokestarufo-2.gif (not in PokeAPI)",
+		"gen5ani/pokestarufo-propu2.gif (not in PokeAPI)",
+		"gen5ani/privatyke.gif (not in PokeAPI)",
+		"gen5ani/protowatt.gif (not in PokeAPI)",
+		"gen5ani/pyroak.gif (not in PokeAPI)",
+		"gen5ani/rebble.gif (not in PokeAPI)",
+		"gen5ani/revenankh.gif (not in PokeAPI)",
+		"gen5ani/scratchet.gif (not in PokeAPI)",
+		"gen5ani/stratagem.gif (not in PokeAPI)",
+		"gen5ani/syclant.gif (not in PokeAPI)",
+		"gen5ani/syclar.gif (not in PokeAPI)",
+		"gen5ani/tactite.gif (not in PokeAPI)",
+		"gen5ani/voodoll.gif (not in PokeAPI)",
+		"gen5ani/voodoom.gif (not in PokeAPI)"
+	]
+}

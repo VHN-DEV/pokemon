@@ -10,6 +10,7 @@ tự kiểm tra điều khoản trước khi phân phối lại hoặc dùng cho
 | Pokémon Showdown (server, dữ liệu) | https://github.com/smogon/pokemon-showdown | MIT (`…/pokemon-showdown/LICENSE`) |
 | smogon/sprites | https://github.com/smogon/sprites | Mã: MIT. Sprite: thuộc Nintendo / Game Freak / The Pokémon Company; sprite kiểu Black & White cho Pokémon đời sau do cộng đồng vẽ, **giấy phép chưa xác định – nhóm Smogon đề nghị liên hệ trước khi dùng**. Sprite PMD từ SpriteCollab (danh sách tác giả: `spritecollab_credit_names.txt`). (Trích README của repo.) |
 | Cây sprite Pokémon Showdown | https://www.pokemonshowdown.com/files/resources/sprites.zip, https://play.pokemonshowdown.com/sprites/ | Không kèm file giấy phép. Phần lớn là tài sản trí tuệ của Nintendo / Game Freak / The Pokémon Company / Creatures; phần do cộng đồng vẽ theo điều kiện như dòng trên. |
+| PokeAPI/sprites (chỉ các sprite Showdown thiếu, danh sách trong `config/manifests/pokeapi-sprites.json`) | https://github.com/PokeAPI/sprites | Sprite thuộc Nintendo / Game Freak / The Pokémon Company; kiểm tra README của repo trước khi phân phối lại. |
 | Âm thanh tiếng kêu | https://play.pokemonshowdown.com/audio/cries/ | Không kèm giấy phép; âm thanh gốc thuộc Nintendo / Game Freak / The Pokémon Company. |
 | jQuery, Lodash, Backbone | kèm trong repo Dex (`js/lib/`) | MIT |
 | Font Awesome 4.7 | kèm trong repo Client (`style/`) | Font: SIL OFL 1.1, CSS: MIT |

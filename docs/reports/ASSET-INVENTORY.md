@@ -1,6 +1,6 @@
 # ASSET INVENTORY
 
-Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-09T03:01:33.103Z. Mọi số liệu được đếm trực tiếp trên filesystem.
+Tạo tự động bởi `scripts/inventory.ps1` lúc 2026-12-10T01:21:53.297Z. Mọi số liệu được đếm trực tiếp trên filesystem.
 
 ## 1. Cây sprite của Pokémon Showdown (dùng cho Dex)
 
@@ -9,32 +9,32 @@ Vị trí: `vendor/showdown-assets/sprites` (phục vụ qua junction `public/cl
 
 | Định dạng | Số file | Dung lượng |
 |---|---:|---:|
-| PNG | 40700 | 202.0 MB |
-| GIF | 12521 | 800.8 MB |
+| PNG | 40946 | 202.3 MB |
+| GIF | 12851 | 818.5 MB |
 | WEBP | 0 | 0.0 MB |
 | SVG | 0 | 0.0 MB |
 | JPG | 20 | 0.7 MB |
 | JSON | 1 | 0.0 MB |
 | Khác (mp3, php, html, txt) | 193 | 3.8 MB |
-| **Tổng** | **53435** | **1007.3 MB** |
+| **Tổng** | **54011** | **1025.4 MB** |
 
 ### Phân loại
 
 | Nhóm | Số file | Dung lượng |
 |---|---:|---:|
-| Pokémon sprites (mọi thư mục gen*/ani*/dex*/home*/afd*) | 46475 | 969.5 MB |
-| Front sprites | 30689 | 597.5 MB |
-| Back sprites | 15786 | 372.0 MB |
-| Shiny sprites | 21665 | 484.0 MB |
-| Animated sprites (GIF) | 11307 | 784.3 MB |
+| Pokémon sprites (mọi thư mục gen*/ani*/dex*/home*/afd*) | 47051 | 987.6 MB |
+| Front sprites | 30955 | 610.5 MB |
+| Back sprites | 16096 | 377.1 MB |
+| Shiny sprites | 21962 | 493.4 MB |
+| Animated sprites (GIF) | 11637 | 802.1 MB |
 | Icons (icon Pokémon/item/type + sheet) | 2109 | 2.3 MB |
 | Trainer assets | 2113 | 1.3 MB |
 | Item assets (itemicons + itemicons-sheet) | 583 | 0.2 MB |
 | Icon hệ/loại chiêu (types, typeicons, categories) | 63 | 0.1 MB |
 
-- Số ID hình thái/biến thể khác nhau (tên có dấu `-` trong gen5/ani/dex/home): **732**
+- Số ID hình thái/biến thể khác nhau (tên có dấu `-` trong gen5/ani/dex/home): **738**
 - Các nhóm có thể chồng lấn (vd: một file vừa là back vừa là shiny), nên tổng các dòng không bằng tổng số file.
-- Tài nguyên Dex thực sự tham chiếu: **24385 file, 790.0 MB** (29 thư mục + 4 file sheet).
+- Tài nguyên Dex thực sự tham chiếu: **24961 file, 808.2 MB** (29 thư mục + 4 file sheet).
 - Thư mục Dex cần nhưng chưa có: không có
 
 ### Theo thư mục
@@ -46,50 +46,50 @@ Vị trí: `vendor/showdown-assets/sprites` (phục vụ qua junction `public/cl
 | afd-back | 1969 | 9.2 MB |
 | afd-back-shiny | 1961 | 9.0 MB |
 | afd-shiny | 1962 | 9.8 MB |
-| ani | 1686 | 154.6 MB |
-| ani-back | 1581 | 126.9 MB |
-| ani-back-shiny | 1596 | 129.0 MB |
-| ani-shiny | 1642 | 153.3 MB |
+| ani | 1733 | 160.6 MB |
+| ani-back | 1656 | 129.0 MB |
+| ani-back-shiny | 1679 | 131.3 MB |
+| ani-shiny | 1723 | 159.6 MB |
 | bwicons | 747 | 0.2 MB |
 | categories | 4 | 0.0 MB |
 | dex | 1457 | 6.4 MB |
 | dex-shiny | 1413 | 6.4 MB |
 | digimon | 2643 | 32.4 MB |
-| gen1 | 158 | 0.1 MB |
-| gen1-back | 153 | 0.0 MB |
+| gen1 | 170 | 0.1 MB |
+| gen1-back | 165 | 0.1 MB |
 | gen1rb | 151 | 0.1 MB |
 | gen1rg | 151 | 0.1 MB |
 | gen1rgb-back | 151 | 0.0 MB |
-| gen2 | 278 | 0.1 MB |
-| gen2-back | 277 | 0.1 MB |
-| gen2-back-shiny | 276 | 0.1 MB |
-| gen2-shiny | 276 | 0.1 MB |
+| gen2 | 290 | 0.1 MB |
+| gen2-back | 289 | 0.1 MB |
+| gen2-back-shiny | 288 | 0.1 MB |
+| gen2-shiny | 288 | 0.1 MB |
 | gen2g | 276 | 0.1 MB |
 | gen2s | 276 | 0.1 MB |
-| gen3 | 423 | 0.3 MB |
+| gen3 | 435 | 0.3 MB |
 | gen3-2 | 396 | 0.3 MB |
-| gen3-back | 422 | 0.2 MB |
-| gen3-back-shiny | 420 | 0.2 MB |
-| gen3-shiny | 421 | 0.3 MB |
+| gen3-back | 434 | 0.2 MB |
+| gen3-back-shiny | 432 | 0.2 MB |
+| gen3-shiny | 433 | 0.3 MB |
 | gen3frlg | 152 | 0.1 MB |
 | gen3rs | 386 | 0.2 MB |
 | gen3rs-shiny | 386 | 0.2 MB |
-| gen4 | 683 | 0.5 MB |
-| gen4-back | 678 | 0.4 MB |
-| gen4-back-shiny | 677 | 0.4 MB |
-| gen4-shiny | 679 | 0.5 MB |
+| gen4 | 695 | 0.5 MB |
+| gen4-back | 690 | 0.4 MB |
+| gen4-back-shiny | 689 | 0.4 MB |
+| gen4-shiny | 691 | 0.5 MB |
 | gen4dp | 619 | 0.4 MB |
 | gen4dp-2 | 619 | 0.4 MB |
 | gen4dp-2-shiny | 619 | 0.4 MB |
 | gen4dp-shiny | 619 | 0.4 MB |
-| gen5 | 1678 | 1.8 MB |
-| gen5-back | 1670 | 1.7 MB |
-| gen5-back-shiny | 1647 | 1.6 MB |
-| gen5-shiny | 1656 | 2.1 MB |
-| gen5ani | 1255 | 61.1 MB |
-| gen5ani-back | 1137 | 46.5 MB |
-| gen5ani-back-shiny | 1135 | 46.5 MB |
-| gen5ani-shiny | 1252 | 61.1 MB |
+| gen5 | 1695 | 1.8 MB |
+| gen5-back | 1692 | 1.7 MB |
+| gen5-back-shiny | 1669 | 1.7 MB |
+| gen5-shiny | 1673 | 2.1 MB |
+| gen5ani | 1265 | 61.3 MB |
+| gen5ani-back | 1149 | 46.7 MB |
+| gen5ani-back-shiny | 1147 | 46.7 MB |
+| gen5ani-shiny | 1262 | 61.4 MB |
 | gen5icons | 747 | 0.2 MB |
 | gen6 | 1091 | 1.8 MB |
 | gen6-back | 36 | 0.1 MB |

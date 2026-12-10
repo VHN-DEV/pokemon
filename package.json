@@ -10,6 +10,7 @@
     "build": "npm run build:data && npm run build:site",
     "build:data": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-data.ps1",
     "build:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-assets.ps1",
+    "fill:sprites": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fill-sprites.ps1",
     "build:site": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-site.ps1",
     "start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1",
     "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop.ps1",
