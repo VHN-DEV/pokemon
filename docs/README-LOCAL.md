@@ -56,9 +56,12 @@ Cần ~6 GB trống, máy có Git, Node/npm bất kỳ, PHP 8 và Chrome.
 
 ```powershell
 Copy-Item config\local.example.json config\local.json   # rồi sửa port/php nếu cần
-npm run setup      # clone -> install:tools -> build:data -> build:assets (~850 MB) -> build:site
+npm run setup      # clone -> install:tools -> build:data -> restore:assets (~2 GB) -> build:site
 npm start
 ```
+
+`restore:assets` lấy ảnh/âm thanh từ bản sao lưu trong `backup\`, không có thì tải từ GitHub Release `assets` của
+repo (xem mục 15). Muốn dựng lại từ nguồn gốc thay vì bản sao lưu: `npm run build:assets`, `npm start`, `npm run fill:sprites`.
 
 ## 7. Build dữ liệu Pokémon
 
@@ -186,6 +189,21 @@ Get-Content .cache\php-server.log -Tail 30
   Trở lại nhánh: `git -C vendor\pokemon-showdown-dex checkout master`.
 - **public\, .cache\**: luôn tái tạo được; không cần backup.
 - **Assets**: `sprites.zip` được giữ; xoá `vendor\showdown-assets\sprites` rồi `npm run build:assets` để giải nén lại.
+- **Sao lưu ảnh/âm thanh để không phụ thuộc link ngoài** (sprites Showdown + ảnh bổ sung từ PokeAPI + tiếng kêu,
+  ~2 GB, không gồm `sprites.zip` vì nội dung đã có trong `sprites\`). Các zip không nằm trong git (`backup\` bị bỏ qua):
+
+  ```powershell
+  npm run backup:assets      # -> backup\showdown-assets-<ngày giờ>-1of2.zip, -2of2.zip (mỗi phần ≤ 1,5 GiB, đọc lại kiểm tra)
+  npm run restore:assets     # bộ mới nhất đủ phần trong backup\; không có thì tải từ GitHub Release; chỉ thêm file thiếu
+  npm run build:site         # tạo lại junction nếu public\ chưa có
+  powershell -ExecutionPolicy Bypass -File scripts\restore-assets.ps1 -Path E:\Backup\a-1of2.zip,E:\Backup\a-2of2.zip
+  ```
+
+  **Đưa lên GitHub để người clone có ảnh** (làm mỗi khi assets thay đổi): trên GitHub → *Releases* → *Draft a new
+  release* → tag `assets` → kéo thả **tất cả** file `showdown-assets-<ngày giờ>-*of*.zip` của cùng một lần sao lưu →
+  *Publish release*. `restore:assets` đọc release qua `sources.assetsRelease` trong `config\asset-mapping.json`
+  (repo phải public; đổi URL này nếu fork), chọn bộ mới nhất đủ phần, kiểm tra kích thước rồi giải nén.
+  Bản sao lưu chỉ gồm assets; mã nguồn upstream (GitHub), Node portable và gói npm vẫn tải qua mạng.
 - **Cần backup**: `config\local.json` và `src\`.
 
 ## 16. Hạn chế đã biết

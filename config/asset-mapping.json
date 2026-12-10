@@ -43,7 +43,8 @@
     "audioBase": "https://play.pokemonshowdown.com/audio/",
     "pokeapiSprites": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/",
     "pokeapiPokemonCsv": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
-    "pokeapiTrees": "https://api.github.com/repos/PokeAPI/sprites/git/trees/master:sprites/pokemon/versions/"
+    "pokeapiTrees": "https://api.github.com/repos/PokeAPI/sprites/git/trees/master:sprites/pokemon/versions/",
+    "assetsRelease": "https://api.github.com/repos/VHN-DEV/pokemon/releases/tags/assets"
   },
   "sync": {
     "_comment": "Directories the Dex/battledata reference (see js/pokedex-pokemon.js, battle-dex.ts). Missing files are fetched from the official listing after the zip is extracted.",

@@ -25,6 +25,8 @@ npm stop
 npm run build          # build lại dữ liệu + website
 npm test               # kiểm thử (npm run test:visual để so ảnh với website gốc)
 npm run update -- -Repo Dex
+npm run backup:assets  # sao lưu ảnh/âm thanh vào backup\ (đưa lên GitHub Release "assets")
+npm run restore:assets # khôi phục từ backup\ hoặc tự tải từ Release (npm run setup đã gọi lệnh này)
 ```
 
 | Tài liệu | Nội dung |

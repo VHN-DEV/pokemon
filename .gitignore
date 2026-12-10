@@ -1,5 +1,7 @@
 # Upstream repos, downloaded assets and portable Node: re-created by `npm run setup`
 /vendor/
+# Asset backups (npm run backup:assets): large zips, keep a copy on another drive
+/backup/
 # Generated web root and build cache
 /public/
 /.cache/

@@ -33,6 +33,7 @@ D:\Projects\pokemon\
 ├── scripts\                           _common.ps1 + 1 file / 1 việc (xem package.json)
 ├── tests\                             functional\ visual\ smoke\ (playwright-core + Chrome đã cài)
 ├── docs\                              README-LOCAL.md, ARCHITECTURE.md, THIRD-PARTY-NOTICES.md, reports\
+├── backup\                            showdown-assets-<ngày giờ>-<n>of<tổng>.zip (backup:assets; gitignored, đưa lên Release)
 ├── .cache\                            server.pid, php-server.log, staging\ (copy Dex để build)
 ├── node_modules\                      showdown (build Dex), playwright-core (test)
 └── package.json  README.md  .gitignore  .gitattributes  .editorconfig
