@@ -114,6 +114,9 @@ Các dạng cưỡi (Koraidon Limited/Sprinting/Swimming/Gliding Build, Miraidon
 có dữ liệu chiến đấu trong Dex nhưng vẫn được coi như một dạng (giống Mega): có trong mục Formes (và bản shiny), có dòng
 riêng trong ô tìm kiếm (dưới Koraidon/Miraidon) và trang riêng `/pokemon/koraidonlimitedbuild` (`…shiny`): chỉ số của
 Koraidon/Miraidon, ảnh `gen9sv` của dạng đó ở đầu trang, tab Flavor chỉ có ảnh của dạng đó.
+Không nguồn nào có icon pixel cho các dạng này: icon của chúng (`src\web\ride-icons\`, cả bản shiny) được làm từ ảnh
+`gen9sv` thu nhỏ về 120×90 (gấp 3 khung icon 40×30, màn hình điện thoại hiện rõ chi tiết), bớt sắc độ, viền tối.
+Làm lại sau khi `fill:sprites` đổi ảnh: `node src/tools/ride-icons.mjs assets/pokeapi src/web/ride-icons`.
 
 Ảnh trong các mục này chỉ tải khi cuộn tới (`loading="lazy"`). Showdown Battle GIFs của PokeAPI (`other/showdown`) chính là
 mục "Animated Gen 6-9 sprites" sẵn có nên không tải lại.

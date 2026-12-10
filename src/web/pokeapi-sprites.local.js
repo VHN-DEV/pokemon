@@ -35,6 +35,12 @@
 		koraidon: ['Limited-Build', 'Sprinting-Build', 'Swimming-Build', 'Gliding-Build'],
 		miraidon: ['Low-Power-Mode', 'Drive-Mode', 'Aquatic-Mode', 'Glide-Mode']
 	};
+	// Their icons, made from those renders (src/tools/ride-icons.mjs) at 3 times the 40x30 box; build-site puts
+	// src/web/ride-icons in images/, beside js/ (under GitHub Pages' base path too).
+	var RIDE_ICONS = document.currentScript.src.replace(/js\/[^\/]*$/, 'images/ride-icons/');
+	function rideIcon(spriteid, shiny) {
+		return 'background:transparent url(' + RIDE_ICONS + spriteid + (shiny ? '-shiny' : '') + '.png) no-repeat center / 40px 30px';
+	}
 	var index = null, waiting = [];
 
 	// One row of sprites: [table, clearing div] (an array keeps the order; jQuery .add may not for detached nodes).
@@ -104,13 +110,14 @@
 		});
 		return page;
 	}
-	// Every forme of a base species as [page id, forme name ('' for an unnamed base), species of its data and icon]:
+	// Every forme of a base species as [page id, forme name ('' for an unnamed base), species of its data and icon,
+	// ride forme sprite id]:
 	// upstream's list (base, otherFormes), then the Gigantamax formes of those, then the ride formes.
 	function formesOf(base) {
 		var listed = $.map([base.name].concat(base.otherFormes || []), function (name) { return Dex.species.get(name); });
 		var gmax = $.grep($.map(listed, function (s) { return Dex.species.get(s.id + 'gmax'); }), function (s) { return s.exists; });
 		return $.map(listed.concat(gmax), function (s) { return [[s.id, s.id === base.id ? base.baseForme || '' : s.forme, s]]; })
-			.concat($.map(RIDE[base.id] || [], function (name) { return [[base.id + toID(name), name, base]]; }));
+			.concat($.map(RIDE[base.id] || [], function (name) { return [[base.id + toID(name), name, base, base.id + '-' + toID(name)]]; }));
 	}
 
 	// Shiny icons PokeSprite has none of in Showdown's drawing (Gen 8 and 9, Gigantamax, Legends: Z-A Megas...): the normal icon recolored as the Gen 5 sprite is in
@@ -232,7 +239,8 @@
 			var $line = $('<div></div>');
 			$.each(formesOf(base), function (j, f) {
 				var $icon = $('<span class="picon"></span>');
-				if (suffix) ready.always(function () { setShinyIcon($icon, f[2]); });
+				if (f[3]) $icon.attr('style', rideIcon(f[3], suffix));
+				else if (suffix) ready.always(function () { setShinyIcon($icon, f[2]); });
 				else $icon.attr('style', Dex.getPokemonIcon(f[2]));
 				$line.append(j ? ', ' : '', (f[0] + suffix === pageId ? $('<strong></strong>') : link(f[0] + suffix))
 					.append($icon, suffix ? (f[1] ? f[1] + '-' : '') + 'Shiny' : f[1] || 'Base'));
@@ -309,7 +317,8 @@
 		args[0] = page.species.id;
 		var $row = $(renderRow.apply(this, args)), $a = $row.find('a');
 		if ($a.attr('href')) $a.attr('href', $a.attr('href').replace(/[^\/]*$/, toID(id)));
-		if (page.shiny) setShinyIcon($row.find('.iconcol span'), page.species);
+		if (page.ride) $row.find('.iconcol span').attr('style', rideIcon(page.ride.spriteid, page.shiny));
+		else if (page.shiny) setShinyIcon($row.find('.iconcol span'), page.species);
 		$row.find('.pokemonnamecol').append('<small>' + (page.ride ? '-' + page.ride.name : '') + (page.shiny ? '-Shiny' : '') + '</small>');
 		return $row[0].outerHTML;
 	};

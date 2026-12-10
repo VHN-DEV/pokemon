@@ -81,8 +81,9 @@ $html = $withExtras
 # Search and list conveniences, loaded after the search panel they extend (src\web\dex-ux.local.js): result pages,
 # sort direction, type/category filter chips, marks on what matched, learnset sections on the Pokemon page.
 Copy-Item -LiteralPath (Join-Path $P.Web 'dex-ux.local.js') -Destination (Join-Path $P.Public 'js')
-# Type symbols for the filter chips (src\web\type-icons, MIT: partywhale/pokemon-type-icons)
-Copy-Item -LiteralPath (Join-Path $P.Web 'type-icons') -Destination (Join-Path $P.Public 'images') -Recurse -Force
+# Type symbols for the filter chips (src\web\type-icons, MIT: partywhale/pokemon-type-icons) and the ride formes' icons
+# (src\web\ride-icons, made by src\tools\ride-icons.mjs)
+Copy-Item -LiteralPath (Join-Path $P.Web 'type-icons'), (Join-Path $P.Web 'ride-icons') -Destination (Join-Path $P.Public 'images') -Recurse -Force
 $withUx = [regex]::Replace($html, '(<script src="/js/pokedex-search\.js[^"]*"></script>)', "`$1`n`t<script src=`"/js/dex-ux.local.js`"></script>")
 if ($withUx -eq $html) { throw 'index.php has no js/pokedex-search.js script tag; cannot add dex-ux.local.js' }
 $html = $withUx

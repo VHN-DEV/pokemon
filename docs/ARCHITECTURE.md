@@ -20,10 +20,12 @@ D:\Projects\pokemon\
 │   │   ├── pokedex.local.css          nối vào theme\pokedex.css: giao diện (màu, chữ, bố cục, chế độ tối), header bỏ, tên dài "…"
 │   │   ├── pokeapi-sprites.local.js   nạp sau js\pokedex-pokemon.js: mục ảnh động PokeAPI ở tab Flavor, dạng Shiny (tìm kiếm + trang), dạng cưỡi Koraidon/Miraidon
 │   │   ├── stats-chart.local.js       nạp sau js\pokedex-pokemon.js: biểu đồ lục giác chỉ số gốc cạnh bảng Base stats
-│   │   └── type-icons\                icon SVG 18 hệ (partywhale/pokemon-type-icons, MIT) -> public\images\type-icons
+│   │   ├── type-icons\                icon SVG 18 hệ (partywhale/pokemon-type-icons, MIT) -> public\images\type-icons
+│   │   └── ride-icons\                icon các dạng cưỡi Koraidon/Miraidon (ride-icons.mjs) -> public\images\ride-icons
 │   ├── server\router.php              thay .htaccess của Dex cho PHP built-in server
 │   └── tools\                         mirror-listing.mjs (đồng bộ sprite), inventory.mjs (kiểm kê),
-│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh bổ sung từ PokeAPI + icon shiny PokeSprite)
+│                                      fill-from-pokeapi.mjs (sprite thiếu + bộ ảnh bổ sung từ PokeAPI + icon shiny PokeSprite),
+│                                      ride-icons.mjs (icon dạng cưỡi từ ảnh gen9sv)
 ├── assets\                            ảnh, âm thanh tải về (gitignored; sao lưu lên GitHub Release)
 │   ├── sprites\                       cây sprite của Showdown (giải nén từ sprites.zip + bổ sung)
 │   ├── pokeapi\                       bộ ảnh bổ sung từ PokeAPI (artwork, HOME, ảnh động, icons), icon shiny PokeSprite, index.json

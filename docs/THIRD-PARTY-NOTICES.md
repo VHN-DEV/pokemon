@@ -13,6 +13,7 @@ tự kiểm tra điều khoản trước khi phân phối lại hoặc dùng cho
 | PokeSprite (icon hộp shiny trong `assets/pokeapi/picon-shiny*/`) | https://github.com/msikma/pokesprite | Code MIT; ảnh thuộc Nintendo / Game Freak / The Pokémon Company. |
 | pokemon-type-icons (icon SVG 18 hệ trong `src/web/type-icons/`, dùng cho chip lọc và cột hệ trong danh sách) | https://github.com/partywhale/pokemon-type-icons | MIT, Copyright (c) 2022 James Watkins (`src/web/type-icons/LICENSE`). Vẽ lại biểu tượng hệ trong game; biểu tượng gốc thuộc Nintendo / Game Freak / The Pokémon Company. |
 | PokeAPI/sprites (sprite Showdown thiếu – danh sách trong `config/manifests/pokeapi-sprites.json`; bộ ảnh bổ sung (artwork, HOME, ảnh động, box icons) trong `assets/pokeapi/`) | https://github.com/PokeAPI/sprites | Sprite thuộc Nintendo / Game Freak / The Pokémon Company; kiểm tra README của repo trước khi phân phối lại. |
+| Icon dạng cưỡi Koraidon/Miraidon (`src/web/ride-icons/`) | Thu nhỏ từ ảnh Scarlet/Violet của PokeAPI/sprites (`src/tools/ride-icons.mjs`) | Ảnh gốc thuộc Nintendo / Game Freak / The Pokémon Company; như dòng PokeAPI/sprites. |
 | Âm thanh tiếng kêu | https://play.pokemonshowdown.com/audio/cries/ | Không kèm giấy phép; âm thanh gốc thuộc Nintendo / Game Freak / The Pokémon Company. |
 | jQuery, Lodash, Backbone | kèm trong repo Dex (`js/lib/`) | MIT |
 | Font Awesome 4.7 | kèm trong repo Client (`style/`) | Font: SIL OFL 1.1, CSS: MIT |
