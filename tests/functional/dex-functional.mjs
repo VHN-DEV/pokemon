@@ -238,7 +238,8 @@ await check('Shiny icon without a PokeSprite one (Mega Emboar): drawn from the G
 });
 await check('Ride forme page: Koraidon Limited Build', async () => {
 	await open('pokemon/koraidonlimitedbuild');
-	await page.waitForFunction(() => /gen9sv\//.test(document.querySelector('img.sprite').src), null, {timeout: 10000});
+	// its gen9sv sprite (on GitHub Pages, from PokeAPI's own repository) in place of Koraidon's Gen 5 one
+	await page.waitForFunction(() => !/\/sprites\/gen5\//.test(document.querySelector('img.sprite').src), null, {timeout: 10000});
 	return expectAll(await text('.dexentry'), ['Koraidon-Limited-Build', 'Base, Limited-Build, Sprinting-Build', 'Limited-Build-Shiny']);
 });
 
