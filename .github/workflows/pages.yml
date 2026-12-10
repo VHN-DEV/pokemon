@@ -20,12 +20,16 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
+    # Windows PowerShell, as the scripts: started from the default pwsh, it inherits PowerShell 7's module path
+    # and misses its own cmdlets (Get-FileHash).
+    defaults:
+      run:
+        shell: powershell
     steps:
       # the client's translation tooling only parses LF files (as scripts/clone.ps1)
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - name: Upstream repositories at the recorded commits
-        shell: powershell
         run: |
           $m = Get-Content -LiteralPath config/manifests/upstream-versions.json -Raw | ConvertFrom-Json
           foreach ($r in $m.repositories) {
@@ -39,7 +43,6 @@ jobs:
       - run: npm run build:data
       - run: npm run build:site
       - name: Pages copy of the site
-        shell: powershell
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-pages.ps1 -FromRelease -Base "/${{ github.event.repository.name }}/"
