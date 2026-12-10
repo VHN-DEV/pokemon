@@ -128,6 +128,7 @@
 	function image(url) {
 		if (images[url]) return images[url];
 		var d = $.Deferred(), img = new Image();
+		img.crossOrigin = 'anonymous'; // readable by a canvas from hosts that allow it too (PokeAPI's, on GitHub Pages)
 		img.onload = function () { d.resolve(img); };
 		img.onerror = d.reject;
 		img.src = url;
@@ -217,7 +218,10 @@
 		if (ride) {
 			ready.always(function () {
 				var dir = shiny ? 'gen9sv-shiny' : 'gen9sv';
-				if (has(dir, ride.spriteid)) $sprite.attr('src', src(dir, ride.spriteid));
+				// the render is animated: its first frame, still like the other sprites
+				if (has(dir, ride.spriteid)) image(src(dir, ride.spriteid)).done(function (img) {
+					$sprite.attr('src', context(img, 0, 0, img.width, img.height).canvas.toDataURL());
+				});
 			});
 		}
 		if (shiny) {
