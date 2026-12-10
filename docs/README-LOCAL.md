@@ -126,8 +126,8 @@ Shiny được coi như một dạng (giống Mega): ô tìm kiếm có thêm d�
 hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Mục Formes có cả dạng
 Gigantamax (Showdown không liệt kê); trang Mega/Gmax và các dạng đổi trong trận hiện chuỗi tiến hóa của dạng gốc. Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\web\stats-chart.local.js`).
 Icon shiny là icon hộp pixel của [PokeSprite](https://github.com/msikma/pokesprite), cũng do `fill:sprites` tải về
-`pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown) và `pokeapi\picon-shiny-gen8\` (Pokémon Gen 8
-và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A: icon shiny của những con này
+`pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown). Bộ Gen 8 của PokeSprite là hình vẽ khác
+nên không dùng: Gen 8, Gen 9, dạng Gmax, Hisui, Mega Z-A có icon shiny
 được tô lại từ icon thường ngay trên trình duyệt, theo cặp sprite Gen 5 thường/shiny (mỗi màu của icon lấy màu shiny
 của màu gần nhất trong sprite; viền xám đậm giữ nguyên). Đây là màu suy ra, không phải icon gốc; trong lúc vẽ (hoặc
 nếu không vẽ được) icon thường kèm dấu ★.

@@ -3,7 +3,7 @@
 // - search: a "-Shiny" row under each Pokemon row, linking to /pokemon/<id>shiny, a page for <id> showing the shiny sprite;
 // - header: a second Formes line with the shiny version of every forme (Shiny, Mega-Shiny...);
 //   on a shiny page, Evolution lists the shiny version of every stage.
-//   Icons: PokeSprite's shiny box icons (npm run fill:sprites); without one, the normal icon recolored (recolor below).
+//   Icons: PokeSprite's shiny box icons in Showdown's own drawing (npm run fill:sprites); else the normal icon recolored (recolor below).
 // - Formes also lists the Gigantamax formes (upstream leaves them out) and the ride formes (RIDE).
 // - Evolution of a Mega, Gigantamax or other in-battle forme: the line of the species it changes from.
 // Sprite additions to the Flavor tab:
@@ -111,7 +111,7 @@
 			.concat($.map(RIDE[base.id] || [], function (name) { return [[base.id + toID(name), name, base]]; }));
 	}
 
-	// Shiny icons PokeSprite lacks (Gen 9, Legends: Z-A Megas...): the normal icon recolored as the Gen 5 sprite is in
+	// Shiny icons PokeSprite has none of in Showdown's drawing (Gen 8 and 9, Gigantamax, Legends: Z-A Megas...): the normal icon recolored as the Gen 5 sprite is in
 	// its shiny version (the same picture in other colors): each icon color takes the shiny color of the closest color
 	// of the normal sprite. Dark grays (outlines) stay. Drawn once per species into a style rule, so search rows,
 	// rendered as HTML strings, get it too.
@@ -173,8 +173,6 @@
 		var id = species.spriteid, style;
 		// Gen 7 icons: the sheet's own icons recolored, aligned at this offset on PokeSprite's 68x56 canvas
 		if (has('picon-shiny', id)) style = 'background:transparent url(' + src('picon-shiny', id) + ') no-repeat -14px -25px';
-		// shortcut: Gen 8 icons are drawn bigger than the 40x30 box, so they are shown whole at half size; crop per icon if that looks too small.
-		else if (has('picon-shiny-gen8', id)) style = 'background:transparent url(' + src('picon-shiny-gen8', id) + ') no-repeat center / 34px 28px;image-rendering:pixelated';
 		$el.attr('style', style || Dex.getPokemonIcon(species)).toggleClass('shiny-noicon', !style);
 		if (!style) {
 			$el.addClass('shiny-' + species.id);
