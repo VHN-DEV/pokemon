@@ -111,8 +111,9 @@ Cùng lệnh đó tải thêm các bộ ảnh website gốc không có vào `ass
 | Koraidon Limited Build… (Scarlet/Violet) (hiện 192px, kèm artwork nếu có) | `gen9sv`, `-shiny`, `-back`, `-back-shiny` | `versions/generation-ix/scarlet-violet` (WebP động, ~0,5–3 MB/ảnh) | chỉ 4 dạng cưỡi của Koraidon và 4 của Miraidon |
 
 Các dạng cưỡi (Koraidon Limited/Sprinting/Swimming/Gliding Build, Miraidon Low-Power/Drive/Aquatic/Glide Mode) không
-có dữ liệu chiến đấu nên không phải dạng riêng trong Dex: trang Koraidon/Miraidon có thêm dòng `Ride formes:` (giống
-`Cosmetic formes:`, không link) và mỗi dạng một mục ảnh trong tab Flavor.
+có dữ liệu chiến đấu trong Dex nhưng vẫn được coi như một dạng (giống Mega): có trong mục Formes (và bản shiny), có dòng
+riêng trong ô tìm kiếm (dưới Koraidon/Miraidon) và trang riêng `/pokemon/koraidonlimitedbuild` (`…shiny`): chỉ số của
+Koraidon/Miraidon, ảnh `gen9sv` của dạng đó ở đầu trang, tab Flavor chỉ có ảnh của dạng đó.
 
 Ảnh trong các mục này chỉ tải khi cuộn tới (`loading="lazy"`). Showdown Battle GIFs của PokeAPI (`other/showdown`) chính là
 mục "Animated Gen 6-9 sprites" sẵn có nên không tải lại.
@@ -122,11 +123,14 @@ Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng 
 
 Shiny được coi như một dạng (giống Mega): ô tìm kiếm có thêm dòng `<tên>-Shiny` ngay dưới mỗi Pokémon, dẫn tới
 `/pokemon/<id>shiny` (trang của chính Pokémon đó, hiện ảnh shiny; mục Evolution dẫn tới bản shiny của từng bậc tiến
-hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\web\stats-chart.local.js`).
+hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Mục Formes có cả dạng
+Gigantamax (Showdown không liệt kê); trang Mega/Gmax và các dạng đổi trong trận hiện chuỗi tiến hóa của dạng gốc. Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\web\stats-chart.local.js`).
 Icon shiny là icon hộp pixel của [PokeSprite](https://github.com/msikma/pokesprite), cũng do `fill:sprites` tải về
 `pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown) và `pokeapi\picon-shiny-gen8\` (Pokémon Gen 8
-và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A, CAP: những con này dùng
-icon thường kèm dấu ★.
+và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A: icon shiny của những con này
+được tô lại từ icon thường ngay trên trình duyệt, theo cặp sprite Gen 5 thường/shiny (mỗi màu của icon lấy màu shiny
+của màu gần nhất trong sprite; viền xám đậm giữ nguyên). Đây là màu suy ra, không phải icon gốc; trong lúc vẽ (hoặc
+nếu không vẽ được) icon thường kèm dấu ★.
 
 ## 9. Vị trí các nhóm assets
 

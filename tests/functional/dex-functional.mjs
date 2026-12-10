@@ -227,6 +227,20 @@ await check('Pokémon regional forme: Ninetales-Alola', async () => {
 	await open('pokemon/ninetalesalola');
 	return expectAll(await text('body'), ['Ninetales', 'Alola', 'Ice', 'Fairy']);
 });
+await check('Gigantamax forme: listed in Formes (and shiny), evolution of Charizard', async () => {
+	await open('pokemon/charizardgmax');
+	return expectAll(await text('.dexentry'), ['Charmander', 'Charmeleon', 'Mega-Y, Gmax', 'Gmax-Shiny']);
+});
+await check('Shiny icon without a PokeSprite one (Mega Emboar): drawn from the Gen 5 sprites', async () => {
+	await open('pokemon/emboarmegashiny');
+	await page.waitForFunction(() => /data:image\/png/.test(getComputedStyle(document.querySelector('.dexentry strong .picon')).backgroundImage), null, {timeout: 10000});
+	return 'data:image/png';
+});
+await check('Ride forme page: Koraidon Limited Build', async () => {
+	await open('pokemon/koraidonlimitedbuild');
+	await page.waitForFunction(() => /gen9sv\//.test(document.querySelector('img.sprite').src), null, {timeout: 10000});
+	return expectAll(await text('.dexentry'), ['Koraidon-Limited-Build', 'Base, Limited-Build, Sprinting-Build', 'Limited-Build-Shiny']);
+});
 
 await check('Move detail: Thunderbolt', async () => {
 	await open('moves/thunderbolt');

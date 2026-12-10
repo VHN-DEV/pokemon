@@ -157,7 +157,7 @@ const EXTRAS = [
 	...views('gen9sv', 'versions/generation-ix/scarlet-violet', s => RIDE.includes(s.spriteid)),
 ];
 // Koraidon's builds and Miraidon's modes: Scarlet/Violet ride forms, not Dex species (no battle data);
-// src/web/pokeapi-sprites.local.js shows them on the Koraidon and Miraidon pages.
+// src/web/pokeapi-sprites.local.js gives them pages of their own, like formes.
 const RIDE = ['koraidon-limitedbuild', 'koraidon-sprintingbuild', 'koraidon-swimmingbuild', 'koraidon-glidingbuild',
 	'miraidon-lowpowermode', 'miraidon-drivemode', 'miraidon-aquaticmode', 'miraidon-glidemode'];
 const rideSpecies = RIDE.map(spriteid => ({id: norm(spriteid), spriteid, num: spriteid.startsWith('koraidon') ? 1007 : 1008, gen: 9}));

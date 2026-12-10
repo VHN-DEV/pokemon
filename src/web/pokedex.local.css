@@ -407,8 +407,9 @@ img.dex-typeicon {
 .utilichart .typecol img.dex-typeicon {
 	opacity: 1;
 }
+/* a type symbol is not marked: every row of a type-filtered list has the type (the filter line says it) */
 .utilichart .typecol img.dex-typeicon.dex-hit {
-	border-radius: 50%;
+	outline: none;
 }
 .utilichart .result p .button.big {
 	padding: 6px 24px;
@@ -640,8 +641,8 @@ img.dex-typeicon {
 }
 .dex-filters {
 	gap: 6px 6px;
-	margin: 12px 10px;
-	padding: 2px 0;
+	margin: 10px 6px;
+	padding: 4px;
 }
 .dex-chip {
 	display: inline-flex;
@@ -699,9 +700,17 @@ img.dex-typeicon {
 	width: 24px;
 	height: 24px;
 }
-.dex-chip.dex-type[aria-pressed=true] {
-	box-shadow: 0 0 0 2px var(--dex-surface), 0 0 0 4px var(--dex-accent);
+/* the ring, in the type's color, is 4px outside the symbol: .dex-filters has the room for it (padding: a swipeable row clips) */
+.dex-chip.dex-type[aria-pressed=true] img {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--dex-surface), 0 0 0 4px var(--t);
 }
+img[src$="/normal.svg"] { --t: #828282; } img[src$="/fire.svg"] { --t: #e4613e; } img[src$="/water.svg"] { --t: #3a9de2; }
+img[src$="/electric.svg"] { --t: #dfbc28; } img[src$="/grass.svg"] { --t: #439837; } img[src$="/ice.svg"] { --t: #47c8c8; }
+img[src$="/fighting.svg"] { --t: #e49021; } img[src$="/poison.svg"] { --t: #9354cb; } img[src$="/ground.svg"] { --t: #a4733c; }
+img[src$="/flying.svg"] { --t: #74aad0; } img[src$="/psychic.svg"] { --t: #e96c8c; } img[src$="/bug.svg"] { --t: #9f9f28; }
+img[src$="/rock.svg"] { --t: #a9a481; } img[src$="/ghost.svg"] { --t: #6f4570; } img[src$="/dragon.svg"] { --t: #576fbc; }
+img[src$="/dark.svg"] { --t: #4f4747; } img[src$="/steel.svg"] { --t: #77b2cb; } img[src$="/fairy.svg"] { --t: #e18ce1; }
 .dex-filters:has(.dex-type[aria-pressed=true]) .dex-type[aria-pressed=false] img {
 	opacity: .35;
 }
@@ -891,7 +900,7 @@ img.dex-typeicon {
 .dex-theme-toggle:before {
 	content: "";
 	position: absolute;
-	top: 14px;
+	top: 13px;
 	right: 12px;
 	left: 12px;
 	height: 6px;
@@ -900,7 +909,7 @@ img.dex-typeicon {
 }
 .dex-theme-toggle .dex-knob {
 	position: absolute;
-	top: 1px;
+	top: 0;
 	left: -2px;
 	width: 40px;
 	height: 30px;
@@ -911,6 +920,10 @@ img.dex-typeicon {
 	left: 0;
 	width: 40px;
 	height: 30px;
+}
+/* Lunatone is drawn lower in its icon box than Solrock */
+.dex-theme-toggle .dex-knob .dex-moon {
+	top: -2px;
 }
 .dex-theme-toggle .dex-moon, :root[data-theme=dark] .dex-theme-toggle .dex-sun {
 	opacity: 0;
