@@ -1,7 +1,8 @@
 /*** Local integration (loaded after js/pokedex-pokemon.js by scripts/build-site.ps1; upstream files are untouched) ***/
 // Shiny as a forme of its own, like Mega (styles in src/pokedex.local.css):
 // - search: a "-Shiny" row under each Pokemon row, linking to /pokemon/<id>shiny, a page for <id> showing the shiny sprite;
-// - header: a second Formes line with the shiny version of every forme (Shiny, Mega-Shiny...).
+// - header: a second Formes line with the shiny version of every forme (Shiny, Mega-Shiny...);
+//   on a shiny page, Evolution lists the shiny version of every stage.
 //   Icons: PokeSprite's shiny box icons (npm run fill:sprites); without one, the normal icon marked with a star.
 // Sprite additions to the Flavor tab:
 // - Flavor tab: every sprite section in two rows, normal (front, back) then shiny (front, back);
@@ -89,6 +90,14 @@
 			if (isShiny) {
 				$sprite.attr('src', shiny);
 				panel.$('h1 a').first().attr('href', url + 'shiny').append('<small>-Shiny</small>');
+				panel.$('table.evos td > div').each(function () {
+					var $name = $(this).children('a, strong').first(), $a = $name.filter('a');
+					var stage = $a.length ? Dex.species.get($a.attr('href').split('/').pop()) : species;
+					var $icon = $name.find('.picon');
+					ready.always(function () { setShinyIcon($icon, stage); });
+					$a.attr('href', '/pokemon/' + stage.id + 'shiny');
+					$name.append('<small>-Shiny</small>');
+				});
 			}
 
 			// Formes, second line: the shiny version of each forme upstream lists (base + otherFormes), linked

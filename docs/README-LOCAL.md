@@ -110,8 +110,8 @@ Tên file = sprite id của Showdown; chỉ ghép khi tên dạng khớp đúng 
 `pokeapi\index.json` liệt kê ảnh có sẵn nên trang không hiện ô vỡ; chưa chạy `fill:sprites` thì tab Flavor giữ nguyên như gốc.
 
 Shiny được coi như một dạng (giống Mega): ô tìm kiếm có thêm dòng `<tên>-Shiny` ngay dưới mỗi Pokémon, dẫn tới
-`/pokemon/<id>shiny` (trang của chính Pokémon đó, hiện ảnh shiny); mục Formes có thêm dòng thứ hai gồm bản shiny
-của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\stats-chart.local.js`).
+`/pokemon/<id>shiny` (trang của chính Pokémon đó, hiện ảnh shiny; mục Evolution dẫn tới bản shiny của từng bậc tiến
+hóa); mục Formes có thêm dòng thứ hai gồm bản shiny của từng dạng (`Shiny`, `Mega-Shiny`…). Cạnh bảng Base stats có biểu đồ lục giác 6 chỉ số (`src\stats-chart.local.js`).
 Icon shiny là icon hộp pixel của [PokeSprite](https://github.com/msikma/pokesprite), cũng do `fill:sprites` tải về
 `pokeapi\picon-shiny\` (bộ Gen 7, trùng pixel với icon thường của Showdown) và `pokeapi\picon-shiny-gen8\` (Pokémon Gen 8
 và dạng Hisui, vẽ to hơn nên hiện bằng nửa kích thước). PokeSprite không có Gen 9, Mega Z-A, CAP: những con này dùng
